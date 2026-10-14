@@ -1,0 +1,7 @@
+{"kind": "auto", "language": "en", "snippets": [
+  {"text": "[Music]", "start": 0.0, "duration": 3.2},
+  {"text": "last time we saw dijkstra and the\npriority queue", "start": 3.2, "duration": 4.1},
+  {"text": "today dykstra on graphs with negative\nedges fails so we need", "start": 5.9, "duration": 4.0},
+  {"text": "bellman-ford it&amp;#39;s slower than dijkstra\nbut handles negative weights", "start": 9.1, "duration": 4.4},
+  {"text": "&gt;&gt; next week we see arrays of distances", "start": 12.8, "duration": 3.0}
+]}

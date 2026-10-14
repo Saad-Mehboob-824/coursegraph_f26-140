@@ -1,0 +1,1 @@
+{"llm":[{"key":"qwen2.5-7b","repo":"Qwen/Qwen2.5-7B-Instruct","quantization":"4-bit NF4"},{"key":"qwen3-8b","repo":"Qwen/Qwen3-8B","quantization":"4-bit NF4"}],"whisper":{"size":"medium","backend":"faster-whisper"}}

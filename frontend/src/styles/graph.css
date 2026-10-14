@@ -1,0 +1,158 @@
+/* ============================================================
+   Graph explorer chrome
+   The canvas is the product's signature surface. Controls float
+   over it rather than stealing its real estate.
+   ============================================================ */
+
+.gx { position: relative; flex: 1 1 auto; min-height: 0; overflow: hidden; }
+.gx__canvas {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  background:
+    radial-gradient(120% 100% at 50% 0%, rgba(99,199,192,.05), transparent 58%),
+    var(--ink-900);
+  cursor: grab;
+  touch-action: none;
+}
+.gx__canvas:active { cursor: grabbing; }
+.gx__canvas:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+
+/* ---- Filter bar above the canvas ---- */
+.gx__controls {
+  position: absolute; z-index: var(--z-raised);
+  top: var(--s-4); left: var(--s-4); right: var(--s-4);
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2);
+  pointer-events: none;
+}
+.gx__controls > * { pointer-events: auto; }
+.gx__search { position: relative; width: min(280px, 46vw); }
+.gx__search .input {
+  height: 36px; padding-left: 34px; font-size: var(--t-sm);
+  background: rgba(18, 27, 33, .92); backdrop-filter: blur(8px);
+}
+.gx__search > i {
+  position: absolute; left: 11px; top: 50%; transform: translateY(-50%);
+  color: var(--fg-3); font-size: 15px; pointer-events: none;
+}
+.gx__select {
+  height: 36px; width: auto; min-width: 118px; max-width: 172px;
+  font-size: var(--t-sm);
+  text-overflow: ellipsis;
+  background-color: rgba(18, 27, 33, .92); backdrop-filter: blur(8px);
+  background-position: calc(100% - 17px) 16px, calc(100% - 12px) 16px;
+}
+.gx__toggle {
+  height: 36px; padding: 0 12px; border-radius: var(--r-ctl);
+  background: rgba(18, 27, 33, .92); backdrop-filter: blur(8px);
+  border: 1px solid var(--line); color: var(--fg-1);
+  font-size: var(--t-sm); font-weight: 600;
+  display: inline-flex; align-items: center; gap: 8px;
+}
+.gx__toggle:hover { border-color: var(--line-strong); color: var(--fg-0); }
+.gx__toggle[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); background: rgba(99,199,192,.14); }
+
+/* ---- Search results ---- */
+.gx__results {
+  position: absolute; top: 42px; left: 0; width: min(320px, 78vw);
+  background: var(--ink-840); border: 1px solid var(--line-strong);
+  border-radius: var(--r-ctl); box-shadow: var(--shadow-2);
+  max-height: 300px; overflow-y: auto; padding: 5px;
+}
+.gx__results button {
+  display: flex; align-items: center; gap: 10px; width: 100%;
+  text-align: left; background: none; border: 0; border-radius: 6px;
+  padding: 8px 10px; color: var(--fg-1); font-size: var(--t-sm);
+}
+.gx__results button:hover, .gx__results button:focus-visible { background: var(--ink-780); color: var(--fg-0); }
+.gx__results .ch { margin-left: auto; font-size: var(--t-micro); color: var(--fg-3); }
+.gx__results .none { padding: 12px 10px; font-size: var(--t-sm); color: var(--fg-2); }
+
+/* ---- Zoom + view controls ---- */
+.gx__zoom {
+  position: absolute; z-index: var(--z-raised);
+  right: var(--s-4); bottom: var(--s-4);
+  display: flex; flex-direction: column; gap: 1px;
+  background: var(--line); border: 1px solid var(--line);
+  border-radius: var(--r-ctl); overflow: hidden;
+}
+.gx__zoom button {
+  width: 34px; height: 34px; border: 0; background: var(--ink-840);
+  color: var(--fg-1); display: grid; place-items: center; font-size: 15px;
+}
+.gx__zoom button:hover { background: var(--ink-780); color: var(--fg-0); }
+
+/* ---- Legend / status strip ---- */
+.gx__foot {
+  position: absolute; z-index: var(--z-raised);
+  left: var(--s-4); bottom: var(--s-4);
+  display: flex; align-items: center; gap: var(--s-4);
+  font-size: var(--t-micro); color: var(--fg-3);
+  background: rgba(18, 27, 33, .88); backdrop-filter: blur(8px);
+  border: 1px solid var(--line-soft); border-radius: var(--r-ctl);
+  padding: 7px 11px;
+}
+.gx__foot .mono { color: var(--fg-2); }
+.gx__foot kbd {
+  font-family: var(--font-mono); font-size: 10px;
+  background: var(--ink-780); border: 1px solid var(--line-strong);
+  border-radius: 4px; padding: 1px 5px; color: var(--fg-2);
+}
+@media (max-width: 720px) { .gx__foot .gx__hint { display: none; } }
+
+/* ---- Empty / degraded graph ---- */
+.gx__blank {
+  position: absolute; inset: 0; z-index: var(--z-raised);
+  display: grid; place-items: center; padding: var(--s-6);
+  background: var(--ink-900);
+}
+
+/* ---- Concept drawer specifics ---- */
+.concept-glyph {
+  width: 34px; height: 34px; flex: none;
+  border-radius: 8px; display: grid; place-items: center;
+  background: var(--ink-810); border: 1px solid var(--line);
+}
+.seg-list { display: grid; gap: 2px; }
+.seg {
+  display: flex; align-items: center; gap: var(--s-3); width: 100%;
+  text-align: left; background: none; border: 0;
+  border-radius: var(--r-ctl); padding: 10px; color: var(--fg-1);
+  transition: background var(--dur-1);
+}
+.seg:hover { background: var(--ink-810); color: var(--fg-0); }
+.seg__time {
+  font-family: var(--font-mono); font-size: var(--t-micro);
+  color: var(--accent); background: var(--accent-wash);
+  border-radius: 4px; padding: 3px 6px; flex: none;
+}
+.seg__meta { display: block; font-size: var(--t-micro); color: var(--fg-3); margin-top: 3px; }
+.seg__title { display: block; font-size: var(--t-sm); color: var(--fg-0); }
+
+.chip-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip-row .none { font-size: var(--t-sm); color: var(--fg-3); }
+
+
+/* ---- Small screens: the controls become one scrollable strip so
+   they never eat a third of the canvas. ---- */
+@media (max-width: 720px) {
+  .gx__controls {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+    top: var(--s-3); left: var(--s-3); right: var(--s-3);
+  }
+  .gx__controls::-webkit-scrollbar { display: none; }
+  .gx__controls > * { flex: none; }
+  .gx__search { width: 170px; }
+  .gx__select { min-width: 108px; max-width: 130px; }
+  .gx__zoom { bottom: var(--s-3); right: var(--s-3); }
+  .gx__foot { bottom: var(--s-3); left: var(--s-3); }
+}
+
+/* ---- Legend in the status strip ---- */
+.gx__legend { display: inline-flex; align-items: center; gap: var(--s-3); flex-wrap: wrap; }
+.gx__legend .lg { display: inline-flex; align-items: center; gap: 5px; color: var(--fg-2); }
+.gx__legend .lg[hidden] { display: none; }
+@media (max-width: 900px) { .gx__legend { display: none; } }

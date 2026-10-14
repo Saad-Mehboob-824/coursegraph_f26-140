@@ -1,0 +1,2 @@
+# Evaluation playlists, compiled ahead of time by scripts/precompile.py.
+# One YouTube playlist URL or id per line. Lines starting with # are ignored.

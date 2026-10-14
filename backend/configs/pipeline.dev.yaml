@@ -1,0 +1,14 @@
+# Development pipeline: runs on any laptop, no GPU, no network.
+# Each line is one plug; swap a line to swap the implementation.
+stages:
+  - ingest.fixture
+  - transcribe.fixture
+  - segment.per_chunk
+  - extract.vocabulary:
+      vocabulary: [pointer, array, linked list, node, stack, queue, recursion, big o]
+  - label_roles.cue_words
+  - merge.exact_name
+  - edges.evidence:
+      base_probability: 0.6
+  - calibrate.basic:
+      enforce_at: 0.8

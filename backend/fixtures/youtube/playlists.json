@@ -1,0 +1,8 @@
+{
+  "kind": "youtube#playlistListResponse",
+  "pageInfo": {"totalResults": 1, "resultsPerPage": 5},
+  "items": [
+    {"kind": "youtube#playlist", "id": "PLtestDS0001",
+     "snippet": {"title": "Data Structures (test playlist)", "channelTitle": "Test Lectures"}}
+  ]
+}

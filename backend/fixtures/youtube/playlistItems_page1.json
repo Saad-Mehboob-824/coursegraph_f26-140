@@ -1,0 +1,9 @@
+{
+  "kind": "youtube#playlistItemListResponse",
+  "nextPageToken": "EAAaBlBUOkNBSQ",
+  "pageInfo": {"totalResults": 4, "resultsPerPage": 2},
+  "items": [
+    {"kind": "youtube#playlistItem", "contentDetails": {"videoId": "arrAy000001"}},
+    {"kind": "youtube#playlistItem", "contentDetails": {"videoId": "linkedLst02"}}
+  ]
+}

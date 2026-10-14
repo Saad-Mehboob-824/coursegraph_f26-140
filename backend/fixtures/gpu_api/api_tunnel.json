@@ -1,0 +1,13 @@
+{
+ "url": "https://api-coursegraph.vortyx.co",
+ "mode": "named",
+ "connected": true,
+ "log": [
+  "2026-10-14T11:34:40Z INF Starting tunnel tunnelID=60a72f5b-9a3f-4753-bde8-e6e6d2a7b88e",
+  "2026-10-14T11:34:40Z INF Version 2026.8.3 (Checksum f29324fe934d1e100617484c78deef803c4dc2cd351d645bbde42e96b4fccc5e)",
+  "2026-10-14T11:34:40Z INF GOOS: linux, GOVersion: go1.26.4, GoArch: amd64",
+  "2026-10-14T11:34:40Z INF Settings: map[p:http2 protocol:http2 token:*****]",
+  "2026-10-14T11:34:40Z INF Environmental variables map[CLOUDFLARE_TUNNEL_TOKEN:REDACTED]",
+  "2026-10-14T11:34:40Z INF Autoupdate frequency is set autoupdateFreq=86400000"
+ ]
+}

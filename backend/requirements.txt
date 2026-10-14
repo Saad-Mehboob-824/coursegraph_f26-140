@@ -1,0 +1,22 @@
+pydantic>=2.6
+pyyaml>=6.0
+fastapi>=0.110
+uvicorn>=0.29
+sqlalchemy>=2.0
+httpx>=0.27
+pytest>=8.0
+python-dotenv>=1.0
+psycopg[binary]>=3.1           # PostgreSQL driver (deployment); SQLite needs nothing
+
+# Real compiler plugs. The LLM is always a remote service (the lab GPU API), so there is
+# no local LLM; torch serves the MiniLM segmenter (sentence-transformers). On Windows,
+# `pip install torch` from PyPI is the CPU build.
+torch>=2.2
+sentence-transformers>=3.0
+faster-whisper>=1.1
+huggingface_hub>=0.24
+youtube-transcript-api>=1.2
+yt-dlp>=2025.1.0
+
+# Later on the lab PC:
+# ortools

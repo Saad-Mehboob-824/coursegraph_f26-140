@@ -1,0 +1,20 @@
+# secrets: API keys live in backend/.env (copy backend/.env.example)
+.env
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# downloaded models, caches and compile output: large, rebuilt on demand
+backend/models/
+backend/cache/
+backend/runs/
+
+# local databases (SQLite for development)
+*.db
+
+# web app
+node_modules/
+dist/

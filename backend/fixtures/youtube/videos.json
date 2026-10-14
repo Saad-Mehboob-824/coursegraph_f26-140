@@ -1,0 +1,18 @@
+{
+  "kind": "youtube#videoListResponse",
+  "pageInfo": {"totalResults": 3, "resultsPerPage": 3},
+  "items": [
+    {"kind": "youtube#video", "id": "stAcks00004",
+     "snippet": {"title": "Lecture 3: Stacks", "defaultAudioLanguage": "en"},
+     "contentDetails": {"duration": "PT45S", "caption": "false"},
+     "status": {"privacyStatus": "public", "license": "youtube"}},
+    {"kind": "youtube#video", "id": "arrAy000001",
+     "snippet": {"title": "Lecture 1: Arrays", "defaultAudioLanguage": "en"},
+     "contentDetails": {"duration": "PT1H2M3S", "caption": "true"},
+     "status": {"privacyStatus": "public", "license": "creativeCommon"}},
+    {"kind": "youtube#video", "id": "linkedLst02",
+     "snippet": {"title": "Lecture 2: Linked lists", "defaultAudioLanguage": "en"},
+     "contentDetails": {"duration": "PT10M5S", "caption": "true"},
+     "status": {"privacyStatus": "public", "license": "youtube"}}
+  ]
+}

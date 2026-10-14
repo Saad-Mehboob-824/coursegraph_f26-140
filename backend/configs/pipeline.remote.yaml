@@ -1,0 +1,38 @@
+# Real runs: the CPU stages run here, the LLM and Whisper run on the lab GPU API
+# (Qwen3-8B 4-bit and faster-whisper medium on the RTX 3080, through the Cloudflare tunnel).
+# Needs in .env: YOUTUBE_API_KEY, GPU_API_URL, GPU_API_KEY. The lab PC is only on while the
+# team is in the lab; when it is off, LLM stages raise GpuUnavailable and the compile worker
+# parks the job as waiting_for_gpu and retries. Health check: python scripts/download_models.py
+#   --config configs/pipeline.remote.yaml --verify
+# Run:  python -m modules.compiler.cli run --config configs/pipeline.remote.yaml
+#         --playlist "<playlist URL or id>" --out runs/<name>
+stages:
+  - ingest.youtube:
+      max_videos: 0
+  - transcribe.captions_then_whisper:
+      languages: [en]
+      accept_auto_captions: true
+      allow_audio_download: false      # true only for openly licensed playlists (MIT OCW)
+      whisper: auto                    # lab API; local small if the lab is unreachable
+      model: small                     # the local fallback
+      compute_type: auto               # int8 on CPU
+  - segment.embedding_drop:
+      model: all-MiniLM-L6-v2
+      window: 2
+      threshold: 0.4
+      min_seconds: 60
+      max_seconds: 360
+  - extract.llm:
+      backend: remote
+      model: qwen3-8b                  # a key from GET /api/models
+      max_words: 800
+      timeout: 300
+  - label_roles.llm:
+      backend: remote
+      model: qwen3-8b
+      timeout: 300
+  - merge.exact_name
+  - edges.evidence:
+      base_probability: 0.6
+  - calibrate.basic:
+      enforce_at: 0.8

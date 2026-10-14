@@ -1,0 +1,7 @@
+.env
+models/
+cache/
+runs/
+__pycache__/
+*.pyc
+*.db

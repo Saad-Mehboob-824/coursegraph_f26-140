@@ -1,0 +1,8 @@
+{
+  "kind": "youtube#playlistItemListResponse",
+  "pageInfo": {"totalResults": 4, "resultsPerPage": 2},
+  "items": [
+    {"kind": "youtube#playlistItem", "contentDetails": {"videoId": "deletedVid3"}},
+    {"kind": "youtube#playlistItem", "contentDetails": {"videoId": "stAcks00004"}}
+  ]
+}

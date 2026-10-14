@@ -1,0 +1,5 @@
+[
+  {"start": 0.0, "end": 5.2, "text": " A heap is a tree where every parent is smaller than its children."},
+  {"start": 5.2, "end": 11.0, "text": " We use the heap as the priority queue inside Dijkstra."},
+  {"start": 11.0, "end": 15.4, "text": " Inserting into a heap takes log n time."}
+]

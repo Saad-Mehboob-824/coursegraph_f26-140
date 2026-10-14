@@ -1,0 +1,12 @@
+{
+  "_about": "Replies for extract.llm on the tiny_ds segments from segment.per_chunk, one list of attempts per segment. Hand-made in the shapes a small model returns.",
+  "v1-s1": ["```json\n{\"mentions\": [{\"concept\": \"Array\", \"quote\": \"An array is a block of memory\", \"time\": 0.0}, {\"concept\": \"index\", \"quote\": \"any element can be found by its index\", \"time\": 120.0}]}\n```"],
+  "v1-s2": ["{\"mentions\": [{\"concept\": \"pointer\", \"quote\": \"We access an array element with a pointer to the start\", \"time\": 180.0}, {\"concept\": \"recursion\", \"quote\": \"Later we will see recursion on arrays\", \"time\": 400.0}, {\"concept\": \"hash table\", \"quote\": \"a hash table maps keys to values\", \"time\": 300.0}]}"],
+  "v1-s3": ["{\"mentions\": [{\"concept\": \"big o\", \"quote\": \"Big O of array access is constant\", \"time\": 420.0}, {\"concept\": \"linked list\"",
+            "{\"mentions\": [{\"concept\": \"big o\", \"quote\": \"Big O of array access is constant\", \"time\": 420.0}, {\"concept\": \"linked list\", \"quote\": \"Next week we look at linked lists\", \"time\": 540.0}]}"],
+  "v2-s1": ["{\"mentions\": [{\"concept\": \"array\", \"quote\": \"an array stores elements next to each other\", \"time\": 5.0}]}"],
+  "v2-s2": ["{\"mentions\": [{\"concept\": \"linked list\", \"quote\": \"A linked list is a chain of node where each node holds a value\", \"time\": 120.0}, {\"concept\": \"node\", \"quote\": \"each node holds a value and a pointer to the next node\", \"time\": 200.0}, {\"concept\": \"pointer\", \"quote\": \"a pointer to the next node\", \"time\": 300.0}, {\"concept\": \"memory\", \"quote\": \"each node holds a value\", \"time\": 200.0}]}"],
+  "v2-s3": ["{\"mentions\": [{\"concept\": \"node\", \"quote\": \"A node is a small record\", \"time\": 400.0}, {\"concept\": \"linked list\", \"quote\": \"Inserting into a linked list only changes one pointer\", \"time\": 500.0}, {\"concept\": \"pointer\", \"quote\": \"only changes one pointer\", \"time\": 500.0}, {\"concept\": \"array\", \"quote\": \"unlike an array\", \"time\": 650.0}, {\"concept\": \"thing\", \"quote\": \"A node is a small record\", \"time\": 400.0}]}"],
+  "v3-s1": ["Sure! The concepts here are stack and linked list.", "The concepts are: stack, linked list, node."],
+  "v3-s2": ["{\"mentions\": [{\"concept\": \"stack\", \"quote\": \"Each push on the stack is constant time\", \"time\": 300.0}, {\"concept\": \"big O\", \"quote\": \"constant time in big O terms\", \"time\": 450.0}]}"]
+}

@@ -1,0 +1,6 @@
+{"kind": "manual", "language": "en", "snippets": [
+  {"text": "Today we look at shortest paths. Dijkstra's algorithm finds them on a weighted graph.", "start": 0.0, "duration": 6.5},
+  {"text": "Dijkstra keeps a priority queue of vertices ordered by their tentative distance.", "start": 6.5, "duration": 6.0},
+  {"text": "Each step, Dijkstra takes the closest vertex and relaxes its edges.", "start": 12.5, "duration": 5.5},
+  {"text": "Relaxing an edge means checking whether going through it gives a shorter path.", "start": 18.0, "duration": 6.0}
+]}

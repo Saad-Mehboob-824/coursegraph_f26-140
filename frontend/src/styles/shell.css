@@ -1,0 +1,262 @@
+/* ============================================================
+   Application shell
+   One persistent frame for the whole product: a collapsible rail
+   on the left, the routed view on the right. Screens render into
+   the view and never draw their own chrome.
+   ============================================================ */
+
+:root {
+  --rail-w: 252px;
+  --rail-w-collapsed: 64px;
+}
+
+/* The frame is fixed and the view scrolls inside it, so the rail and
+   the view header never travel with the content. */
+.shell {
+  display: grid;
+  grid-template-columns: var(--rail-w) minmax(0, 1fr);
+  height: 100dvh;
+  overflow: hidden;
+  transition: grid-template-columns var(--dur-3) var(--ease-out);
+}
+.shell[data-sidebar="collapsed"] { grid-template-columns: var(--rail-w-collapsed) minmax(0, 1fr); }
+
+.shell__view { min-width: 0; min-height: 0; display: flex; flex-direction: column; overflow: hidden; }
+
+/* ---------- The rail ---------- */
+.rail {
+  height: 100%;
+  display: flex; flex-direction: column;
+  background: var(--ink-870);
+  border-right: 1px solid var(--line-soft);
+  padding: var(--s-3);
+  gap: var(--s-2);
+  overflow: hidden;
+  z-index: var(--z-sticky);
+}
+
+.rail__head { display: flex; align-items: center; gap: var(--s-2); height: 40px; flex: none; }
+.rail__brand {
+  display: flex; align-items: center; gap: 10px;
+  color: var(--fg-0); text-decoration: none;
+  font-weight: 800; letter-spacing: -0.025em; font-size: 1rem;
+  padding: 0 6px; min-width: 0; flex: 1;
+}
+.rail__brand:hover { color: var(--fg-0); }
+.rail__brand .brand__mark { flex: none; }
+
+/* Labels collapse to nothing rather than wrapping or overflowing. */
+.rail__label {
+  white-space: nowrap; overflow: hidden;
+  transition: opacity var(--dur-2) var(--ease-out);
+}
+.shell[data-sidebar="collapsed"] .rail__label { opacity: 0; pointer-events: none; }
+
+.rail__collapse {
+  width: 30px; height: 30px; flex: none;
+  border: 0; background: transparent; border-radius: 6px;
+  color: var(--fg-3); display: grid; place-items: center; font-size: 16px;
+  transition: color var(--dur-1), background var(--dur-1);
+}
+.rail__collapse:hover { color: var(--fg-0); background: var(--ink-810); }
+/* At 64px the mark stays and the wordmark goes; the toggle drops to
+   its own row beneath so both survive the collapse. Labels are taken
+   out of layout entirely rather than faded, because a zero-opacity
+   span still holds its width and its flex gap, which is what pulls a
+   centred icon off centre. */
+.shell[data-sidebar="collapsed"] .rail__label,
+.shell[data-sidebar="collapsed"] .rail__badge { display: none; }
+.shell[data-sidebar="collapsed"] .rail__head {
+  flex-direction: column; height: auto; gap: 2px; padding-bottom: 2px;
+}
+.shell[data-sidebar="collapsed"] .rail__brand {
+  flex: none; width: 38px; height: 34px; padding: 0;
+  justify-content: center; gap: 0;
+}
+.shell[data-sidebar="collapsed"] .rail__new {
+  width: 38px; height: 38px; padding: 0; gap: 0;
+  justify-content: center; align-self: center;
+}
+.shell[data-sidebar="collapsed"] .rail__item { justify-content: center; padding: 0; gap: 0; }
+.shell[data-sidebar="collapsed"] .rail__user {
+  justify-content: center; padding: 0; gap: 0;
+}
+.shell[data-sidebar="collapsed"] .rail__user > i { display: none; }
+
+.rail__new {
+  display: flex; align-items: center; gap: 10px;
+  height: 38px; padding: 0 11px; margin-top: var(--s-2);
+  border-radius: var(--r-ctl);
+  background: var(--accent); color: var(--accent-ink);
+  border: 0; font-size: var(--t-sm); font-weight: 700;
+  text-decoration: none; overflow: hidden; flex: none;
+  transition: background var(--dur-1), transform var(--dur-1);
+}
+.rail__new:hover { background: var(--accent-hi); color: var(--accent-ink); }
+.rail__new:active { transform: translateY(1px); }
+.rail__new i { font-size: 17px; flex: none; }
+
+.rail__scroll { flex: 1; overflow-y: auto; overflow-x: hidden; margin-top: var(--s-3); }
+.rail__scroll::-webkit-scrollbar { width: 6px; }
+
+.rail__group { display: grid; gap: 2px; }
+.rail__group + .rail__group { margin-top: var(--s-5); }
+.rail__heading {
+  font-size: var(--t-micro); font-weight: 700; color: var(--fg-3);
+  padding: 0 11px var(--s-2);
+  white-space: nowrap; overflow: hidden;
+}
+.shell[data-sidebar="collapsed"] .rail__heading {
+  opacity: 0; height: 8px; padding-bottom: 0;
+}
+
+.rail__item {
+  display: flex; align-items: center; gap: 11px;
+  height: 36px; padding: 0 11px;
+  border-radius: var(--r-ctl);
+  color: var(--fg-1); text-decoration: none;
+  font-size: var(--t-sm); font-weight: 600;
+  border: 0; background: transparent; width: 100%;
+  overflow: hidden; text-align: left;
+  transition: background var(--dur-1), color var(--dur-1);
+}
+.rail__item:hover { background: var(--ink-810); color: var(--fg-0); }
+.rail__item[aria-current="page"] { background: var(--ink-780); color: var(--fg-0); }
+.rail__item > i { font-size: 18px; flex: none; width: 18px; text-align: center; }
+.rail__item .rail__label { flex: 1; text-overflow: ellipsis; }
+.rail__item .rail__badge {
+  font-family: var(--font-mono); font-size: 10px; color: var(--fg-3); flex: none;
+}
+
+/* Course rows carry the chapter glyph vocabulary from the graph. */
+.rail__course > .glyph {
+  width: 18px; height: 18px; flex: none;
+  display: grid; place-items: center;
+}
+.rail__course .dot {
+  width: 7px; height: 7px; border-radius: 50%; flex: none;
+}
+
+.rail__foot { flex: none; border-top: 1px solid var(--line-soft); padding-top: var(--s-2); margin-top: var(--s-2); }
+
+.rail__user {
+  display: flex; align-items: center; gap: 10px;
+  width: 100%; height: 44px; padding: 0 8px;
+  border: 0; background: transparent; border-radius: var(--r-ctl);
+  color: var(--fg-0); overflow: hidden; text-align: left;
+  transition: background var(--dur-1);
+}
+.rail__user:hover { background: var(--ink-810); }
+.avatar {
+  display: grid; place-items: center; flex: none;
+  width: 30px; height: 30px; border-radius: 50%;
+  background: var(--accent-wash); border: 1px solid var(--accent-dim);
+  color: var(--accent);
+  font-size: 11.5px; font-weight: 800; letter-spacing: 0.04em;
+  text-transform: uppercase; line-height: 1;
+  /* the cap-height of two initials sits high in the box; nudge it down */
+  padding-top: 1px;
+}
+.rail__user .avatar { width: 30px; height: 30px; }
+.rail__user__id { min-width: 0; flex: 1; }
+.rail__user__id strong { display: block; font-size: var(--t-xs); font-weight: 700;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rail__user__id span { display: block; font-size: 10.5px; color: var(--fg-3);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rail__user > i { color: var(--fg-3); font-size: 14px; flex: none; }
+
+.rail__auth { display: grid; gap: var(--s-2); }
+.shell[data-sidebar="collapsed"] .rail__auth .btn { padding: 0; }
+
+/* ---------- User menu popover ---------- */
+.menu {
+  position: fixed; z-index: var(--z-overlay);
+  min-width: 232px;
+  background: var(--ink-840);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-card);
+  box-shadow: var(--shadow-3);
+  padding: 5px;
+  animation: menu-in var(--dur-2) var(--ease-out);
+}
+@keyframes menu-in { from { opacity: 0; transform: translateY(6px) scale(.98); } to { opacity: 1; transform: none; } }
+.menu__head {
+  padding: 10px 11px 11px; margin-bottom: 4px;
+  border-bottom: 1px solid var(--line-soft);
+}
+.menu__head strong { display: block; font-size: var(--t-sm); }
+.menu__head span { display: block; font-size: var(--t-micro); color: var(--fg-3); margin-top: 2px;
+  overflow: hidden; text-overflow: ellipsis; }
+.menu__item {
+  display: flex; align-items: center; gap: 10px; width: 100%;
+  padding: 9px 11px; border: 0; background: transparent;
+  border-radius: 7px; color: var(--fg-1);
+  font-size: var(--t-sm); font-weight: 600; text-align: left; text-decoration: none;
+  transition: background var(--dur-1), color var(--dur-1);
+}
+.menu__item:hover, .menu__item:focus-visible { background: var(--ink-780); color: var(--fg-0); }
+.menu__item i { font-size: 16px; color: var(--fg-3); flex: none; }
+.menu__item:hover i { color: var(--fg-1); }
+.menu__item--danger { color: var(--state-fail); }
+.menu__item--danger:hover { background: var(--state-fail-wash); color: var(--state-fail); }
+.menu__item--danger i { color: var(--state-fail); }
+.menu__sep { height: 1px; background: var(--line-soft); margin: 4px 0; }
+
+/* ---------- View header, shared by every routed screen ---------- */
+.view-head {
+  height: 56px; flex: none;
+  display: flex; align-items: center; gap: var(--s-3);
+  padding-inline: var(--s-5);
+  border-bottom: 1px solid var(--line-soft);
+  background: var(--ink-870);
+  z-index: calc(var(--z-sticky) - 1);
+}
+.view-head h1, .view-head .view-title {
+  font-size: 0.98rem; font-weight: 700; letter-spacing: -0.015em;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.view-head .crumb {
+  font-size: var(--t-xs); color: var(--fg-3);
+  display: flex; align-items: center; gap: 7px; flex: none;
+}
+.view-head .crumb a { color: var(--fg-2); text-decoration: none; }
+.view-head .crumb a:hover { color: var(--fg-0); }
+.view-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+
+.rail-toggle-mobile { display: none; }
+
+/* ---------- Mobile: the rail becomes an off-canvas drawer ---------- */
+@media (max-width: 900px) {
+  .shell, .shell[data-sidebar="collapsed"] { grid-template-columns: minmax(0, 1fr); }
+  .rail {
+    position: fixed; inset: 0 auto 0 0;
+    width: var(--rail-w);
+    transform: translateX(-101%);
+    transition: transform var(--dur-3) var(--ease-out);
+    box-shadow: var(--shadow-3);
+  }
+  .shell[data-mobile-rail="open"] .rail { transform: none; }
+  .shell[data-sidebar="collapsed"] .rail__label,
+  .shell[data-sidebar="collapsed"] .rail__heading { opacity: 1; height: auto; padding-bottom: var(--s-2); }
+  .rail__collapse { display: none; }
+  .rail-toggle-mobile {
+    display: grid; place-items: center;
+    width: 34px; height: 34px; flex: none;
+    border: 0; background: transparent; border-radius: 7px;
+    color: var(--fg-1); font-size: 19px;
+  }
+  .rail-toggle-mobile:hover { background: var(--ink-810); color: var(--fg-0); }
+  .rail-scrim {
+    position: fixed; inset: 0; z-index: calc(var(--z-sticky) - 1);
+    background: rgba(5, 9, 11, .6);
+    animation: fade var(--dur-2) var(--ease-out);
+  }
+  .view-head { padding-inline: var(--s-3); }
+}
+/* Phones: the title and the primary tools stay; context chips go. */
+@media (max-width: 640px) {
+  .view-head .crumb, .view-head .chip { display: none; }
+  .view-head { gap: var(--s-2); overflow-x: auto; scrollbar-width: none; }
+  .view-head::-webkit-scrollbar { display: none; }
+  .view-head .btn { flex: none; }
+}

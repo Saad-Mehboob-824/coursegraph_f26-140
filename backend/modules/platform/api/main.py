@@ -111,6 +111,27 @@ def list_jobs(limit: int = 20):
         return [_job_summary(j) for j in jobs]
 
 
+RUNS = os.getenv("RUNS_DIR", "runs")
+
+
+@app.get("/courses/{course_id}/graph")
+def course_graph(course_id: int):
+    """A compiled course's graph (the course id is its compile job's id), with the mentions
+    of the run so the map can show the evidence behind each concept and link."""
+    with SessionLocal() as s:
+        job = s.get(CompileJob, course_id)
+        if not job:
+            raise HTTPException(404, "no such course")
+        if job.status != "ready" or not job.graph:
+            raise HTTPException(409, f"course {course_id} is not compiled yet ({job.status})")
+        mentions = []
+        found = sorted(Path(RUNS, f"job-{job.id}").glob("*_mentions.json"))
+        if found:                                   # the last one has the roles
+            mentions = json.loads(found[-1].read_text(encoding="utf-8"))
+        return {"course_id": job.id, "title": job.title or job.playlist, "meta": job.meta or {},
+                "graph": job.graph, "mentions": mentions}
+
+
 @app.post("/jobs/{job_id}/retry")
 def retry_job(job_id: int):
     """Queue a failed (or waiting) job again; finished stages are cached, so it resumes cheaply."""

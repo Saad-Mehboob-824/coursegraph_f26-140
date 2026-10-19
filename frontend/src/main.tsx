@@ -16,6 +16,7 @@ import "./styles/review.css";
 import { Shell } from "./components/Shell";
 import { AddCourse } from "./pages/AddCourse";
 import { Compile } from "./pages/Compile";
+import { CourseMap } from "./pages/CourseMap";
 
 const router = createBrowserRouter([
   {
@@ -24,6 +25,7 @@ const router = createBrowserRouter([
       { path: "/", element: <Navigate to="/new" replace /> },
       { path: "/new", element: <AddCourse /> },
       { path: "/compile/:id", element: <Compile /> },
+      { path: "/course/:id/map", element: <CourseMap /> },
       { path: "*", element: <Navigate to="/new" replace /> },
     ],
   },

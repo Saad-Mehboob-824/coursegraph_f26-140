@@ -12,7 +12,11 @@ stages:
   - transcribe.captions_then_whisper:
       languages: [en]
       accept_auto_captions: true
-      allow_audio_download: false      # true only for openly licensed playlists (MIT OCW)
+      # mid evaluation: audio may be downloaded for any playlist that lacks English
+      # captions; it is used only to transcribe and deleted afterwards. The final version
+      # adds licence checks (Creative Commons only, or per-playlist opt-in).
+      allow_audio_download: true
+      keep_audio: false
       whisper: auto                    # lab API; local small if the lab is unreachable
       model: small                     # the local fallback
       compute_type: auto               # int8 on CPU

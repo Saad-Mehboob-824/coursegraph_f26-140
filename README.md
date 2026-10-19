@@ -128,14 +128,35 @@ pytest
 The tests never touch the network: YouTube, captions, Whisper, embeddings and the lab API
 are replaced by recorded replies in `backend/fixtures/`.
 
+## Ingestion (mid evaluation)
+
+Two sources of transcript text, tried in order for every video:
+
+1. **Captions**, read with `youtube-transcript-api`: the caption tracks the YouTube
+   player shows (manual first, then YouTube's auto-generated English). Instant and free.
+   Requests are spaced two seconds apart (`CAPTION_GAP_S`), because a quick burst gets
+   the IP blocked by YouTube for a while; a blocked video is not cached as missing, so
+   Retry tries it again.
+2. **Whisper**, when a video has no usable English captions: `yt-dlp` downloads the
+   video's original-language audio at 48 kbps (about 22 MB per lecture hour; never one
+   of YouTube's auto-dubbed tracks), it is transcribed by Whisper medium on the lab GPU
+   (local Whisper small if the lab is off), and the audio file is deleted once the
+   transcript is saved. `yt-dlp` uses Node as its JavaScript runtime and the
+   `yt-dlp-ejs` package for YouTube's challenges. YouTube can refuse a download from an IP
+   for a while (HTTP 403); that video is then skipped, the rest of the playlist goes on,
+   and Retry tries it again later.
+
+For the mid evaluation audio download is allowed for every playlist
+(`allow_audio_download: true` in `configs/pipeline.remote.yaml`); the audio is used only to
+transcribe and is not kept. The final version adds licence checks (Creative Commons only,
+or a per-playlist opt-in) and further ingestion methods.
+
+A second pass fixes misheard course terms ("copila" to "copula", "clayon" to "clayton")
+but never changes a real English word, using the word list in
+`backend/modules/compiler/stages/transcribe/english_words.txt`.
+
 ## Notes
 
-- **Captions** are read with `youtube-transcript-api`, which fetches the caption tracks
-  the YouTube player shows (manual, or YouTube's auto-generated English). YouTube can
-  block this from an IP for a while; the job then says so, and Retry tries again.
-- **Audio download** is off by default (`allow_audio_download: false`). Turn it on only
-  for openly licensed playlists such as MIT OpenCourseWare; the audio then goes to
-  Whisper on the lab GPU.
 - **Caching:** playlists, captions, transcripts and LLM replies are cached in
   `backend/cache/`, so nothing is fetched or asked twice and an interrupted compile
   resumes cheaply.

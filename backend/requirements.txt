@@ -17,6 +17,7 @@ faster-whisper>=1.1
 huggingface_hub>=0.24
 youtube-transcript-api>=1.2
 yt-dlp>=2025.1.0
+yt-dlp-ejs>=0.8          # yt-dlp's challenge-solver scripts for YouTube (run with Node)
 
 # Later on the lab PC:
 # ortools

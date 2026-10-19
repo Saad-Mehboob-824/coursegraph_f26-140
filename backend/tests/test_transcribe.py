@@ -112,12 +112,12 @@ def chunked(*texts):
 
 
 def test_inflections_and_protected_words_are_not_fixed():
-    ts = chunked("recursion " * 6 + "recursive recursions", "pointer " * 6 + "painter")
+    ts = chunked("recursion " * 6 + "recursive recursions", "pointer " * 6 + "pointar")
     fixes = find_corrections(ts)
     assert "recursive" not in fixes and "recursions" not in fixes
     assert not find_corrections(chunked("sorting " * 6 + "sorted", "binary " * 6 + "binaries"))
-    assert fixes == {"painter": "pointer"}
-    assert find_corrections(ts, protected=("painter",)) == {}
+    assert fixes == {"pointar": "pointer"}
+    assert find_corrections(ts, protected=("pointar",)) == {}
 
 
 def test_corrections_keep_the_original_case():
@@ -160,3 +160,136 @@ def test_word_forms_seen_in_a_real_playlist_are_not_fixed(rare, frequent):
 
 def test_a_real_misspelling_from_that_run_is_still_fixed():
     assert find_corrections(chunked("clayton " * 8 + "clayon")) == {"clayon": "clayton"}
+
+
+def recorded_formats():
+    return json.loads(Path("fixtures/youtube/ytdlp_formats.json").read_text(encoding="utf-8"))
+
+
+def test_audio_choice_is_the_original_language_at_48_kbps():
+    """Recorded formats of a real video: the English original plus 20 auto-dubbed tracks."""
+    import yt_dlp
+    info = recorded_formats()
+    with yt_dlp.YoutubeDL({"quiet": True, "format": whisper.AUDIO_FORMAT}) as ydl:
+        selector = ydl.build_format_selector(whisper.AUDIO_FORMAT)
+        picked = list(selector({"formats": info["formats"], "has_merged_format": False,
+                                "incomplete_formats": True}))[0]
+    assert picked["format_id"] == "139-20" and "original" in picked["format_note"]
+    assert picked["abr"] < 64                             # about 22 MB per lecture hour
+
+
+def test_without_bitrates_the_smallest_original_track_is_chosen():
+    import yt_dlp
+    formats = [{k: v for k, v in f.items() if k not in ("abr", "tbr")} for f in recorded_formats()["formats"]]
+    with yt_dlp.YoutubeDL({"quiet": True}) as ydl:
+        selector = ydl.build_format_selector(whisper.AUDIO_FORMAT)
+        picked = list(selector({"formats": formats, "has_merged_format": False, "incomplete_formats": True}))[0]
+    assert "original" in picked["format_note"] and picked["format_id"].startswith(("139", "249"))
+
+
+def test_download_uses_node_and_the_audio_choice(monkeypatch, tmp_path):
+    import yt_dlp
+    seen = {}
+
+    class FakeYDL:
+        def __init__(self, opts):
+            seen.update(opts)
+        def __enter__(self):
+            return self
+        def __exit__(self, *a):
+            return False
+        def extract_info(self, url, download):
+            seen["url"], seen["download"] = url, download
+            return {"ext": "m4a"}
+        def prepare_filename(self, info):
+            return str(tmp_path / "audio.m4a")
+
+    monkeypatch.setattr(yt_dlp, "YoutubeDL", FakeYDL)
+    assert whisper.download_audio("9o1JU5b2Tcw", tmp_path) == tmp_path / "audio.m4a"
+    assert seen["format"] == whisper.AUDIO_FORMAT and seen["js_runtimes"] == {"node": {}}
+    assert seen["url"].endswith("v=9o1JU5b2Tcw") and seen["download"] is True
+
+
+def test_caption_requests_are_spaced_out(monkeypatch):
+    import youtube_transcript_api
+    from youtube_transcript_api._errors import TranscriptsDisabled
+
+    class NoCaptions:
+        def list(self, video_id):
+            raise TranscriptsDisabled(video_id)
+
+    slept = []
+    monkeypatch.setattr(youtube_transcript_api, "YouTubeTranscriptApi", NoCaptions)
+    monkeypatch.setattr(whisper.time, "sleep", slept.append)
+    monkeypatch.setattr(whisper, "CAPTION_GAP_S", 2.0)
+    monkeypatch.setattr(whisper, "_last_caption_request", [0.0])
+    assert whisper.fetch_captions("a", ["en"], True) is None
+    assert whisper.fetch_captions("b", ["en"], True) is None
+    assert len(slept) == 1 and 1.5 < slept[0] <= 2.0      # the second waited for the gap
+
+
+def test_audio_is_deleted_after_transcribing_unless_kept(fakes, tmp_path):
+    transcribe(tmp_path, allow_audio_download=True)
+    assert not list((tmp_path / "cache").rglob("audio.*"))
+    assert list((tmp_path / "cache").rglob("asr_small.json"))     # the transcript stays
+
+
+def test_keep_audio_keeps_it(fakes, tmp_path):
+    transcribe(tmp_path, allow_audio_download=True, keep_audio=True)
+    assert list((tmp_path / "cache").rglob("audio.m4a"))
+
+
+COPULA_FALSE_FIXES = [("thought", "though"), ("properly", "property"), ("produce", "product"),
+                      ("comparing", "computing"), ("variance", "variable"), ("derivation", "deviation"),
+                      ("margins", "marginals"), ("familiar", "families"), ("understood", "understand"),
+                      ("simpler", "simple"), ("generative", "generate"), ("depending", "dependent"),
+                      ("dependents", "dependence"), ("structural", "structure"),
+                      ("independence", "independent")]
+
+
+@pytest.mark.parametrize("rare,frequent", COPULA_FALSE_FIXES)
+def test_none_of_the_copula_runs_false_fixes_happen_again(rare, frequent):
+    # every pair the Copula Short Course run wrongly corrected on 2026-10-14
+    assert find_corrections(chunked(f"{frequent} " * 8 + rare)) == {}
+
+
+@pytest.mark.parametrize("rare,frequent", [("copila", "copula"), ("clayon", "clayton"),
+                                           ("bivariant", "bivariate"), ("dykstra", "dijkstra")])
+def test_the_real_misspellings_are_still_fixed(rare, frequent):
+    assert find_corrections(chunked(f"{frequent} " * 8 + rare)) == {rare: frequent}
+
+
+def test_a_real_word_is_a_misspelling_only_when_asked():
+    ts = chunked("pointer " * 8 + "painter")
+    assert find_corrections(ts) == {}
+    assert find_corrections(ts, skip_english=False) == {"painter": "pointer"}
+
+
+def test_a_refused_download_skips_that_video_only(fakes, monkeypatch, tmp_path):
+    def refused(video_id, dest):
+        raise RuntimeError("ERROR: unable to download video data: HTTP Error 403: Forbidden")
+    monkeypatch.setattr(whisper, "download_audio", refused)
+    out, ctx = transcribe(tmp_path, allow_audio_download=True)
+    assert [t.video_id for t in out] == ["manual00001", "autocap0002"]      # the others go on
+    assert any("nocaps00003: audio download failed (unable to download video data: HTTP Error 403"
+               in line for line in ctx.log)
+    assert not list((tmp_path / "cache").rglob("asr_*.json"))             # nothing cached as missing
+
+
+def test_only_refused_downloads_name_that_as_the_reason(fakes, monkeypatch, tmp_path):
+    monkeypatch.setattr(whisper, "fetch_captions", lambda *a: None)
+    monkeypatch.setattr(whisper, "download_audio",
+                        lambda *a: (_ for _ in ()).throw(RuntimeError("HTTP Error 403: Forbidden")))
+    with pytest.raises(RuntimeError, match="YouTube refused the audio download for 3 of 3 videos"):
+        transcribe(tmp_path, allow_audio_download=True)
+
+
+def test_a_partial_download_is_not_taken_for_audio(fakes, monkeypatch, tmp_path):
+    vdir = tmp_path / "cache" / "videos" / "nocaps00003"
+    vdir.mkdir(parents=True)
+    (vdir / "audio.m4a.part").write_bytes(b"half")
+    downloads = []
+    real = whisper.download_audio
+    monkeypatch.setattr(whisper, "download_audio", lambda v, d: downloads.append(v) or real(v, d))
+    transcribe(tmp_path, allow_audio_download=True)
+    assert downloads == ["nocaps00003"]                 # downloaded again, the .part ignored

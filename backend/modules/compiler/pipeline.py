@@ -49,6 +49,8 @@ def compile_playlist(config_path, playlist_path, run_dir, on_stage=None) -> Cour
     entries = stage_entries(config)
     run_dir = Path(run_dir)
     run_dir.mkdir(parents=True, exist_ok=True)
+    for old in run_dir.glob("[0-9][0-9]_*.json"):   # a previous compile into this folder
+        old.unlink()
     (run_dir / "config.yaml").write_text(Path(config_path).read_text())
     artifacts: dict = {}
     timings = {}

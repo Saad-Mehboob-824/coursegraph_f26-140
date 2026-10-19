@@ -91,3 +91,10 @@ def test_on_stage_reports_a_failure(tmp_path, monkeypatch):
         compile_playlist("configs/pipeline.dev.yaml", "fixtures/playlists/tiny_ds.json", tmp_path,
                          on_stage=events.append)
     assert events[-1]["name"] == "edges.evidence" and events[-1]["status"] == "failed"
+
+
+def test_a_new_compile_clears_files_left_by_an_earlier_one(tmp_path):
+    (tmp_path / "09_stale.json").write_text("{}")         # e.g. from a longer pipeline
+    compile_playlist("configs/pipeline.dev.yaml", "fixtures/playlists/tiny_ds.json", tmp_path)
+    names = sorted(p.name for p in tmp_path.glob("[0-9][0-9]_*.json"))
+    assert "09_stale.json" not in names and names[-1] == "08_graph.json"

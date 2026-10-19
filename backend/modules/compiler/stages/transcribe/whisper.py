@@ -8,23 +8,35 @@ Whisper runs on the lab GPU API (faster-whisper medium) when GPU_API_URL is set 
 lab answers; otherwise, or when the upload fails because the lab is off, it falls back to
 local faster-whisper `model` (small, int8 on CPU). The log says which path was used.
 Everything fetched or transcribed is cached in cache/videos/<video_id>/, so a rerun never
-fetches or transcribes twice.
+fetches or transcribes twice. The downloaded audio is deleted once its transcript is saved
+(`keep_audio: false`), since only the transcript is used.
+
+Audio comes from yt-dlp: the 48 kbps audio-only stream of the video's original language
+(not one of YouTube's auto-dubbed tracks), about 22 MB per lecture hour, which keeps the
+upload to the lab under Cloudflare's 100 MB limit for lectures of up to four hours.
+yt-dlp needs a JavaScript runtime for YouTube; Node is used (YTDLP_JS_RUNTIME to change).
+Caption requests are spaced CAPTION_GAP_S seconds apart (default 2), since a quick burst
+of them gets the IP blocked by YouTube for a while.
 
 Params:
     languages             caption languages, in order of preference   (default [en])
     accept_auto_captions  use auto-generated captions                 (default true)
-    allow_audio_download  openly licensed playlists only              (default false)
+    allow_audio_download  download audio for Whisper                  (default false)
+    keep_audio            keep the audio after transcribing            (default false)
     whisper               auto (lab API, else local) | remote | local  (default auto)
     model                 local Whisper size or repo                  (default small)
     device, compute_type  auto: cuda/float16 with a GPU, else cpu/int8
     beam_size             Whisper beam size                           (default 5)
     fix_terms             run the second pass                         (default true)
-    term_min_count, term_min_len, term_max_rare, term_ratio, protected_terms
+    term_min_count, term_min_len, term_max_rare, term_ratio, protected_terms,
+    term_skip_english     never change a real English word            (default true)
 """
 from __future__ import annotations
 import html
 import json
+import os
 import re
+import time
 from pathlib import Path
 from contracts import Transcript, TranscriptChunk
 from modules.compiler import gpu_api
@@ -33,6 +45,14 @@ from modules.compiler.stage import PipelineContext, register
 from modules.compiler.stages.transcribe.terms import apply_corrections, find_corrections
 
 DEFAULT_MODEL = "small"
+# yt-dlp format choice: original-language audio at 48 kbps (m4a when there is one); when
+# bitrates are unknown, the smallest original-language track, never a large one
+AUDIO_FORMAT = ("bestaudio[ext=m4a][abr<=64][format_note*=original]/bestaudio[ext=m4a][abr<=64]"
+                "/bestaudio[abr<=64][format_note*=original]/bestaudio[abr<=64]"
+                "/worstaudio[format_note*=original]/worstaudio")
+JS_RUNTIME = os.getenv("YTDLP_JS_RUNTIME", "node")
+CAPTION_GAP_S = float(os.getenv("CAPTION_GAP_S", "2"))
+_last_caption_request = [0.0]
 
 
 class CaptionsUnavailable(Exception):
@@ -45,6 +65,10 @@ def fetch_captions(video_id: str, languages: list[str], accept_auto: bool) -> di
     from youtube_transcript_api import YouTubeTranscriptApi
     from youtube_transcript_api._errors import (CouldNotRetrieveTranscript, NoTranscriptFound,
                                                 TranscriptsDisabled, VideoUnavailable)
+    wait = _last_caption_request[0] + CAPTION_GAP_S - time.monotonic()
+    if wait > 0:                       # pace requests: bursts get the IP blocked
+        time.sleep(wait)
+    _last_caption_request[0] = time.monotonic()
     try:
         listing = YouTubeTranscriptApi().list(video_id)
         try:
@@ -64,10 +88,11 @@ def fetch_captions(video_id: str, languages: list[str], accept_auto: bool) -> di
 
 
 def download_audio(video_id: str, dest: Path) -> Path:
-    """Audio only, in the container YouTube serves (no ffmpeg needed; Whisper decodes it)."""
+    """Original-language audio only, in the container YouTube serves (no ffmpeg needed;
+    Whisper decodes it)."""
     import yt_dlp
-    opts = {"format": "bestaudio[ext=m4a]/bestaudio", "quiet": True, "noprogress": True,
-            "outtmpl": str(dest / "audio.%(ext)s")}
+    opts = {"format": AUDIO_FORMAT, "quiet": True, "noprogress": True,
+            "js_runtimes": {JS_RUNTIME: {}}, "outtmpl": str(dest / "audio.%(ext)s")}
     with yt_dlp.YoutubeDL(opts) as ydl:
         info = ydl.extract_info(f"https://www.youtube.com/watch?v={video_id}", download=True)
     return Path(ydl.prepare_filename(info))
@@ -136,18 +161,27 @@ class WhisperTranscribe:
     def run(self, ctx: PipelineContext, videos):
         p = ctx.params
         languages = list(p.get("languages", ["en"]))
-        self.blocked: set[str] = set()
+        self.blocked: set[str] = set()               # caption request refused by YouTube
+        self.download_failed: dict[str, str] = {}    # audio download refused or broken
         out: list[Transcript] = []
         for k, v in enumerate(videos, start=1):
             ctx.progress(k - 1, len(videos), f"video {k} of {len(videos)}: {v.title}")
             t = self._one(ctx, v.id, languages)
-            if t is None and v.id in self.blocked:
-                ctx.info(f"WARNING {v.id}: YouTube blocked the caption request; skipped this time")
-            elif t is None:
-                ctx.info(f"WARNING {v.id}: no English captions and audio download is off; skipped")
-            else:
+            if t is not None:
                 out.append(t)
+            elif v.id in self.download_failed:
+                ctx.info(f"WARNING {v.id}: audio download failed ({self.download_failed[v.id]}); "
+                         "skipped this time")
+            elif v.id in self.blocked:
+                ctx.info(f"WARNING {v.id}: YouTube blocked the caption request; skipped this time")
+            else:
+                ctx.info(f"WARNING {v.id}: no English captions and audio download is off; skipped")
         ctx.progress(len(videos), len(videos), f"{len(out)} of {len(videos)} videos transcribed")
+        if not out and self.download_failed:
+            raise RuntimeError(
+                f"no transcripts: YouTube refused the audio download for {len(self.download_failed)} "
+                f"of {len(videos)} videos (for example: {next(iter(self.download_failed.values()))}). "
+                "Try again later: nothing was cached as missing.")
         if not out and self.blocked:
             raise RuntimeError(
                 f"no transcripts: YouTube blocked caption requests from this machine's IP for "
@@ -194,7 +228,13 @@ class WhisperTranscribe:
         else:
             if not p.get("allow_audio_download", False):
                 return None
-            audio = next(iter(sorted(vdir.glob("audio.*"))), None) or download_audio(video_id, vdir)
+            # a finished download from an earlier run; never a partial one (.part, .ytdl)
+            done = [f for f in sorted(vdir.glob("audio.*")) if f.suffix not in (".part", ".ytdl")]
+            try:
+                audio = done[0] if done else download_audio(video_id, vdir)
+            except Exception as e:          # yt-dlp: HTTP 403, bot check, network
+                self.download_failed[video_id] = str(e).replace("ERROR: ", "").splitlines()[0][:160]
+                return None
             license_ = (_read(vdir / 'meta.json') or {}).get('license', 'unknown')
             segs = None
             if mode in ("auto", "remote") and gpu_api.configured():
@@ -216,7 +256,9 @@ class WhisperTranscribe:
                 ctx.info(f"{video_id}: whisper {model} locally on {device}/{compute} (license: {license_})")
                 segs = asr(audio, model, device, compute, int(p.get("beam_size", 5)), languages[0])
                 _write(local_file, segs)
-        chunks = [TranscriptChunk(start=round(s["start"], 2), end=round(s["end"], 2), text=clean(s["text"]))
+            if not p.get("keep_audio", False):     # only the transcript is used from here on
+                Path(audio).unlink(missing_ok=True)
+        chunks =[TranscriptChunk(start=round(s["start"], 2), end=round(s["end"], 2), text=clean(s["text"]))
                   for s in segs if clean(s["text"])]
         return Transcript(video_id=video_id, source="asr", chunks=chunks)
 
@@ -225,7 +267,8 @@ class WhisperTranscribe:
         fixes = find_corrections(
             transcripts, min_count=int(p.get("term_min_count", 4)), min_len=int(p.get("term_min_len", 6)),
             max_rare=int(p.get("term_max_rare", 2)), ratio=float(p.get("term_ratio", 4.0)),
-            protected=tuple(p.get("protected_terms", ())))
+            protected=tuple(p.get("protected_terms", ())),
+            skip_english=bool(p.get("term_skip_english", True)))
         fixed, log = apply_corrections(transcripts, fixes)
         for r in log:
             ctx.info(f"term fix {r['video_id']} @{r['time']:.0f}s: {r['from']} -> {r['to']}")

@@ -16,7 +16,11 @@ YT_URL = "https://www.youtube.com/playlist?list=PLtestDS0001"
 
 
 @pytest.fixture(autouse=True)
-def fresh_db():
+def fresh_db(monkeypatch, tmp_path):
+    """An empty database, and run folders in tmp_path: test jobs must never write into the
+    real backend/runs/, where job numbers would collide with real compiles."""
+    from modules.platform.worker import run as worker
+    monkeypatch.setattr(worker, "RUNS", str(tmp_path / "runs"))
     Base.metadata.drop_all(engine)
     Base.metadata.create_all(engine)
 
@@ -183,3 +187,20 @@ def test_a_job_left_running_by_a_stopped_worker_is_queued_again(c):
     assert c.get(f"/jobs/{job_id}").json()["status"] == "queued"
     drain()
     assert c.get(f"/jobs/{job_id}").json()["status"] == "ready"
+
+
+def test_course_graph_after_compiling(c):
+    job_id = c.post("/courses", json={"playlist": FIXTURE}).json()["job_id"]
+    assert c.get(f"/courses/{job_id}/graph").status_code == 409          # not compiled yet
+    drain()
+    r = c.get(f"/courses/{job_id}/graph").json()
+    assert r["course_id"] == job_id and r["title"].startswith("Tiny data structures")
+    g = r["graph"]
+    assert len(g["concepts"]) == 7 and len(g["edges"]) == 6 and len(g["segments"]) == 8
+    ids = {m["id"] for m in r["mentions"]}
+    assert all(e["evidence_mention_id"] in ids for e in g["edges"])      # every link has its quote
+    assert all(m["role"] for m in r["mentions"])                         # the labelled mentions
+
+
+def test_course_graph_of_a_missing_course_is_404(c):
+    assert c.get("/courses/999/graph").status_code == 404

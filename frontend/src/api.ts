@@ -73,6 +73,29 @@ export interface Job extends JobSummary {
   retry_at: string | null;
 }
 
+export interface GraphVideo { id: string; title: string; position: number; duration_s: number }
+export interface GraphSegment { id: string; video_id: string; start: number; end: number; text: string; kind: string }
+export interface GraphConcept {
+  id: string; name: string; aliases: string[]; definition: string; taught: boolean;
+  teaching_segment_id: string | null;
+}
+export interface GraphEdge {
+  prereq: string; target: string; probability: number; evidence_mention_id: string | null;
+  status: "proposed" | "soft" | "enforced" | "rejected";
+}
+export interface GraphMention {
+  id: string; segment_id: string; concept_name: string; quote: string; time: number;
+  role: "teach" | "use" | "review" | "forward" | null; confidence: number;
+}
+export interface CourseGraphResponse {
+  course_id: number;
+  title: string;
+  meta: Job["meta"];
+  graph: { course_id: string; playlist_id: string; videos: GraphVideo[]; segments: GraphSegment[];
+           concepts: GraphConcept[]; edges: GraphEdge[] };
+  mentions: GraphMention[];
+}
+
 export const api = {
   preview: (url: string) => call<PlaylistPreview>(`/playlists/preview?url=${encodeURIComponent(url)}`),
   submit: (playlist: string) =>
@@ -83,4 +106,5 @@ export const api = {
   jobs: () => call<JobSummary[]>("/jobs"),
   job: (id: number | string) => call<Job>(`/jobs/${id}`),
   retry: (id: number | string) => call<JobSummary>(`/jobs/${id}/retry`, { method: "POST" }),
+  courseGraph: (id: number | string) => call<CourseGraphResponse>(`/courses/${id}/graph`),
 };

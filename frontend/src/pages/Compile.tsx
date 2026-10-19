@@ -11,6 +11,9 @@ import { Badge, Bar, Icon, Metric, Notice, Tone } from "../components/ui";
 
 type CardState = "done" | "running" | "failed" | "blocked" | "queued";
 
+/** Log lines can be long (merge lists every hidden concept); the card shows the start. */
+const clamp = (line: string, max = 280) => (line.length > max ? line.slice(0, max - 1).trimEnd() + "…" : line);
+
 const LIVE = new Set(["queued", "running", "waiting_for_gpu"]);
 
 function cardState(job: Job, ev: StageEvent | undefined): CardState {
@@ -30,7 +33,7 @@ function StageCard({ plug, index, job, ev, onRetry }: {
   const pct = ev && ev.of ? (ev.done / ev.of) * 100 : 0;
   const lastLog = ev?.log?.length ? ev.log[ev.log.length - 1] : "";
   const body =
-    st === "done" ? lastLog || `Done in ${duration(ev!.seconds)}.`
+    st === "done" ? (lastLog ? clamp(lastLog) : `Done in ${duration(ev!.seconds)}.`)
       : st === "running" ? (ev!.detail ? `Working on ${ev!.detail}.` : "Starting.")
         : st === "failed" ? (job.error?.split("\n")[0] ?? "This stage stopped.")
           : st === "blocked" ? "Waiting. The lab GPU is not reachable, so this stage resumes when it is back."
@@ -48,7 +51,7 @@ function StageCard({ plug, index, job, ev, onRetry }: {
           const lines = (st === "done" ? ev.log.slice(0, -1) : ev.log).slice(-3);
           return lines.length > 0 && (
             <div className="stage__log">
-              {lines.map((line, i) => <code key={i}>{line}</code>)}
+              {lines.map((line, i) => <code key={i}>{clamp(line)}</code>)}
             </div>
           );
         })()}
@@ -123,6 +126,8 @@ export function Compile() {
   const started = Date.parse(job.created_at);
   const ended = job.finished_at ? Date.parse(job.finished_at) : now;
   const elapsed = Math.max(0, (ended - started) / 1000);
+  // compute time of the run that built the graph (a retried job also waited in between)
+  const stageSeconds = job.stages.reduce((sum, s) => sum + s.seconds, 0);
   const byName = new Map(job.stages.map((s) => [s.name, s]));
   const plan = job.pipeline.length ? job.pipeline : job.stages.map((s) => s.name);
   const remote = job.config.includes("remote");
@@ -156,7 +161,7 @@ export function Compile() {
         <div className="status-meta">
           <Metric value={meta.videos ?? "?"} label="videos" />
           <Metric value={meta.duration_s != null ? mins(meta.duration_s / 60) : "?"} label="of lectures" />
-          <Metric value={job.status === "ready" ? duration(elapsed)
+          <Metric value={job.status === "ready" ? duration(stageSeconds)
             : job.status === "waiting_for_gpu" ? "paused" : job.status === "failed" ? "stopped" : clock(elapsed)}
             label={job.status === "ready" ? "compile time" : live ? `elapsed · ${Math.round(job.progress * 100)}% done` : "elapsed"} />
           <Metric value={remote ? "RTX 3080" : "this PC"}
@@ -201,6 +206,9 @@ export function Compile() {
                 {plural(job.graph_summary.segments, "segment")} across {plural(job.graph_summary.videos, "video")}.
                 The map is cached: anyone who submits this playlist starts from it.</p>
             </div>
+            <Link className="btn btn--primary btn--sm" to={`/course/${job.job_id}/map`}>
+              <Icon name="graph" />Inspect The Graph
+            </Link>
           </div>
         )}
 

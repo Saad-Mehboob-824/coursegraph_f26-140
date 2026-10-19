@@ -10,11 +10,15 @@ conservative and every correction is logged for review:
 - a candidate misspelling occurs at most `max_rare` times and `ratio` times less often
 - distance at most 1 for terms up to 7 letters, 2 for longer ones
 - same first letter, and not just a suffix away (arrays, sorted, nodes stay as they are)
+- never a real English word (english_words.txt): auto captions mishear names and terms
+  ("copila", "clayon"), while a rare English word ("thought", "margins") is just rare
 - words in `protected` are never changed
 """
 from __future__ import annotations
 import re
 from collections import Counter
+from functools import lru_cache
+from pathlib import Path
 from contracts import Transcript
 
 # no apostrophes: "Dijkstra's" counts as "Dijkstra", so the possessive is never "fixed"
@@ -59,9 +63,21 @@ def edit_distance(a: str, b: str, limit: int = 3) -> int:
     return prev[-1]
 
 
-def _stems(word: str) -> set[str]:
+@lru_cache(maxsize=1)
+def english_words() -> frozenset[str]:
+    text = Path(__file__).with_name("english_words.txt").read_text(encoding="utf-8")
+    return frozenset(w for w in text.split() if not w.startswith("#"))
+
+
+def _strip(word: str) -> set[str]:
     return {word[:len(word) - len(s)] for s in SUFFIXES
             if word.endswith(s) and len(word) - len(s) >= 3}
+
+
+def _stems(word: str) -> set[str]:
+    """Stems with one or two endings removed: dependents -> dependent -> depend."""
+    one = _strip(word)
+    return one | {stem for w in one for stem in _strip(w)}
 
 
 def _inflection(a: str, b: str) -> bool:
@@ -71,10 +87,10 @@ def _inflection(a: str, b: str) -> bool:
 
 def find_corrections(transcripts: list[Transcript], min_count: int = 4, min_len: int = 6,
                      max_rare: int = 2, ratio: float = 4.0,
-                     protected: tuple[str, ...] = ()) -> dict[str, str]:
+                     protected: tuple[str, ...] = (), skip_english: bool = True) -> dict[str, str]:
     """Map of misspelling -> term, both lower case, from counts across the playlist."""
     counts = Counter(w.lower() for t in transcripts for c in t.chunks for w in WORD.findall(c.text))
-    keep = {p.lower() for p in protected}
+    keep = {p.lower() for p in protected} | (english_words() if skip_english else set())
     terms = [w for w, n in counts.items()
              if n >= min_count and len(w) >= min_len and w not in STOPWORDS]
     fixes: dict[str, str] = {}

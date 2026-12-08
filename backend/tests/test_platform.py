@@ -21,6 +21,7 @@ def fresh_db(monkeypatch, tmp_path):
     real backend/runs/, where job numbers would collide with real compiles."""
     from modules.platform.worker import run as worker
     monkeypatch.setattr(worker, "RUNS", str(tmp_path / "runs"))
+    monkeypatch.setenv("RUNS_DIR", str(tmp_path / "runs"))     # the API reads the same folder
     Base.metadata.drop_all(engine)
     Base.metadata.create_all(engine)
 
@@ -43,21 +44,21 @@ def test_submit_then_worker_compiles(c):
     job = c.get(f"/jobs/{job_id}").json()
     assert job["status"] == "ready" and job["title"].startswith("Tiny data structures")
     summary = job["graph_summary"]
-    assert (summary["videos"], summary["segments"], summary["concepts"], summary["edges"]) == (3, 8, 7, 6)
+    assert (summary["videos"], summary["segments"], summary["concepts"], summary["edges"]) == (3, 8, 5, 4)
 
 
 def test_job_reports_the_plan_and_every_stage(c):
     job_id = c.post("/courses", json={"playlist": FIXTURE}).json()["job_id"]
     queued = c.get(f"/jobs/{job_id}").json()
     assert queued["status"] == "queued" and queued["stages"] == []
-    assert queued["pipeline"][0] == "ingest.fixture" and len(queued["pipeline"]) == 8
+    assert queued["pipeline"][0] == "ingest.fixture" and len(queued["pipeline"]) == 11
     assert queued["config"] == "configs/pipeline.dev.yaml" and queued["meta"]["videos"] == 3
     drain()
     job = c.get(f"/jobs/{job_id}").json()
     assert job["progress"] == 1.0 and job["finished_at"]
     assert [st["name"] for st in job["stages"]] == job["pipeline"]
     assert all(st["status"] == "done" for st in job["stages"])
-    assert any("evidence edges" in line for st in job["stages"] for line in st["log"])
+    assert any("candidates" in line for st in job["stages"] for line in st["log"])   # the edges stage
 
 
 def test_same_playlist_is_never_compiled_twice(c):
@@ -196,7 +197,7 @@ def test_course_graph_after_compiling(c):
     r = c.get(f"/courses/{job_id}/graph").json()
     assert r["course_id"] == job_id and r["title"].startswith("Tiny data structures")
     g = r["graph"]
-    assert len(g["concepts"]) == 7 and len(g["edges"]) == 6 and len(g["segments"]) == 8
+    assert len(g["concepts"]) == 5 and len(g["edges"]) == 4 and len(g["segments"]) == 8
     ids = {m["id"] for m in r["mentions"]}
     assert all(e["evidence_mention_id"] in ids for e in g["edges"])      # every link has its quote
     assert all(m["role"] for m in r["mentions"])                         # the labelled mentions

@@ -36,7 +36,7 @@ def check_remote(spec: ModelSpec, verify: bool) -> str:
             return f"NOT offered by the lab API (it has {offered})"
         if not verify:
             return f"offered by the lab API (loaded now: {api.status().get('llm_loaded')})"
-        from modules.compiler.llm import get_client
+        from modules.compiler.adapters.llm import get_client
         reply = get_client({"backend": "remote", "model": spec.name, "cache": False}).chat(
             "Reply with JSON only.", 'Reply with {"ok": true}')
         return f"loaded on the lab GPU, replied {reply.strip()!r}"

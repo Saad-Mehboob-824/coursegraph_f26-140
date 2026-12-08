@@ -1,0 +1,7 @@
+{
+ "model": "qwen3-8b",
+ "system": "You annotate lecture transcripts for a course compiler. Reply with one JSON object and nothing else.",
+ "user": "TASK: same_concept\nA: pointer\nB: pointer coefficient\n\nTwo concept names were extracted from the same lecture course. Decide how they relate.\n\nContext for A: \"new p pointer is pointing to\"\nContext for B: \"we will update ptr3 coefficient by ptr3 coefficient plus ptr3 link coefficient which is 41 plus 5\"\n\nReply with one JSON object and nothing else:\n{\"relation\": \"same\" | \"specialisation\" | \"different\", \"reason\": \"one short sentence\"}\n\n- \"same\": A and B are two names or spellings for one concept (for example \"big O\" and \"big O notation\", \"copula\" and \"copula function\")\n- \"specialisation\": one is a special case, part or variant of the other and a student would learn them separately (for example \"singly linked list\" and \"linked list\", \"head pointer\" and \"pointer\")\n- \"different\": they are different concepts\n",
+ "reply": "{\"relation\": \"different\", \"reason\": \"A refers to a pointer in general while B refers to a specific coefficient related to a pointer.\"}",
+ "seconds": 2.2
+}

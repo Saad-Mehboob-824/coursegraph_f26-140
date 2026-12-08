@@ -1,85 +1,78 @@
-# CourseGraph
+# CourseGraph v1.1
 
-CourseGraph turns a YouTube playlist of computing lectures into a **course graph**: the
-concepts the course covers, the timestamped segment that teaches each one, and the
-prerequisite links between them, each backed by a quote from the transcript. An adaptive
-course then runs on that graph: a placement test, a study path fitted to the learner's
-time, and remediation that opens the exact segment a missing prerequisite is taught in.
+CourseGraph turns a YouTube playlist of lectures into a course graph: the concepts the
+course covers, the timestamped segment that teaches each one, and the prerequisite links
+between them, each backed by a quote from the transcript.
 
-Final Year Project (FYP F26-140).
+v1.1 is a rewrite of the v1 compile pipeline (`../coursegraph_v-1`), whose graphs were too
+noisy to read. `DIAGNOSIS.md` says what went wrong and what changed. The inputs, the run
+folder layout, the lab GPU API and the web stack are the same as v1, so the two can be
+compared directly.
 
-## How it runs
+## What is different from v1
 
-```
-LAPTOP / SERVER (no GPU)                          LAB PC (RTX 3080), Cloudflare tunnel
-------------------------------------------        ------------------------------------
-web app (React, Vite)        :5173                Local LLM + Whisper API
-API (FastAPI, uvicorn)       :8000                  Qwen3-8B (4-bit), faster-whisper medium
-compile worker               runs the pipeline -->  /api/chat, /api/transcribe, ...
-database                     SQLite (dev), PostgreSQL (deployment)
-```
+| | v1 | v1.1 |
+|---|---|---|
+| LLM and Whisper calls | called directly | behind adapters with offline modes (`oracle`, `replay`, `fixture`) |
+| LLM output | loose JSON, one retry | strict schema, quote located in the transcript, retries that name the error |
+| LLM input | segment parts, no overlap | timestamped lines in chunks with overlapping lines |
+| Merge | exact name | canonical names, stems, aliases, minimum support |
+| Roles | second LLM pass plus bare cue words | from the extraction call, corrected by precise phrase rules |
+| Edges | every co-occurrence, flat 0.6 | evidence in course order, graded score, pruning with reasons |
+| Layout | prerequisite depth, computed in the browser | one group per video in course order, computed by the pipeline |
+| Traceability | log lines | a side artifact per decision, a manifest, a report |
+| After compiling | map only | map and a preview player synced with it |
 
-The LLM is never run locally: concept extraction and role labelling always call the lab
-GPU API. Everything else runs on the laptop or server. When the lab PC is off, compile
-jobs wait as "waiting for the GPU" and are retried automatically.
+Measured on the two courses v1 really compiled (see `scripts/compare_with_v1.py`). The
+"offline" columns replay v1's own Qwen3-8B mentions through the new stages. The "real LLM"
+column is a full v1.1 extraction by Qwen3-8B on the lab GPU on 2026-11-17
+(`configs/pipeline.hybrid.yaml`, 122 chunks, 3 needed one retry, none skipped).
 
-## The compile pipeline
+| | linked lists v1 | v1.1 offline | v1.1 real LLM | copulas v1 | v1.1 offline |
+|---|---|---|---|---|---|
+| concepts | 69 | 37 | 41 | 238 | 51 |
+| mentioned once | 41% | 0% | 0% | 76% | 0% |
+| never taught | 35% | 14% | 12% | 58% | 18% |
+| no link at all | 33% | 8% | 10% | 39% | 24% |
+| highest degree | 21 | 9 | 13 | 13 | 11 |
+| cycles to cut | yes | 0 | 0 | yes | 0 |
 
-A config file lists one plug per step; each step saves its output to
-`backend/runs/<job>/NN_<artifact>.json`, so any step can be rerun on its own.
+Known limits seen in the real run: the model still names code-level things in a
+programming course ("print function", "create function"), and it sometimes spells one
+function two ways ("add node function", "addnode function"). `07_merge.dropped.json` and
+`07_merge.kept_apart.json` show what the merge did about each name.
 
-| # | Step | Plug (`configs/pipeline.remote.yaml`) | What it does |
-|---|---|---|---|
-| 1 | ingest | `ingest.youtube` | YouTube Data API v3: videos in playlist order, titles, lengths |
-| 2 | transcribe | `transcribe.captions_then_whisper` | English captions first; otherwise Whisper on the lab (only when audio download is allowed); then fixes misspelled course terms |
-| 3 | segment | `segment.embedding_drop` | MiniLM sentence embeddings, cut where the topic changes |
-| 4 | extract | `extract.llm` | Qwen3-8B returns every concept mention with its exact quote and time |
-| 5 | label roles | `label_roles.llm` | cue words, then Qwen3-8B: teach, use, review or forward |
-| 6 | merge | `merge.exact_name` | one concept per name, and where it is taught |
-| 7 | edges | `edges.evidence` | A before B when the segment teaching B uses A |
-| 8 | calibrate | `calibrate.basic` | break cycles, mark trusted links for the planner |
+## The pipeline
 
-`configs/pipeline.dev.yaml` runs the same steps with fixture plugs and no models or
-network, on the hand-made course in `backend/fixtures/playlists/tiny_ds.json`.
+A config lists one plug per step. Each step saves its artifact to
+`backend/runs/<name>/NN_<artifact>.json` and its decision logs next to it as
+`NN_<step>.<log>.json`. `manifest.json` lists every file, timing and warning.
 
-## Repository layout
+| # | Step | Plug | What it does | Decision logs |
+|---|---|---|---|---|
+| 1 | ingest | `ingest.youtube`, `ingest.fixture` | videos in playlist order | |
+| 2 | transcribe | `transcribe.captions_then_whisper`, `transcribe.fixture` | captions first, then Whisper; term spelling fixes | `sources`, `term_corrections` |
+| 3 | segment | `segment.sentence_windows`, `segment.embedding_drop` | teaching segments of about 150 s | `cuts` |
+| 4 | chunk | `chunk.lines` | numbered, timestamped lines; 250 words per chunk; 2 lines of overlap | `stats` |
+| 5 | extract | `extract.llm` | one strict JSON reply per chunk: name, canonical, kind, role, importance, quote, line, definition | `attempts`, `rejected` |
+| 6 | roles | `label_roles.rules` | phrase rules for review and forward; recap and preview segments | `changes` |
+| 7 | merge | `merge.canonical` | one concept per idea; drops noise; picks the teaching segment | `joins`, `groups`, `dropped`, `confirmed` |
+| 8 | edges | `edges.evidence` | prerequisite links with direction, score and pruning | `candidates`, `skipped`, `pruned` |
+| 9 | calibrate | `calibrate.basic` | cycle cuts, enforced or soft, segment titles | `cycles` |
+| 10 | layout | `layout.layered` | node positions, one group per video, views | |
+| 11 | report | `report.summary` | the numbers in the table above for this run | |
 
-```
-backend/
-  contracts/        shared Pydantic shapes; modules talk only through these
-  modules/
-    compiler/       the pipeline, its plugs, the lab API client, the LLM client
-    learner_model/  BKT mastery estimates, placement by expected information gain
-    planner/        study path within a time budget, remediation
-    assessment/     question flaw filter
-    platform/       FastAPI routes, database, compile worker
-  configs/          pipeline configs (dev, remote)
-  scripts/          download_models.py (local models), precompile.py (batch compiles)
-  eval/             gold-set labelling and scoring tools
-  fixtures/         fixture course and recorded API replies for the tests
-  tests/            pytest suite (no network needed)
-frontend/
-  src/              React + TypeScript: pages, components, the prototype's stylesheets
-```
+When a graph looks wrong, open `NN_report.json` first, then the log of the stage it points
+at. `07_merge.dropped.json` says why a concept is missing. `08_edges.pruned.json` and
+`08_edges.skipped.json` say why a link is missing.
 
 ## Setup
 
-You need Python 3.10 or later (3.11+ recommended), Node 22 LTS or later, a YouTube Data
-API v3 key, and the key for the lab GPU API.
+Python 3.10 or later and Node 22 or later.
 
 ```bash
 cd backend
 pip install -r requirements.txt
-cp .env.example .env
-```
-
-Fill in `backend/.env`: `YOUTUBE_API_KEY`, `GPU_API_KEY`, and set
-`PIPELINE_CONFIG=configs/pipeline.remote.yaml` for real playlists. Then fetch the small
-local models (MiniLM, and Whisper small as the fallback) and check the lab API, which
-also loads Qwen3-8B on the lab GPU:
-
-```bash
-python scripts/download_models.py --verify
 ```
 
 ```bash
@@ -87,7 +80,66 @@ cd frontend
 npm install
 ```
 
-## Running
+Copy `backend/.env.example` to `backend/.env` and fill in `YOUTUBE_API_KEY` and
+`GPU_API_KEY`. Keep real keys only in `.env`, which git ignores; `.env.example` is meant
+to be committed with empty values.
+
+## Running without the models
+
+Everything below works with the lab PC off and no network.
+
+```bash
+cd backend
+pytest
+```
+
+```bash
+python -m modules.compiler.cli run --config configs/pipeline.fixture.yaml --playlist fixtures/courses/neso_linked_list/playlist.json --out runs/neso
+```
+
+```bash
+python scripts/compare_with_v1.py --run runs/neso --course neso_linked_list
+```
+
+The fixture course is the Neso Academy playlist as v1 transcribed it with Whisper on the
+lab. The LLM is replaced by the `oracle` adapter, which answers extraction prompts from
+the mentions Qwen3-8B really returned in the v1 run. `fixtures/courses/copula_short_course`
+is a second course; point `extract.llm.fixture` at its `mentions.json`.
+
+## Running with the real models
+
+The adapters call the same lab API as v1: `GPU_API_URL`, `GPU_API_KEY` sent as
+`X-API-Key`, `/api/status`, `/api/load`, `/api/chat`, `/api/transcribe`.
+
+Check the lab:
+
+```bash
+python scripts/download_models.py --config configs/pipeline.remote.yaml --verify
+```
+
+Compile a playlist end to end (captions or Whisper, MiniLM segmentation, Qwen3-8B):
+
+```bash
+python -m modules.compiler.cli run --config configs/pipeline.remote.yaml --playlist "https://www.youtube.com/playlist?list=..." --out runs/my_course
+```
+
+Try the real LLM on recorded transcripts, without downloading audio:
+
+```bash
+python -m modules.compiler.cli run --config configs/pipeline.hybrid.yaml --playlist fixtures/courses/neso_linked_list/playlist.json --out runs/neso_llm
+```
+
+LLM replies are cached in `backend/cache/llm`, so an interrupted run resumes where it
+stopped. With `record: true` every reply is also saved in `backend/fixtures/recorded`, and
+`configs/pipeline.replay.yaml` replays that run later with the lab off.
+
+Rerun one stage from saved artifacts:
+
+```bash
+python -m modules.compiler.cli run-stage edges --run runs/my_course
+```
+
+## The web app
 
 Three terminals. In `backend/`:
 
@@ -105,65 +157,38 @@ In `frontend/`:
 npm run dev
 ```
 
-Open http://localhost:5173, paste a playlist link, and follow the compile live. The
-worker terminal prints every step and every lab API call with its duration.
+Open http://localhost:5173. Every finished run folder in `backend/runs` appears in the
+sidebar under "Compiled runs", so a fixture run can be viewed without the worker.
 
-A playlist can also be compiled from the command line (in `backend/`):
+- **Course map** (`/course/<id>/map`): one foldable group per video in course order,
+  a view per video, search, and a drawer with the evidence for each concept and link.
+- **Preview player** (`/course/<id>/player`): the whole course plays through, video
+  after video, with the page's own controls. The current segment and concept are
+  highlighted on the scrub bar, in the chapter list and on the map. A click on a map node
+  or a chapter line seeks the player there. YouTube videos use the IFrame Player API; a
+  video with `source: file` and a `url` in the playlist file plays in a `<video>` element.
 
-```bash
-python -m modules.compiler.cli run --config configs/pipeline.remote.yaml --playlist "https://www.youtube.com/playlist?list=..." --out runs/my_course
+`<id>` is a compile job id, or `run:<folder>` for a run folder, for example
+`/course/run:neso/player`.
+
+## Layout of the repository
+
 ```
-
-```bash
-python -m modules.compiler.cli run-stage segment --run runs/my_course
+backend/
+  contracts/            shared shapes (course graph 0.2, layout); 0.1 graphs still load
+  modules/compiler/
+    adapters/           llm.py, oracle.py, whisper.py, embeddings.py
+    prompts/            extract.txt, roles.txt, same_concept.txt
+    stages/             one folder per step
+    normalise.py        canonical concept names
+    textmatch.py        locating quotes in transcripts
+  modules/platform/     FastAPI routes, database, compile worker
+  configs/              dev, fixture, hybrid, remote, replay
+  fixtures/courses/     two real courses recorded from v1
+  scripts/              make_fixtures_from_v1.py, compare_with_v1.py, download_models.py
+  tests/                107 tests, no network, no model
+frontend/src/
+  graph/layered.ts      the map renderer that reads the layout artifact
+  player/adapter.ts     YouTube and local-file players behind one interface
+  pages/Player.tsx      the preview player
 ```
-
-## Tests
-
-```bash
-cd backend
-pytest
-```
-
-The tests never touch the network: YouTube, captions, Whisper, embeddings and the lab API
-are replaced by recorded replies in `backend/fixtures/`.
-
-## Ingestion (mid evaluation)
-
-Two sources of transcript text, tried in order for every video:
-
-1. **Captions**, read with `youtube-transcript-api`: the caption tracks the YouTube
-   player shows (manual first, then YouTube's auto-generated English). Instant and free.
-   Requests are spaced two seconds apart (`CAPTION_GAP_S`), because a quick burst gets
-   the IP blocked by YouTube for a while; a blocked video is not cached as missing, so
-   Retry tries it again.
-2. **Whisper**, when a video has no usable English captions: `yt-dlp` downloads the
-   video's original-language audio at 48 kbps (about 22 MB per lecture hour; never one
-   of YouTube's auto-dubbed tracks), it is transcribed by Whisper medium on the lab GPU
-   (local Whisper small if the lab is off), and the audio file is deleted once the
-   transcript is saved. `yt-dlp` uses Node as its JavaScript runtime and the
-   `yt-dlp-ejs` package for YouTube's challenges. YouTube can refuse a download from an IP
-   for a while (HTTP 403); that video is then skipped, the rest of the playlist goes on,
-   and Retry tries it again later.
-
-For the mid evaluation audio download is allowed for every playlist
-(`allow_audio_download: true` in `configs/pipeline.remote.yaml`); the audio is used only to
-transcribe and is not kept. The final version adds licence checks (Creative Commons only,
-or a per-playlist opt-in) and further ingestion methods.
-
-A second pass fixes misheard course terms ("copila" to "copula", "clayon" to "clayton")
-but never changes a real English word, using the word list in
-`backend/modules/compiler/stages/transcribe/english_words.txt`.
-
-## Notes
-
-- **Caching:** playlists, captions, transcripts and LLM replies are cached in
-  `backend/cache/`, so nothing is fetched or asked twice and an interrupted compile
-  resumes cheaply.
-- **Secrets** stay in `backend/.env`, which git ignores.
-
-## Status
-
-Built: the full compile pipeline above, the gold-set tools, the API with live compile
-progress, and the web app's Add a course and Compile screens. Next: the course screens
-(overview, placement test, study path, player with checkpoints, remediation, mastery map).

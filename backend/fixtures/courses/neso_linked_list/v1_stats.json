@@ -1,0 +1,39 @@
+{
+ "videos": 8,
+ "segments": 63,
+ "mentions": 493,
+ "concepts": 69,
+ "taught": 45,
+ "hidden": 24,
+ "hidden_pct": 35,
+ "mentioned_once": 28,
+ "mentioned_once_pct": 41,
+ "isolated": 23,
+ "isolated_pct": 33,
+ "edges": 96,
+ "enforced": 5,
+ "soft": 91,
+ "probability_histogram": {
+  "0.6": 61,
+  "0.7": 24,
+  "0.8": 6,
+  "0.9": 1,
+  "0.95": 4
+ },
+ "max_degree": 21,
+ "duplicate_name_groups": [
+  [
+   "exponent",
+   "exponents"
+  ]
+ ],
+ "names_containing_another": 32,
+ "roles": {
+  "use": 273,
+  "teach": 208,
+  "forward": 3,
+  "review": 9
+ },
+ "teach_pct": 42,
+ "forward_pct": 1
+}

@@ -1,0 +1,47 @@
+# Replay a recorded real run offline: every LLM prompt is answered from fixtures/recorded/
+# (written by record: true in pipeline.remote.yaml). A prompt that was never recorded
+# (for example after a prompt edit) falls back to the oracle; set strict: true to fail
+# instead. Transcripts and the playlist come from cache/ as in a real run.
+stages:
+  - ingest.youtube:
+      max_videos: 0
+  - transcribe.captions_then_whisper:
+      languages: [en]
+      accept_auto_captions: true
+      allow_audio_download: false
+      whisper: auto
+  - segment.embedding_drop:
+      embedder: sentence_transformers
+      model: all-MiniLM-L6-v2
+      window: 2
+      threshold: 0.4
+      min_seconds: 60
+      max_seconds: 300
+  - chunk.lines:
+      max_words: 250
+      overlap_lines: 2
+  - extract.llm:
+      backend: replay
+      model: qwen3-8b
+      replay_dir: fixtures/recorded
+      fixture: fixtures/courses/neso_linked_list/mentions.json
+      strict: false
+      retries: 2
+  - label_roles.rules
+  - merge.canonical:
+      min_mentions: 2
+      merge_similarity: 0.75
+      confirm: true
+      backend: replay
+      model: qwen3-8b
+      replay_dir: fixtures/recorded
+      fixture: fixtures/courses/neso_linked_list/mentions.json
+  - edges.evidence:
+      base_probability: 0.55
+      min_probability: 0.55
+      max_prereqs: 6
+      max_dependents: 10
+  - calibrate.basic:
+      enforce_at: 0.8
+  - layout.layered
+  - report.summary

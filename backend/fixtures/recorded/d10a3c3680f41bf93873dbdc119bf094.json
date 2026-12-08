@@ -1,0 +1,7 @@
+{
+ "model": "qwen3-8b",
+ "system": "You annotate lecture transcripts for a course compiler. Reply with one JSON object and nothing else.",
+ "user": "TASK: same_concept\nA: create linked list function\nB: linked list\n\nTwo concept names were extracted from the same lecture course. Decide how they relate.\n\nContext for A: \"we have create ll function which will create the linked list\"\nContext for B: \"when we are representing a polynomial using a linked list\"\n\nReply with one JSON object and nothing else:\n{\"relation\": \"same\" | \"specialisation\" | \"different\", \"reason\": \"one short sentence\"}\n\n- \"same\": A and B are two names or spellings for one concept (for example \"big O\" and \"big O notation\", \"copula\" and \"copula function\")\n- \"specialisation\": one is a special case, part or variant of the other and a student would learn them separately (for example \"singly linked list\" and \"linked list\", \"head pointer\" and \"pointer\")\n- \"different\": they are different concepts\n",
+ "reply": "{\"relation\": \"different\", \"reason\": \"A refers to creating a linked list function, while B refers to using a linked list to represent a polynomial.\"}",
+ "seconds": 2.4
+}

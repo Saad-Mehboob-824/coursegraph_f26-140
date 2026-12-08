@@ -1,0 +1,1 @@
+{"model": "remote:qwen3-8b", "seconds": 4.8, "reply": "{\"labels\": [{\"n\": 1, \"role\": \"teach\"}, {\"n\": 2, \"role\": \"teach\"}, {\"n\": 3, \"role\": \"teach\"}, {\"n\": 4, \"role\": \"teach\"}, {\"n\": 5, \"role\": \"teach\"}, {\"n\": 6, \"role\": \"teach\"}, {\"n\": 7, \"role\": \"use\"}]}"}

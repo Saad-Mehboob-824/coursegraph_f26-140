@@ -2,7 +2,7 @@
 // a view that each screen fills. "Your courses" lists real compile jobs from the API.
 import { ReactNode, useEffect, useState } from "react";
 import { Link, NavLink, Outlet } from "react-router-dom";
-import { api, JobStatus, JobSummary } from "../api";
+import { api, JobStatus, JobSummary, RunSummary } from "../api";
 import { usePoll } from "../hooks";
 import { BrandMark, Icon } from "./ui";
 
@@ -36,10 +36,23 @@ function CourseItem({ job }: { job: JobSummary }) {
   );
 }
 
+/** A finished run folder (a fixture course, or a compile run on disk) opens straight in the map. */
+function RunItem({ run }: { run: RunSummary }) {
+  return (
+    <NavLink className="rail__item rail__course" to={`/course/run:${encodeURIComponent(run.name)}/map`}
+      title={`${run.title}: ${run.concepts} concepts, ${run.edges} links`}>
+      <span className="glyph"><span className="dot" style={{ background: run.has_layout ? "var(--ch-2)" : "var(--state-idle)" }} /></span>
+      <span className="rail__label">{run.title}</span>
+      <span className="rail__badge rail__label">{run.name}</span>
+    </NavLink>
+  );
+}
+
 export function Shell() {
   const [sidebar, setSidebar] = useState(readSidebar);
   const [mobileOpen, setMobileOpen] = useState(false);
   const { data: jobs } = usePoll(api.jobs, 4000);
+  const { data: runs } = usePoll(api.runs, 15000);
 
   useEffect(() => {
     try {
@@ -77,6 +90,12 @@ export function Shell() {
             {jobs && jobs.length === 0 && <p className="rail__heading" style={{ textTransform: "none" }}>None yet</p>}
             {jobs?.map((j) => <CourseItem key={j.job_id} job={j} />)}
           </div>
+          {runs && runs.length > 0 && (
+            <div className="rail__group">
+              <p className="rail__heading">Compiled runs</p>
+              {runs.map((r) => <RunItem key={r.name} run={r} />)}
+            </div>
+          )}
         </div>
       </aside>
       {mobileOpen && <div className="rail-scrim" onClick={() => setMobileOpen(false)} />}

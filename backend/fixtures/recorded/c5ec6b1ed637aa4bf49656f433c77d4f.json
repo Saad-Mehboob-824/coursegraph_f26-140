@@ -1,0 +1,7 @@
+{
+ "model": "qwen3-8b",
+ "system": "You annotate lecture transcripts for a course compiler. Reply with one JSON object and nothing else.",
+ "user": "TASK: same_concept\nA: sum and carry\nB: sum and carry variable\n\nTwo concept names were extracted from the same lecture course. Decide how they relate.\n\nContext for A: \"These are the representations of sum and carry\"\nContext for B: \"We will also need two variables to store the sum and the carry\"\n\nReply with one JSON object and nothing else:\n{\"relation\": \"same\" | \"specialisation\" | \"different\", \"reason\": \"one short sentence\"}\n\n- \"same\": A and B are two names or spellings for one concept (for example \"big O\" and \"big O notation\", \"copula\" and \"copula function\")\n- \"specialisation\": one is a special case, part or variant of the other and a student would learn them separately (for example \"singly linked list\" and \"linked list\", \"head pointer\" and \"pointer\")\n- \"different\": they are different concepts\n",
+ "reply": "{\"relation\": \"same\", \"reason\": \"Both refer to the concepts of sum and carry in the context of binary addition.\"}",
+ "seconds": 2.0
+}

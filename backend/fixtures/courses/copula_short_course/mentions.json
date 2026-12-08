@@ -1,0 +1,4011 @@
+{
+"_about": "Every mention Qwen3-8B (lab GPU API, 4-bit) returned for this playlist in coursegraph_v-1 job-2, with the role it then labelled. role_source says whether the LLM chose the role or v1's cue rule did (bare 'later' and 'recall', which v1.1 does not trust: 134 of 445 here). The oracle LLM adapter answers extraction prompts from this table.",
+"mentions": [
+{
+"video_id": "9o1JU5b2Tcw",
+"segment_id": "9o1JU5b2Tcw-s2",
+"concept": "stock data",
+"quote": "downloaded stock data for apple and exxon mobil",
+"role": "forward",
+"role_source": "cue 'later'",
+"time": 75.1
+},
+{
+"video_id": "9o1JU5b2Tcw",
+"segment_id": "9o1JU5b2Tcw-s2",
+"concept": "data stationarity",
+"quote": "make data stationary before we analyze it",
+"role": "forward",
+"role_source": "cue 'later'",
+"time": 93.5
+},
+{
+"video_id": "9o1JU5b2Tcw",
+"segment_id": "9o1JU5b2Tcw-s2",
+"concept": "scatter plot",
+"quote": "plotted the daily returns of apple versus the daily returns of exxon mobil",
+"role": "forward",
+"role_source": "cue 'later'",
+"time": 115.2
+},
+{
+"video_id": "9o1JU5b2Tcw",
+"segment_id": "9o1JU5b2Tcw-s2",
+"concept": "correlation coefficient",
+"quote": "compute metrics on top of this such as a correlation coefficient",
+"role": "forward",
+"role_source": "cue 'later'",
+"time": 129.1
+},
+{
+"video_id": "9o1JU5b2Tcw",
+"segment_id": "9o1JU5b2Tcw-s3",
+"concept": "regression model",
+"quote": "model such as a regression model",
+"role": "forward",
+"role_source": "cue 'later'",
+"time": 150.4
+},
+{
+"video_id": "9o1JU5b2Tcw",
+"segment_id": "9o1JU5b2Tcw-s3",
+"concept": "linear regression model",
+"quote": "linear regression model where x models the daily returns of apple",
+"role": "forward",
+"role_source": "cue 'later'",
+"time": 155.9
+},
+{
+"video_id": "9o1JU5b2Tcw",
+"segment_id": "9o1JU5b2Tcw-s3",
+"concept": "regression",
+"quote": "the regression is computed according to this formula",
+"role": "forward",
+"role_source": "cue 'later'",
+"time": 165.1
+},
+{
+"video_id": "9o1JU5b2Tcw",
+"segment_id": "9o1JU5b2Tcw-s3",
+"concept": "linear model",
+"quote": "it is a linear model so we have it's a very simple model",
+"role": "forward",
+"role_source": "cue 'later'",
+"time": 191.9
+},
+{
+"video_id": "9o1JU5b2Tcw",
+"segment_id": "9o1JU5b2Tcw-s3",
+"concept": "probabilistic model",
+"quote": "we could also build a probabilistic model",
+"role": "forward",
+"role_source": "cue 'later'",
+"time": 201.9
+},
+{
+"video_id": "9o1JU5b2Tcw",
+"segment_id": "9o1JU5b2Tcw-s3",
+"concept": "confidence",
+"quote": "allows us to have some sort of confidence associated with our predictions",
+"role": "forward",
+"role_source": "cue 'later'",
+"time": 214.3
+},
+{
+"video_id": "9o1JU5b2Tcw",
+"segment_id": "9o1JU5b2Tcw-s3",
+"concept": "probabilistic models",
+"quote": "probabilistic models are very important",
+"role": "forward",
+"role_source": "cue 'later'",
+"time": 232.8
+},
+{
+"video_id": "9o1JU5b2Tcw",
+"segment_id": "9o1JU5b2Tcw-s3",
+"concept": "multivariate gaussian distribution",
+"quote": "this is a multivariate gaussian distribution",
+"role": "forward",
+"role_source": "cue 'later'",
+"time": 250.7
+},
+{
+"video_id": "9o1JU5b2Tcw",
+"segment_id": "9o1JU5b2Tcw-s3",
+"concept": "linear probabilistic model",
+"quote": "again which is a linear probabilistic model linear in the sense that it captures linear dependence",
+"role": "forward",
+"role_source": "cue 'later'",
+"time": 304.4
+},
+{
+"video_id": "9o1JU5b2Tcw",
+"segment_id": "9o1JU5b2Tcw-s3",
+"concept": "copulas",
+"quote": "more about copulas and copula modeling",
+"role": "forward",
+"role_source": "cue 'later'",
+"time": 338.6
+},
+{
+"video_id": "pqScSNfasiE",
+"segment_id": "pqScSNfasiE-s1",
+"concept": "correlation coefficient",
+"quote": "correlation coefficient it's a term that's pretty overused",
+"role": "forward",
+"role_source": "cue 'later'",
+"time": 27.1
+},
+{
+"video_id": "pqScSNfasiE",
+"segment_id": "pqScSNfasiE-s1",
+"concept": "correlation coefficient",
+"quote": "we'll learn about the other types of correlation coefficients",
+"role": "forward",
+"role_source": "cue 'later'",
+"time": 18.7
+},
+{
+"video_id": "pqScSNfasiE",
+"segment_id": "pqScSNfasiE-s1",
+"concept": "covariance",
+"quote": "the covariance of these two random variables",
+"role": "forward",
+"role_source": "cue 'later'",
+"time": 71.6
+},
+{
+"video_id": "pqScSNfasiE",
+"segment_id": "pqScSNfasiE-s1",
+"concept": "standard deviation",
+"quote": "scaled by the product of their standard deviations",
+"role": "forward",
+"role_source": "cue 'later'",
+"time": 74.6
+},
+{
+"video_id": "pqScSNfasiE",
+"segment_id": "pqScSNfasiE-s1",
+"concept": "sample mean",
+"quote": "the mean of each sample is denoted by the bar over it",
+"role": "forward",
+"role_source": "cue 'later'",
+"time": 117.0
+},
+{
+"video_id": "pqScSNfasiE",
+"segment_id": "pqScSNfasiE-s1",
+"concept": "covariance",
+"quote": "covariance is intuitively what it sounds like it is",
+"role": "forward",
+"role_source": "cue 'later'",
+"time": 149.4
+},
+{
+"video_id": "pqScSNfasiE",
+"segment_id": "pqScSNfasiE-s1",
+"concept": "standard deviation",
+"quote": "estimator of the standard deviation of x",
+"role": "forward",
+"role_source": "cue 'later'",
+"time": 159.1
+},
+{
+"video_id": "pqScSNfasiE",
+"segment_id": "pqScSNfasiE-s2",
+"concept": "correlation coefficient",
+"quote": "the correlation coefficient is 0.26",
+"role": "use",
+"role_source": "llm",
+"time": 219.1
+},
+{
+"video_id": "pqScSNfasiE",
+"segment_id": "pqScSNfasiE-s2",
+"concept": "correlation coefficient",
+"quote": "the correlation coefficient is intimately",
+"role": "forward",
+"role_source": "cue 'later'",
+"time": 239.6
+},
+{
+"video_id": "pqScSNfasiE",
+"segment_id": "pqScSNfasiE-s2",
+"concept": "multivariate gaussian distribution",
+"quote": "the multivariate gaussian distribution so let's look at the formula",
+"role": "forward",
+"role_source": "cue 'later'",
+"time": 243.3
+},
+{
+"video_id": "pqScSNfasiE",
+"segment_id": "pqScSNfasiE-s2",
+"concept": "bivariate gaussian distribution",
+"quote": "the formula for the probability density function for a bivariate gaussian distribution",
+"role": "forward",
+"role_source": "cue 'later'",
+"time": 278.3
+},
+{
+"video_id": "pqScSNfasiE",
+"segment_id": "pqScSNfasiE-s2",
+"concept": "correlation coefficient",
+"quote": "the correlation coefficient is a term that is used to define this distribution",
+"role": "forward",
+"role_source": "cue 'later'",
+"time": 285.6
+},
+{
+"video_id": "pqScSNfasiE",
+"segment_id": "pqScSNfasiE-s2",
+"concept": "correlation coefficient",
+"quote": "as i vary the correlation coefficient from negative 0.9",
+"role": "forward",
+"role_source": "cue 'later'",
+"time": 313.4
+},
+{
+"video_id": "pqScSNfasiE",
+"segment_id": "pqScSNfasiE-s2",
+"concept": "correlation coefficient",
+"quote": "the correlation coefficient may have some deficiencies",
+"role": "forward",
+"role_source": "llm",
+"time": 385.6
+},
+{
+"video_id": "XqBE12c-VhI",
+"segment_id": "XqBE12c-VhI-s1",
+"concept": "correlation coefficient",
+"quote": "correlation is defined as a covariance between two random variables",
+"role": "review",
+"role_source": "cue 'recall'",
+"time": 8.2
+},
+{
+"video_id": "XqBE12c-VhI",
+"segment_id": "XqBE12c-VhI-s1",
+"concept": "covariance",
+"quote": "correlation is defined as a covariance between two random variables",
+"role": "review",
+"role_source": "cue 'recall'",
+"time": 8.2
+},
+{
+"video_id": "XqBE12c-VhI",
+"segment_id": "XqBE12c-VhI-s1",
+"concept": "standard deviation",
+"quote": "scaled by the product of their standard deviations",
+"role": "review",
+"role_source": "cue 'recall'",
+"time": 12.8
+},
+{
+"video_id": "XqBE12c-VhI",
+"segment_id": "XqBE12c-VhI-s1",
+"concept": "correlation coefficient",
+"quote": "the correlation is computed according to the formula",
+"role": "teach",
+"role_source": "llm",
+"time": 117.2
+},
+{
+"video_id": "XqBE12c-VhI",
+"segment_id": "XqBE12c-VhI-s1",
+"concept": "sample correlation coefficient",
+"quote": "our sample correlation coefficient to again be reported",
+"role": "use",
+"role_source": "llm",
+"time": 102.2
+},
+{
+"video_id": "XqBE12c-VhI",
+"segment_id": "XqBE12c-VhI-s2",
+"concept": "functional relationship",
+"quote": "two different functional relationships in this scatter plot",
+"role": "forward",
+"role_source": "cue 'later'",
+"time": 147.2
+},
+{
+"video_id": "XqBE12c-VhI",
+"segment_id": "XqBE12c-VhI-s2",
+"concept": "uniform random variable",
+"quote": "x is a uniform random variable",
+"role": "forward",
+"role_source": "cue 'later'",
+"time": 155.2
+},
+{
+"video_id": "XqBE12c-VhI",
+"segment_id": "XqBE12c-VhI-s2",
+"concept": "regression line",
+"quote": "i'm showing the regression line here",
+"role": "forward",
+"role_source": "cue 'later'",
+"time": 183.0
+},
+{
+"video_id": "XqBE12c-VhI",
+"segment_id": "XqBE12c-VhI-s2",
+"concept": "log",
+"quote": "we have a log so if we know x then we can compute y",
+"role": "forward",
+"role_source": "cue 'later'",
+"time": 195.6
+},
+{
+"video_id": "XqBE12c-VhI",
+"segment_id": "XqBE12c-VhI-s2",
+"concept": "correlation coefficient",
+"quote": "the correlation coefficient is a measure of linear dependence",
+"role": "teach",
+"role_source": "llm",
+"time": 226.0
+},
+{
+"video_id": "XqBE12c-VhI",
+"segment_id": "XqBE12c-VhI-s2",
+"concept": "linear dependence",
+"quote": "correlation is a measure of linear dependence",
+"role": "teach",
+"role_source": "llm",
+"time": 232.2
+},
+{
+"video_id": "XqBE12c-VhI",
+"segment_id": "XqBE12c-VhI-s2",
+"concept": "simple linear regression",
+"quote": "a simple linear regression where y is related to x through a linear function",
+"role": "teach",
+"role_source": "llm",
+"time": 250.1
+},
+{
+"video_id": "XqBE12c-VhI",
+"segment_id": "XqBE12c-VhI-s2",
+"concept": "standard deviation",
+"quote": "correlation multiplied by the standard deviation of y divided by the standard deviation of x",
+"role": "use",
+"role_source": "llm",
+"time": 262.5
+},
+{
+"video_id": "XqBE12c-VhI",
+"segment_id": "XqBE12c-VhI-s2",
+"concept": "linear regression",
+"quote": "linear regression fits a straight line to your data",
+"role": "use",
+"role_source": "llm",
+"time": 284.3
+},
+{
+"video_id": "KAeFQh6g9xc",
+"segment_id": "KAeFQh6g9xc-s1",
+"concept": "mutual information",
+"quote": "mutual information is commonly used in machine learning",
+"role": "forward",
+"role_source": "cue 'later'",
+"time": 33.7
+},
+{
+"video_id": "KAeFQh6g9xc",
+"segment_id": "KAeFQh6g9xc-s1",
+"concept": "joint probability distribution",
+"quote": "the joint probability distribution and the marginal distributions",
+"role": "forward",
+"role_source": "cue 'later'",
+"time": 42.9
+},
+{
+"video_id": "KAeFQh6g9xc",
+"segment_id": "KAeFQh6g9xc-s1",
+"concept": "marginal distributions",
+"quote": "the joint probability distribution and the marginal distributions",
+"role": "forward",
+"role_source": "cue 'later'",
+"time": 42.9
+},
+{
+"video_id": "KAeFQh6g9xc",
+"segment_id": "KAeFQh6g9xc-s1",
+"concept": "probability distribution",
+"quote": "the joint probability distribution and the marginal distributions",
+"role": "forward",
+"role_source": "cue 'later'",
+"time": 42.9
+},
+{
+"video_id": "KAeFQh6g9xc",
+"segment_id": "KAeFQh6g9xc-s1",
+"concept": "random variables",
+"quote": "two random variables you can compute the exact distance",
+"role": "forward",
+"role_source": "cue 'later'",
+"time": 117.7
+},
+{
+"video_id": "KAeFQh6g9xc",
+"segment_id": "KAeFQh6g9xc-s1",
+"concept": "independence relationship",
+"quote": "the exact distance between that and the independence relationship",
+"role": "forward",
+"role_source": "cue 'later'",
+"time": 120.3
+},
+{
+"video_id": "KAeFQh6g9xc",
+"segment_id": "KAeFQh6g9xc-s1",
+"concept": "coefficient",
+"quote": "outside of the correlation coefficient",
+"role": "forward",
+"role_source": "cue 'later'",
+"time": 25.1
+},
+{
+"video_id": "KAeFQh6g9xc",
+"segment_id": "KAeFQh6g9xc-s1",
+"concept": "correlation",
+"quote": "outside of the correlation coefficient",
+"role": "forward",
+"role_source": "cue 'later'",
+"time": 25.1
+},
+{
+"video_id": "KAeFQh6g9xc",
+"segment_id": "KAeFQh6g9xc-s1",
+"concept": "dependence measures",
+"quote": "other methods are available for measuring dependence",
+"role": "forward",
+"role_source": "cue 'later'",
+"time": 15.2
+},
+{
+"video_id": "KAeFQh6g9xc",
+"segment_id": "KAeFQh6g9xc-s1",
+"concept": "copulas",
+"quote": "help us motivate copulas further",
+"role": "forward",
+"role_source": "cue 'later'",
+"time": 19.8
+},
+{
+"video_id": "KAeFQh6g9xc",
+"segment_id": "KAeFQh6g9xc-s1",
+"concept": "estimator",
+"quote": "the Fidelity to which we can actually measure this depends on the estimator",
+"role": "forward",
+"role_source": "cue 'later'",
+"time": 149.5
+},
+{
+"video_id": "KAeFQh6g9xc",
+"segment_id": "KAeFQh6g9xc-s1",
+"concept": "bias",
+"quote": "trade-offs such as bias for efficiency",
+"role": "forward",
+"role_source": "cue 'later'",
+"time": 184.2
+},
+{
+"video_id": "KAeFQh6g9xc",
+"segment_id": "KAeFQh6g9xc-s1",
+"concept": "asymptotic normality",
+"quote": "trade-offs such as bias for efficiency or asymptotic normality",
+"role": "forward",
+"role_source": "cue 'later'",
+"time": 184.2
+},
+{
+"video_id": "KAeFQh6g9xc",
+"segment_id": "KAeFQh6g9xc-s1",
+"concept": "properties",
+"quote": "properties of estimators that we would normally want",
+"role": "forward",
+"role_source": "cue 'later'",
+"time": 189.1
+},
+{
+"video_id": "KAeFQh6g9xc",
+"segment_id": "KAeFQh6g9xc-s3",
+"concept": "synthetic data",
+"quote": "synthetic data which has a known relationship",
+"role": "review",
+"role_source": "cue 'recall'",
+"time": 269.2
+},
+{
+"video_id": "KAeFQh6g9xc",
+"segment_id": "KAeFQh6g9xc-s3",
+"concept": "linear relationship",
+"quote": "the first one is linear",
+"role": "review",
+"role_source": "cue 'recall'",
+"time": 282.2
+},
+{
+"video_id": "KAeFQh6g9xc",
+"segment_id": "KAeFQh6g9xc-s3",
+"concept": "quadratic relationship",
+"quote": "the second one is quadratic",
+"role": "review",
+"role_source": "cue 'recall'",
+"time": 283.9
+},
+{
+"video_id": "KAeFQh6g9xc",
+"segment_id": "KAeFQh6g9xc-s3",
+"concept": "sinusoidal relationship",
+"quote": "the third one sinusoidal",
+"role": "review",
+"role_source": "cue 'recall'",
+"time": 285.9
+},
+{
+"video_id": "KAeFQh6g9xc",
+"segment_id": "KAeFQh6g9xc-s3",
+"concept": "logarithmic relationship",
+"quote": "the fourth one is uh logarithmic",
+"role": "review",
+"role_source": "cue 'recall'",
+"time": 288.0
+},
+{
+"video_id": "KAeFQh6g9xc",
+"segment_id": "KAeFQh6g9xc-s3",
+"concept": "correlation coefficient",
+"quote": "the correlation coefficient produces a value of zero for the quadratic relationship",
+"role": "review",
+"role_source": "cue 'recall'",
+"time": 305.7
+},
+{
+"video_id": "KAeFQh6g9xc",
+"segment_id": "KAeFQh6g9xc-s3",
+"concept": "distance correlation",
+"quote": "the value of D core which is the distance correlation varies",
+"role": "review",
+"role_source": "cue 'recall'",
+"time": 348.8
+},
+{
+"video_id": "KAeFQh6g9xc",
+"segment_id": "KAeFQh6g9xc-s3",
+"concept": "mutual information",
+"quote": "Mutual information is unbounded on the upper end",
+"role": "review",
+"role_source": "cue 'recall'",
+"time": 364.9
+},
+{
+"video_id": "KAeFQh6g9xc",
+"segment_id": "KAeFQh6g9xc-s3",
+"concept": "logarithmic",
+"quote": "for a logarithmic we see a value closer to three",
+"role": "review",
+"role_source": "cue 'recall'",
+"time": 385.9
+},
+{
+"video_id": "KAeFQh6g9xc",
+"segment_id": "KAeFQh6g9xc-s4",
+"concept": "monte carlo runs",
+"quote": "100 Monte Carlo runs to smooth out the plots",
+"role": "use",
+"role_source": "llm",
+"time": 472.9
+},
+{
+"video_id": "KAeFQh6g9xc",
+"segment_id": "KAeFQh6g9xc-s4",
+"concept": "mutual information",
+"quote": "plot the mutual information in a separate subplot",
+"role": "use",
+"role_source": "llm",
+"time": 504.8
+},
+{
+"video_id": "KAeFQh6g9xc",
+"segment_id": "KAeFQh6g9xc-s4",
+"concept": "copulas",
+"quote": "start diving into copulas",
+"role": "forward",
+"role_source": "llm",
+"time": 566.3
+},
+{
+"video_id": "KAeFQh6g9xc",
+"segment_id": "KAeFQh6g9xc-s4",
+"concept": "dependence metrics",
+"quote": "dependence metrics such as the ones that we",
+"role": "review",
+"role_source": "llm",
+"time": 552.4
+},
+{
+"video_id": "BENfhWpZNzs",
+"segment_id": "BENfhWpZNzs-s1",
+"concept": "distribution",
+"quote": "world phenomenon can be or are fully represented with a distribution",
+"role": "teach",
+"role_source": "llm",
+"time": 21.5
+},
+{
+"video_id": "BENfhWpZNzs",
+"segment_id": "BENfhWpZNzs-s1",
+"concept": "kernel density estimate",
+"quote": "the Blue Line shows or is a kernel density estimate of the distribution of data",
+"role": "teach",
+"role_source": "llm",
+"time": 46.3
+},
+{
+"video_id": "BENfhWpZNzs",
+"segment_id": "BENfhWpZNzs-s1",
+"concept": "mean",
+"quote": "the mean of the data so we can take the mean by Computing the average of all of the values",
+"role": "use",
+"role_source": "llm",
+"time": 55.7
+},
+{
+"video_id": "BENfhWpZNzs",
+"segment_id": "BENfhWpZNzs-s1",
+"concept": "outlier",
+"quote": "I've added some outliers to this data",
+"role": "use",
+"role_source": "llm",
+"time": 64.9
+},
+{
+"video_id": "BENfhWpZNzs",
+"segment_id": "BENfhWpZNzs-s1",
+"concept": "summary statistics",
+"quote": "one number summary metrics or summary statistics",
+"role": "teach",
+"role_source": "llm",
+"time": 97.0
+},
+{
+"video_id": "BENfhWpZNzs",
+"segment_id": "BENfhWpZNzs-s1",
+"concept": "robustness",
+"quote": "how can they be robust to things like outliers",
+"role": "teach",
+"role_source": "llm",
+"time": 111.7
+},
+{
+"video_id": "BENfhWpZNzs",
+"segment_id": "BENfhWpZNzs-s1",
+"concept": "uncertainty",
+"quote": "make better estimates of the uncertainty associated with the predictions",
+"role": "use",
+"role_source": "llm",
+"time": 141.6
+},
+{
+"video_id": "BENfhWpZNzs",
+"segment_id": "BENfhWpZNzs-s2",
+"concept": "multivariate distribution",
+"quote": "multivariate distributions some of the more common ones are the multivariate gaussian distribution",
+"role": "teach",
+"role_source": "llm",
+"time": 183.6
+},
+{
+"video_id": "BENfhWpZNzs",
+"segment_id": "BENfhWpZNzs-s2",
+"concept": "gaussian distribution",
+"quote": "the multivariate gaussian distribution",
+"role": "teach",
+"role_source": "llm",
+"time": 188.0
+},
+{
+"video_id": "BENfhWpZNzs",
+"segment_id": "BENfhWpZNzs-s2",
+"concept": "marginal distribution",
+"quote": "the marginal distribution of it so the marginal distribution if you remember is we can compute it by integrating out",
+"role": "review",
+"role_source": "llm",
+"time": 234.3
+},
+{
+"video_id": "BENfhWpZNzs",
+"segment_id": "BENfhWpZNzs-s2",
+"concept": "binary distribution",
+"quote": "this integral where f of x y is defined as the binary distribution here",
+"role": "use",
+"role_source": "llm",
+"time": 258.1
+},
+{
+"video_id": "BENfhWpZNzs",
+"segment_id": "BENfhWpZNzs-s2",
+"concept": "student t distribution",
+"quote": "if we had a multivariate student T distribution",
+"role": "teach",
+"role_source": "llm",
+"time": 283.9
+},
+{
+"video_id": "BENfhWpZNzs",
+"segment_id": "BENfhWpZNzs-s2",
+"concept": "univariate distribution",
+"quote": "we'd also get univariate student T distributions",
+"role": "teach",
+"role_source": "llm",
+"time": 290.6
+},
+{
+"video_id": "BENfhWpZNzs",
+"segment_id": "BENfhWpZNzs-s3",
+"concept": "multivariate distribution",
+"quote": "the purpose of a multivariate distribution",
+"role": "teach",
+"role_source": "llm",
+"time": 326.7
+},
+{
+"video_id": "BENfhWpZNzs",
+"segment_id": "BENfhWpZNzs-s3",
+"concept": "marginal distributions",
+"quote": "model marginal distributions with a specific dependent structure",
+"role": "teach",
+"role_source": "llm",
+"time": 330.3
+},
+{
+"video_id": "BENfhWpZNzs",
+"segment_id": "BENfhWpZNzs-s3",
+"concept": "correlation matrix",
+"quote": "captured by the correlation Matrix",
+"role": "teach",
+"role_source": "llm",
+"time": 341.8
+},
+{
+"video_id": "BENfhWpZNzs",
+"segment_id": "BENfhWpZNzs-s3",
+"concept": "correlation coefficient",
+"quote": "I've already explained some of the limitations of the correlation coefficient",
+"role": "review",
+"role_source": "llm",
+"time": 362.2
+},
+{
+"video_id": "BENfhWpZNzs",
+"segment_id": "BENfhWpZNzs-s3",
+"concept": "linear dependence",
+"quote": "correlation only measures a linear dependence",
+"role": "teach",
+"role_source": "llm",
+"time": 369.0
+},
+{
+"video_id": "BENfhWpZNzs",
+"segment_id": "BENfhWpZNzs-s3",
+"concept": "non-linear dynamics",
+"quote": "cannot capture non-linear Dynamics",
+"role": "use",
+"role_source": "llm",
+"time": 372.7
+},
+{
+"video_id": "BENfhWpZNzs",
+"segment_id": "BENfhWpZNzs-s3",
+"concept": "multivariate gaussian distribution",
+"quote": "traditional parametric kind of multivariate distribution formed in this",
+"role": "teach",
+"role_source": "llm",
+"time": 378.3
+},
+{
+"video_id": "BENfhWpZNzs",
+"segment_id": "BENfhWpZNzs-s3",
+"concept": "parametric form",
+"quote": "all marginal distributions follow the same parametric form",
+"role": "teach",
+"role_source": "llm",
+"time": 406.4
+},
+{
+"video_id": "BENfhWpZNzs",
+"segment_id": "BENfhWpZNzs-s3",
+"concept": "dependent structure",
+"quote": "the dependent structure between the marginal distributions",
+"role": "teach",
+"role_source": "llm",
+"time": 411.4
+},
+{
+"video_id": "BENfhWpZNzs",
+"segment_id": "BENfhWpZNzs-s3",
+"concept": "copulas",
+"quote": "that's exactly what copulas are for",
+"role": "forward",
+"role_source": "llm",
+"time": 441.3
+},
+{
+"video_id": "JR_z2rBWVE8",
+"segment_id": "JR_z2rBWVE8-s1",
+"concept": "copula",
+"quote": "the copulate function allows us to accomplish this goal",
+"role": "teach",
+"role_source": "llm",
+"time": 25.6
+},
+{
+"video_id": "JR_z2rBWVE8",
+"segment_id": "JR_z2rBWVE8-s1",
+"concept": "sklar's theorem",
+"quote": "Scholar's theorem states that we can",
+"role": "teach",
+"role_source": "llm",
+"time": 70.0
+},
+{
+"video_id": "JR_z2rBWVE8",
+"segment_id": "JR_z2rBWVE8-s1",
+"concept": "joint distribution function",
+"quote": "define a joint distribution function of two variables X and Y",
+"role": "teach",
+"role_source": "llm",
+"time": 53.2
+},
+{
+"video_id": "JR_z2rBWVE8",
+"segment_id": "JR_z2rBWVE8-s1",
+"concept": "marginal distribution",
+"quote": "combine disparate marginal distributions",
+"role": "use",
+"role_source": "llm",
+"time": 10.9
+},
+{
+"video_id": "JR_z2rBWVE8",
+"segment_id": "JR_z2rBWVE8-s1",
+"concept": "inverse cdf",
+"quote": "apply the inverse CDF to those numbers",
+"role": "use",
+"role_source": "llm",
+"time": 127.4
+},
+{
+"video_id": "JR_z2rBWVE8",
+"segment_id": "JR_z2rBWVE8-s1",
+"concept": "uniform distribution",
+"quote": "generate uniform random numbers",
+"role": "use",
+"role_source": "llm",
+"time": 124.1
+},
+{
+"video_id": "JR_z2rBWVE8",
+"segment_id": "JR_z2rBWVE8-s2",
+"concept": "joint distribution",
+"quote": "a joint distribution function",
+"role": "teach",
+"role_source": "llm",
+"time": 217.4
+},
+{
+"video_id": "JR_z2rBWVE8",
+"segment_id": "JR_z2rBWVE8-s2",
+"concept": "marginal distribution",
+"quote": "the marginal distributions f and g",
+"role": "teach",
+"role_source": "llm",
+"time": 188.3
+},
+{
+"video_id": "JR_z2rBWVE8",
+"segment_id": "JR_z2rBWVE8-s2",
+"concept": "probability distribution",
+"quote": "we're not working with probability",
+"role": "use",
+"role_source": "llm",
+"time": 280.0
+},
+{
+"video_id": "JR_z2rBWVE8",
+"segment_id": "JR_z2rBWVE8-s2",
+"concept": "uniform random variables",
+"quote": "u and v are uniform random variables",
+"role": "teach",
+"role_source": "llm",
+"time": 252.4
+},
+{
+"video_id": "JR_z2rBWVE8",
+"segment_id": "JR_z2rBWVE8-s2",
+"concept": "property",
+"quote": "those properties in this case",
+"role": "teach",
+"role_source": "llm",
+"time": 239.5
+},
+{
+"video_id": "JR_z2rBWVE8",
+"segment_id": "JR_z2rBWVE8-s2",
+"concept": "function",
+"quote": "just a mathematical function like any other function",
+"role": "teach",
+"role_source": "llm",
+"time": 230.3
+},
+{
+"video_id": "JR_z2rBWVE8",
+"segment_id": "JR_z2rBWVE8-s3",
+"concept": "copula function",
+"quote": "property of the copula function is called the two increasing property",
+"role": "teach",
+"role_source": "llm",
+"time": 304.8
+},
+{
+"video_id": "JR_z2rBWVE8",
+"segment_id": "JR_z2rBWVE8-s3",
+"concept": "increasing property",
+"quote": "the copula is a function that is always increasing",
+"role": "teach",
+"role_source": "llm",
+"time": 320.0
+},
+{
+"video_id": "JR_z2rBWVE8",
+"segment_id": "JR_z2rBWVE8-s3",
+"concept": "marginal distribution function",
+"quote": "marginal distribution function you know that one of the properties properties is that it is always increasing",
+"role": "use",
+"role_source": "llm",
+"time": 327.8
+},
+{
+"video_id": "JR_z2rBWVE8",
+"segment_id": "JR_z2rBWVE8-s3",
+"concept": "distribution function",
+"quote": "a distribution function never decreases at all it only increases",
+"role": "teach",
+"role_source": "llm",
+"time": 335.9
+},
+{
+"video_id": "JR_z2rBWVE8",
+"segment_id": "JR_z2rBWVE8-s3",
+"concept": "rectangle inequality",
+"quote": "formally this is called a rectangle inequality",
+"role": "teach",
+"role_source": "llm",
+"time": 352.4
+},
+{
+"video_id": "JR_z2rBWVE8",
+"segment_id": "JR_z2rBWVE8-s3",
+"concept": "distribution function",
+"quote": "the copula is a distribution function",
+"role": "teach",
+"role_source": "llm",
+"time": 359.1
+},
+{
+"video_id": "JR_z2rBWVE8",
+"segment_id": "JR_z2rBWVE8-s4",
+"concept": "copula",
+"quote": "copulas which Define the bounds of all possible dependent structures",
+"role": "teach",
+"role_source": "llm",
+"time": 401.5
+},
+{
+"video_id": "JR_z2rBWVE8",
+"segment_id": "JR_z2rBWVE8-s4",
+"concept": "dependent structure",
+"quote": "the possible range of dependencies that we can model",
+"role": "teach",
+"role_source": "llm",
+"time": 458.6
+},
+{
+"video_id": "JR_z2rBWVE8",
+"segment_id": "JR_z2rBWVE8-s4",
+"concept": "copula construct",
+"quote": "the range of possible dependencies that the copula can model",
+"role": "use",
+"role_source": "llm",
+"time": 471.8
+},
+{
+"video_id": "JR_z2rBWVE8",
+"segment_id": "JR_z2rBWVE8-s4",
+"concept": "upper bound",
+"quote": "the upper bound of dependence",
+"role": "teach",
+"role_source": "llm",
+"time": 482.2
+},
+{
+"video_id": "JR_z2rBWVE8",
+"segment_id": "JR_z2rBWVE8-s4",
+"concept": "co-monotonic dependence",
+"quote": "perfect co-monotonic dependence",
+"role": "use",
+"role_source": "llm",
+"time": 497.6
+},
+{
+"video_id": "JR_z2rBWVE8",
+"segment_id": "JR_z2rBWVE8-s5",
+"concept": "copula",
+"quote": "the two random the variables that are functions of that copula",
+"role": "teach",
+"role_source": "llm",
+"time": 513.5
+},
+{
+"video_id": "JR_z2rBWVE8",
+"segment_id": "JR_z2rBWVE8-s5",
+"concept": "copula",
+"quote": "this statement here this inequality here all it is is it's telling us that any copula must lie between",
+"role": "use",
+"role_source": "llm",
+"time": 560.7
+},
+{
+"video_id": "JR_z2rBWVE8",
+"segment_id": "JR_z2rBWVE8-s5",
+"concept": "copula",
+"quote": "these two balance so I have a range of dependencies that my copulas can model",
+"role": "use",
+"role_source": "llm",
+"time": 569.1
+},
+{
+"video_id": "JR_z2rBWVE8",
+"segment_id": "JR_z2rBWVE8-s5",
+"concept": "copula",
+"quote": "one final very important copula is the independent scopula",
+"role": "teach",
+"role_source": "llm",
+"time": 591.1
+},
+{
+"video_id": "JR_z2rBWVE8",
+"segment_id": "JR_z2rBWVE8-s6",
+"concept": "counter monotonic relationship",
+"quote": "counter monotonic relationship is captured by the W copula",
+"role": "teach",
+"role_source": "llm",
+"time": 640.2
+},
+{
+"video_id": "JR_z2rBWVE8",
+"segment_id": "JR_z2rBWVE8-s6",
+"concept": "logarithmic increase",
+"quote": "there's a logarithmic increase",
+"role": "use",
+"role_source": "llm",
+"time": 704.6
+},
+{
+"video_id": "JR_z2rBWVE8",
+"segment_id": "JR_z2rBWVE8-s7",
+"concept": "probability density function",
+"quote": "probability density functions and so we can take the derivative",
+"role": "forward",
+"role_source": "cue 'later'",
+"time": 733.1
+},
+{
+"video_id": "JR_z2rBWVE8",
+"segment_id": "JR_z2rBWVE8-s7",
+"concept": "joint density function",
+"quote": "the joint density function is equal to the copula density function",
+"role": "forward",
+"role_source": "cue 'later'",
+"time": 747.3
+},
+{
+"video_id": "JR_z2rBWVE8",
+"segment_id": "JR_z2rBWVE8-s7",
+"concept": "copula density function",
+"quote": "the copula density function which is just the derivative of the copula function",
+"role": "forward",
+"role_source": "cue 'later'",
+"time": 750.2
+},
+{
+"video_id": "JR_z2rBWVE8",
+"segment_id": "JR_z2rBWVE8-s8",
+"concept": "copula",
+"quote": "will go into copula sampling in a different lecture",
+"role": "forward",
+"role_source": "llm",
+"time": 801.7
+},
+{
+"video_id": "JR_z2rBWVE8",
+"segment_id": "JR_z2rBWVE8-s8",
+"concept": "marginal distributions",
+"quote": "I've labeled on the axes the marginal distributions",
+"role": "teach",
+"role_source": "llm",
+"time": 811.5
+},
+{
+"video_id": "JR_z2rBWVE8",
+"segment_id": "JR_z2rBWVE8-s8",
+"concept": "normal distribution",
+"quote": "normal distributions with a mean of zero and a standard deviation of one",
+"role": "teach",
+"role_source": "llm",
+"time": 819.2
+},
+{
+"video_id": "JR_z2rBWVE8",
+"segment_id": "JR_z2rBWVE8-s8",
+"concept": "gaussian copula",
+"quote": "applied a gaussian copulope with a",
+"role": "use",
+"role_source": "llm",
+"time": 827.0
+},
+{
+"video_id": "JR_z2rBWVE8",
+"segment_id": "JR_z2rBWVE8-s8",
+"concept": "clayton copula",
+"quote": "this is called a Clayton copula and it represents a",
+"role": "use",
+"role_source": "llm",
+"time": 837.4
+},
+{
+"video_id": "JR_z2rBWVE8",
+"segment_id": "JR_z2rBWVE8-s8",
+"concept": "dependent structure",
+"quote": "different dependent structure imposed",
+"role": "use",
+"role_source": "llm",
+"time": 851.9
+},
+{
+"video_id": "JR_z2rBWVE8",
+"segment_id": "JR_z2rBWVE8-s8",
+"concept": "c function",
+"quote": "the C function that we talked about",
+"role": "review",
+"role_source": "llm",
+"time": 855.2
+},
+{
+"video_id": "JR_z2rBWVE8",
+"segment_id": "JR_z2rBWVE8-s9",
+"concept": "marginal distributions",
+"quote": "have a beta distribution and on the y-axis have a Koshi distribution",
+"role": "use",
+"role_source": "llm",
+"time": 887.6
+},
+{
+"video_id": "JR_z2rBWVE8",
+"segment_id": "JR_z2rBWVE8-s9",
+"concept": "beta distribution",
+"quote": "have a beta distribution and on the y-axis have a Koshi distribution",
+"role": "use",
+"role_source": "llm",
+"time": 887.6
+},
+{
+"video_id": "JR_z2rBWVE8",
+"segment_id": "JR_z2rBWVE8-s9",
+"concept": "koshi distribution",
+"quote": "on the y-axis have a Koshi distribution",
+"role": "use",
+"role_source": "llm",
+"time": 889.7
+},
+{
+"video_id": "JR_z2rBWVE8",
+"segment_id": "JR_z2rBWVE8-s9",
+"concept": "thick tails",
+"quote": "Koshi has uh thick tails",
+"role": "teach",
+"role_source": "llm",
+"time": 893.5
+},
+{
+"video_id": "JR_z2rBWVE8",
+"segment_id": "JR_z2rBWVE8-s9",
+"concept": "sampling",
+"quote": "we'll go through sampling so",
+"role": "forward",
+"role_source": "llm",
+"time": 934.1
+},
+{
+"video_id": "pXtk5wyR_30",
+"segment_id": "pXtk5wyR_30-s1",
+"concept": "copula",
+"quote": "theoretical Concepts about copilot foundations these included the relationship between copulas and Joint distribution functions",
+"role": "review",
+"role_source": "llm",
+"time": 4.5
+},
+{
+"video_id": "pXtk5wyR_30",
+"segment_id": "pXtk5wyR_30-s1",
+"concept": "joint distribution functions",
+"quote": "the relationship between copulas and Joint distribution functions",
+"role": "teach",
+"role_source": "llm",
+"time": 9.4
+},
+{
+"video_id": "pXtk5wyR_30",
+"segment_id": "pXtk5wyR_30-s1",
+"concept": "copula families",
+"quote": "three important copula families that",
+"role": "teach",
+"role_source": "llm",
+"time": 29.9
+},
+{
+"video_id": "pXtk5wyR_30",
+"segment_id": "pXtk5wyR_30-s1",
+"concept": "gaussian copula",
+"quote": "the gaussian copula family",
+"role": "teach",
+"role_source": "llm",
+"time": 41.3
+},
+{
+"video_id": "pXtk5wyR_30",
+"segment_id": "pXtk5wyR_30-s1",
+"concept": "student t copula",
+"quote": "the student T copula family",
+"role": "teach",
+"role_source": "llm",
+"time": 43.5
+},
+{
+"video_id": "pXtk5wyR_30",
+"segment_id": "pXtk5wyR_30-s1",
+"concept": "archimedean family",
+"quote": "the Archimedean family of copulas",
+"role": "teach",
+"role_source": "llm",
+"time": 46.0
+},
+{
+"video_id": "pXtk5wyR_30",
+"segment_id": "pXtk5wyR_30-s1",
+"concept": "correlation matrix",
+"quote": "a correlation Matrix which I've written as R here",
+"role": "teach",
+"role_source": "llm",
+"time": 63.1
+},
+{
+"video_id": "pXtk5wyR_30",
+"segment_id": "pXtk5wyR_30-s1",
+"concept": "multivariate gaussian cumulative distribution function",
+"quote": "Phi R is the multivariate gaussian cumulative distribution function for a given correlation Matrix",
+"role": "teach",
+"role_source": "llm",
+"time": 87.5
+},
+{
+"video_id": "pXtk5wyR_30",
+"segment_id": "pXtk5wyR_30-s1",
+"concept": "univariate gaussian distribution",
+"quote": "Phi inverse is the inverse of the univariate gaussian",
+"role": "teach",
+"role_source": "llm",
+"time": 95.9
+},
+{
+"video_id": "pXtk5wyR_30",
+"segment_id": "pXtk5wyR_30-s1",
+"concept": "closed form expressions",
+"quote": "closed form expressions for both Phi are and Phi inverse do not exist",
+"role": "use",
+"role_source": "llm",
+"time": 108.3
+},
+{
+"video_id": "pXtk5wyR_30",
+"segment_id": "pXtk5wyR_30-s1",
+"concept": "cumulative distribution function",
+"quote": "compute the CDF of a gaussian distribution with uh for a given set of properties",
+"role": "use",
+"role_source": "llm",
+"time": 125.8
+},
+{
+"video_id": "pXtk5wyR_30",
+"segment_id": "pXtk5wyR_30-s1",
+"concept": "uniform random variables",
+"quote": "U and B are uniform random variables",
+"role": "review",
+"role_source": "cue 'recall'",
+"time": 191.7
+},
+{
+"video_id": "pXtk5wyR_30",
+"segment_id": "pXtk5wyR_30-s2",
+"concept": "gaussian distribution",
+"quote": "the gaussian Distribution on the other hand has um that same dependent",
+"role": "teach",
+"role_source": "llm",
+"time": 244.4
+},
+{
+"video_id": "pXtk5wyR_30",
+"segment_id": "pXtk5wyR_30-s2",
+"concept": "gaussian copula",
+"quote": "the gaussian copula is a representation of linear dependence",
+"role": "teach",
+"role_source": "llm",
+"time": 237.4
+},
+{
+"video_id": "pXtk5wyR_30",
+"segment_id": "pXtk5wyR_30-s2",
+"concept": "linear dependence",
+"quote": "representation of linear dependence for any set of marginal distributions",
+"role": "teach",
+"role_source": "llm",
+"time": 239.2
+},
+{
+"video_id": "pXtk5wyR_30",
+"segment_id": "pXtk5wyR_30-s2",
+"concept": "marginal distributions",
+"quote": "the gaussian Distribution on the other hand has um that same dependent",
+"role": "use",
+"role_source": "llm",
+"time": 244.4
+},
+{
+"video_id": "pXtk5wyR_30",
+"segment_id": "pXtk5wyR_30-s2",
+"concept": "correlation matrix",
+"quote": "with a correlation Matrix R uh where the pairwise correlation",
+"role": "use",
+"role_source": "llm",
+"time": 343.1
+},
+{
+"video_id": "pXtk5wyR_30",
+"segment_id": "pXtk5wyR_30-s2",
+"concept": "normal distribution",
+"quote": "I choose them to be normal distributions which is uh gaussian",
+"role": "use",
+"role_source": "llm",
+"time": 358.3
+},
+{
+"video_id": "pXtk5wyR_30",
+"segment_id": "pXtk5wyR_30-s3",
+"concept": "correlation coefficient",
+"quote": "correlation Matrix shows pairwise correlations between the variables",
+"role": "teach",
+"role_source": "llm",
+"time": 500.8
+},
+{
+"video_id": "pXtk5wyR_30",
+"segment_id": "pXtk5wyR_30-s3",
+"concept": "correlation matrix",
+"quote": "correlation Matrix that we have",
+"role": "teach",
+"role_source": "llm",
+"time": 498.0
+},
+{
+"video_id": "pXtk5wyR_30",
+"segment_id": "pXtk5wyR_30-s3",
+"concept": "linear regression",
+"quote": "correlation coefficient is a scaled version of the regression coefficient in linear regression",
+"role": "teach",
+"role_source": "llm",
+"time": 542.1
+},
+{
+"video_id": "pXtk5wyR_30",
+"segment_id": "pXtk5wyR_30-s3",
+"concept": "regression coefficient",
+"quote": "correlation coefficient is a scaled version of the regression coefficient in linear regression",
+"role": "teach",
+"role_source": "llm",
+"time": 542.1
+},
+{
+"video_id": "pXtk5wyR_30",
+"segment_id": "pXtk5wyR_30-s3",
+"concept": "slope",
+"quote": "slope of that line or the the slope of that plane is the regression",
+"role": "teach",
+"role_source": "llm",
+"time": 560.7
+},
+{
+"video_id": "pXtk5wyR_30",
+"segment_id": "pXtk5wyR_30-s3",
+"concept": "regression line",
+"quote": "slope of that regression line it if you scale that in a certain way",
+"role": "teach",
+"role_source": "llm",
+"time": 572.0
+},
+{
+"video_id": "pXtk5wyR_30",
+"segment_id": "pXtk5wyR_30-s4",
+"concept": "copula",
+"quote": "this is a linear dependence structure so the next important family of copulas",
+"role": "review",
+"role_source": "cue 'recall'",
+"time": 588.7
+},
+{
+"video_id": "pXtk5wyR_30",
+"segment_id": "pXtk5wyR_30-s4",
+"concept": "student t family",
+"quote": "the next important family of copulas is the student T family",
+"role": "review",
+"role_source": "cue 'recall'",
+"time": 591.7
+},
+{
+"video_id": "pXtk5wyR_30",
+"segment_id": "pXtk5wyR_30-s4",
+"concept": "gaussian copula",
+"quote": "the gaussian copula was only characterized by one parameter",
+"role": "review",
+"role_source": "cue 'recall'",
+"time": 605.0
+},
+{
+"video_id": "pXtk5wyR_30",
+"segment_id": "pXtk5wyR_30-s4",
+"concept": "correlation matrix",
+"quote": "the correlation Matrix here we have a correlation Matrix",
+"role": "review",
+"role_source": "cue 'recall'",
+"time": 609.9
+},
+{
+"video_id": "pXtk5wyR_30",
+"segment_id": "pXtk5wyR_30-s4",
+"concept": "parameter",
+"quote": "this extra parameter Nu which represents the degrees of freedom",
+"role": "review",
+"role_source": "cue 'recall'",
+"time": 615.0
+},
+{
+"video_id": "pXtk5wyR_30",
+"segment_id": "pXtk5wyR_30-s4",
+"concept": "t distribution",
+"quote": "the T distribution is also like a",
+"role": "review",
+"role_source": "cue 'recall'",
+"time": 623.3
+},
+{
+"video_id": "pXtk5wyR_30",
+"segment_id": "pXtk5wyR_30-s4",
+"concept": "degrees of freedom",
+"quote": "this extra parameter Nu which represents the degrees of freedom",
+"role": "review",
+"role_source": "cue 'recall'",
+"time": 615.0
+},
+{
+"video_id": "pXtk5wyR_30",
+"segment_id": "pXtk5wyR_30-s4",
+"concept": "bell-shaped",
+"quote": "it also is bell-shaped but it has another parameter degrees of freedom",
+"role": "review",
+"role_source": "cue 'recall'",
+"time": 631.9
+},
+{
+"video_id": "pXtk5wyR_30",
+"segment_id": "pXtk5wyR_30-s4",
+"concept": "thick-tailed distribution",
+"quote": "thick-tailed uh distribution but it's very similar to the gaussian distribution",
+"role": "review",
+"role_source": "cue 'recall'",
+"time": 625.9
+},
+{
+"video_id": "pXtk5wyR_30",
+"segment_id": "pXtk5wyR_30-s4",
+"concept": "rare events",
+"quote": "model rare events or rarer events occurring with higher probability",
+"role": "use",
+"role_source": "llm",
+"time": 654.1
+},
+{
+"video_id": "pXtk5wyR_30",
+"segment_id": "pXtk5wyR_30-s5",
+"concept": "copula",
+"quote": "we can generate samples from this copula",
+"role": "use",
+"role_source": "llm",
+"time": 667.0
+},
+{
+"video_id": "pXtk5wyR_30",
+"segment_id": "pXtk5wyR_30-s5",
+"concept": "copula",
+"quote": "student t copula",
+"role": "use",
+"role_source": "llm",
+"time": 691.1
+},
+{
+"video_id": "pXtk5wyR_30",
+"segment_id": "pXtk5wyR_30-s5",
+"concept": "copula",
+"quote": "any copula is in our",
+"role": "use",
+"role_source": "llm",
+"time": 728.3
+},
+{
+"video_id": "pXtk5wyR_30",
+"segment_id": "pXtk5wyR_30-s5",
+"concept": "copula",
+"quote": "Archimedean family of copulus",
+"role": "forward",
+"role_source": "llm",
+"time": 713.7
+},
+{
+"video_id": "pXtk5wyR_30",
+"segment_id": "pXtk5wyR_30-s5",
+"concept": "copula",
+"quote": "Archimedean copula",
+"role": "teach",
+"role_source": "llm",
+"time": 746.1
+},
+{
+"video_id": "pXtk5wyR_30",
+"segment_id": "pXtk5wyR_30-s5",
+"concept": "copula",
+"quote": "Frank Gumbel and Clayton copulus",
+"role": "forward",
+"role_source": "llm",
+"time": 771.6
+},
+{
+"video_id": "pXtk5wyR_30",
+"segment_id": "pXtk5wyR_30-s5",
+"concept": "copula",
+"quote": "Clayton copula",
+"role": "use",
+"role_source": "llm",
+"time": 782.8
+},
+{
+"video_id": "pXtk5wyR_30",
+"segment_id": "pXtk5wyR_30-s5",
+"concept": "generator function",
+"quote": "generator function that's what this fee function is called",
+"role": "teach",
+"role_source": "llm",
+"time": 738.5
+},
+{
+"video_id": "pXtk5wyR_30",
+"segment_id": "pXtk5wyR_30-s5",
+"concept": "pseudo inverse",
+"quote": "pseudo inverse then we can say that it's in Archimedean copula",
+"role": "use",
+"role_source": "llm",
+"time": 743.1
+},
+{
+"video_id": "pXtk5wyR_30",
+"segment_id": "pXtk5wyR_30-s5",
+"concept": "clayton copula",
+"quote": "the generator function for the Clayton copula",
+"role": "use",
+"role_source": "llm",
+"time": 787.3
+},
+{
+"video_id": "pXtk5wyR_30",
+"segment_id": "pXtk5wyR_30-s6",
+"concept": "copula",
+"quote": "generate samples from these copulas",
+"role": "forward",
+"role_source": "cue 'later'",
+"time": 812.0
+},
+{
+"video_id": "pXtk5wyR_30",
+"segment_id": "pXtk5wyR_30-s6",
+"concept": "clayton copula",
+"quote": "this Clayton copula is parametrized by a single parameter Alpha",
+"role": "forward",
+"role_source": "cue 'later'",
+"time": 828.4
+},
+{
+"video_id": "pXtk5wyR_30",
+"segment_id": "pXtk5wyR_30-s6",
+"concept": "parameter",
+"quote": "parametrized by a single parameter Alpha",
+"role": "forward",
+"role_source": "cue 'later'",
+"time": 829.9
+},
+{
+"video_id": "pXtk5wyR_30",
+"segment_id": "pXtk5wyR_30-s6",
+"concept": "marginal distributions",
+"quote": "apply different marginal distributions to it",
+"role": "forward",
+"role_source": "cue 'later'",
+"time": 845.7
+},
+{
+"video_id": "pXtk5wyR_30",
+"segment_id": "pXtk5wyR_30-s6",
+"concept": "joint distribution model",
+"quote": "joint distribution model with a Clayton copula",
+"role": "forward",
+"role_source": "cue 'later'",
+"time": 855.5
+},
+{
+"video_id": "pXtk5wyR_30",
+"segment_id": "pXtk5wyR_30-s7",
+"concept": "tail dependence",
+"quote": "model that with a tail dependence copula",
+"role": "teach",
+"role_source": "llm",
+"time": 910.3
+},
+{
+"video_id": "pXtk5wyR_30",
+"segment_id": "pXtk5wyR_30-s7",
+"concept": "copula",
+"quote": "model that with a tail dependence copula",
+"role": "teach",
+"role_source": "llm",
+"time": 910.3
+},
+{
+"video_id": "pXtk5wyR_30",
+"segment_id": "pXtk5wyR_30-s7",
+"concept": "gaussian copula",
+"quote": "the gaussian copula doesn't do that for you",
+"role": "use",
+"role_source": "llm",
+"time": 913.2
+},
+{
+"video_id": "pXtk5wyR_30",
+"segment_id": "pXtk5wyR_30-s7",
+"concept": "clayton copula",
+"quote": "the Clayton copula might",
+"role": "use",
+"role_source": "llm",
+"time": 918.2
+},
+{
+"video_id": "pXtk5wyR_30",
+"segment_id": "pXtk5wyR_30-s7",
+"concept": "financial markets",
+"quote": "real world example of where tail dependence makes sense is for example in financial markets",
+"role": "use",
+"role_source": "llm",
+"time": 920.4
+},
+{
+"video_id": "pXtk5wyR_30",
+"segment_id": "pXtk5wyR_30-s7",
+"concept": "stock returns",
+"quote": "stock returns in normal times may",
+"role": "use",
+"role_source": "llm",
+"time": 928.0
+},
+{
+"video_id": "pXtk5wyR_30",
+"segment_id": "pXtk5wyR_30-s7",
+"concept": "correlation",
+"quote": "they have a correlation of 0.5",
+"role": "use",
+"role_source": "llm",
+"time": 934.2
+},
+{
+"video_id": "pXtk5wyR_30",
+"segment_id": "pXtk5wyR_30-s7",
+"concept": "massive crash",
+"quote": "massive crash in the stock market everything is going to go",
+"role": "use",
+"role_source": "llm",
+"time": 937.8
+},
+{
+"video_id": "pXtk5wyR_30",
+"segment_id": "pXtk5wyR_30-s7",
+"concept": "extreme event",
+"quote": "extreme event scenario where if I compare",
+"role": "use",
+"role_source": "llm",
+"time": 944.4
+},
+{
+"video_id": "pXtk5wyR_30",
+"segment_id": "pXtk5wyR_30-s7",
+"concept": "stock returns",
+"quote": "two different stock returns and during a certain time period they may exhibit very strong",
+"role": "use",
+"role_source": "llm",
+"time": 947.4
+},
+{
+"video_id": "pXtk5wyR_30",
+"segment_id": "pXtk5wyR_30-s7",
+"concept": "tail dependence",
+"quote": "exhibit very strong tail dependence",
+"role": "teach",
+"role_source": "llm",
+"time": 952.5
+},
+{
+"video_id": "pXtk5wyR_30",
+"segment_id": "pXtk5wyR_30-s7",
+"concept": "gumbel copula",
+"quote": "I've also included the Gumbel copula",
+"role": "use",
+"role_source": "llm",
+"time": 969.0
+},
+{
+"video_id": "pXtk5wyR_30",
+"segment_id": "pXtk5wyR_30-s7",
+"concept": "generator functions",
+"quote": "uh generator functions and its formulation is",
+"role": "use",
+"role_source": "llm",
+"time": 972.0
+},
+{
+"video_id": "pXtk5wyR_30",
+"segment_id": "pXtk5wyR_30-s8",
+"concept": "gaussian",
+"quote": "the gaussian the student T and the Archimedean",
+"role": "review",
+"role_source": "llm",
+"time": 1008.8
+},
+{
+"video_id": "pXtk5wyR_30",
+"segment_id": "pXtk5wyR_30-s8",
+"concept": "student t",
+"quote": "the gaussian the student T and the Archimedean",
+"role": "review",
+"role_source": "llm",
+"time": 1008.8
+},
+{
+"video_id": "pXtk5wyR_30",
+"segment_id": "pXtk5wyR_30-s8",
+"concept": "archimedean",
+"quote": "the gaussian the student T and the Archimedean",
+"role": "review",
+"role_source": "llm",
+"time": 1008.8
+},
+{
+"video_id": "pXtk5wyR_30",
+"segment_id": "pXtk5wyR_30-s8",
+"concept": "data distribution",
+"quote": "generate data from a wide variety uh so the uh of of data distribution",
+"role": "teach",
+"role_source": "llm",
+"time": 1016.5
+},
+{
+"video_id": "pXtk5wyR_30",
+"segment_id": "pXtk5wyR_30-s8",
+"concept": "expressiveness",
+"quote": "the expressiveness of this framework",
+"role": "teach",
+"role_source": "llm",
+"time": 1022.3
+},
+{
+"video_id": "pXtk5wyR_30",
+"segment_id": "pXtk5wyR_30-s9",
+"concept": "copula",
+"quote": "the so remember how we originally generated samples from a copula",
+"role": "review",
+"role_source": "llm",
+"time": 1044.0
+},
+{
+"video_id": "pXtk5wyR_30",
+"segment_id": "pXtk5wyR_30-s9",
+"concept": "marginal distributions",
+"quote": "applied the inverse CDF method to apply certain um marginal distributions to it",
+"role": "use",
+"role_source": "llm",
+"time": 1049.0
+},
+{
+"video_id": "pXtk5wyR_30",
+"segment_id": "pXtk5wyR_30-s9",
+"concept": "pseudo-observations",
+"quote": "we actually have what are called the pseudo observations of the underlying data",
+"role": "teach",
+"role_source": "llm",
+"time": 1055.4
+},
+{
+"video_id": "pXtk5wyR_30",
+"segment_id": "pXtk5wyR_30-s9",
+"concept": "dependence structure",
+"quote": "the underlying dependence structure between the the marginals",
+"role": "use",
+"role_source": "llm",
+"time": 1069.9
+},
+{
+"video_id": "pXtk5wyR_30",
+"segment_id": "pXtk5wyR_30-s9",
+"concept": "copula",
+"quote": "the copula is a fundamental part of the whole distribution",
+"role": "teach",
+"role_source": "llm",
+"time": 1076.8
+},
+{
+"video_id": "pXtk5wyR_30",
+"segment_id": "pXtk5wyR_30-s9",
+"concept": "dependence portion",
+"quote": "it really captures the dependence portion of it",
+"role": "teach",
+"role_source": "llm",
+"time": 1080.9
+},
+{
+"video_id": "pXtk5wyR_30",
+"segment_id": "pXtk5wyR_30-s9",
+"concept": "tail dependence",
+"quote": "symmetric sort of tail dependence occurring here",
+"role": "use",
+"role_source": "llm",
+"time": 1099.9
+},
+{
+"video_id": "pXtk5wyR_30",
+"segment_id": "pXtk5wyR_30-s9",
+"concept": "lower tail dependence",
+"quote": "very strong lower tail dependence and much weaker upper tail dependence",
+"role": "use",
+"role_source": "llm",
+"time": 1107.7
+},
+{
+"video_id": "pXtk5wyR_30",
+"segment_id": "pXtk5wyR_30-s9",
+"concept": "upper tail dependence",
+"quote": "strong upper tail and lower tail although the lower tail it looks a little bit weaker than the upper tail",
+"role": "use",
+"role_source": "llm",
+"time": 1114.1
+},
+{
+"video_id": "pXtk5wyR_30",
+"segment_id": "pXtk5wyR_30-s9",
+"concept": "symmetric",
+"quote": "unlike the student T copula so the student T and the gaussian copulas they come from exponential distribution so they're going to be symmetric",
+"role": "use",
+"role_source": "llm",
+"time": 1123.0
+},
+{
+"video_id": "pXtk5wyR_30",
+"segment_id": "pXtk5wyR_30-s9",
+"concept": "archimedean copulas",
+"quote": "these Archimedean ones are not or these two are not symmetric",
+"role": "use",
+"role_source": "llm",
+"time": 1132.7
+},
+{
+"video_id": "pXtk5wyR_30",
+"segment_id": "pXtk5wyR_30-s9",
+"concept": "pseudo-observations",
+"quote": "you can look at these pseudo observations to try to understand what specific structures",
+"role": "use",
+"role_source": "llm",
+"time": 1139.8
+},
+{
+"video_id": "pXtk5wyR_30",
+"segment_id": "pXtk5wyR_30-s9",
+"concept": "dependence",
+"quote": "what specific dependence is being imposed by the copula on the marginals",
+"role": "use",
+"role_source": "llm",
+"time": 1145.7
+},
+{
+"video_id": "pXtk5wyR_30",
+"segment_id": "pXtk5wyR_30-s9",
+"concept": "marginal distributions",
+"quote": "the marginal distributions really kind of conceal what's going on from a",
+"role": "use",
+"role_source": "llm",
+"time": 1161.2
+},
+{
+"video_id": "pXtk5wyR_30",
+"segment_id": "pXtk5wyR_30-s9",
+"concept": "copula",
+"quote": "the copula allows you to do that",
+"role": "teach",
+"role_source": "llm",
+"time": 1167.7
+},
+{
+"video_id": "pXtk5wyR_30",
+"segment_id": "pXtk5wyR_30-s9",
+"concept": "pseudo-observations",
+"quote": "convert them to pseudo-observations as well",
+"role": "teach",
+"role_source": "llm",
+"time": 1172.7
+},
+{
+"video_id": "pXtk5wyR_30",
+"segment_id": "pXtk5wyR_30-s9",
+"concept": "data analysis",
+"quote": "take out certain portion of that distributional information that may be clouding the picture from a data",
+"role": "use",
+"role_source": "llm",
+"time": 1182.6
+},
+{
+"video_id": "KzgOncCdejw",
+"segment_id": "KzgOncCdejw-s1",
+"concept": "copula",
+"quote": "We examined several closed-formed copula families",
+"role": "teach",
+"role_source": "llm",
+"time": 2.4
+},
+{
+"video_id": "KzgOncCdejw",
+"segment_id": "KzgOncCdejw-s1",
+"concept": "gaussian copula",
+"quote": "the gaussian copula",
+"role": "teach",
+"role_source": "llm",
+"time": 6.1
+},
+{
+"video_id": "KzgOncCdejw",
+"segment_id": "KzgOncCdejw-s1",
+"concept": "archimedean copula",
+"quote": "three important instantiations of the Archimedean copula",
+"role": "teach",
+"role_source": "llm",
+"time": 8.8
+},
+{
+"video_id": "KzgOncCdejw",
+"segment_id": "KzgOncCdejw-s1",
+"concept": "copula model",
+"quote": "fit data to a Cochlear model",
+"role": "teach",
+"role_source": "llm",
+"time": 26.8
+},
+{
+"video_id": "KzgOncCdejw",
+"segment_id": "KzgOncCdejw-s1",
+"concept": "copula parameters",
+"quote": "find the parameter of the copula which best fits that data",
+"role": "teach",
+"role_source": "llm",
+"time": 52.5
+},
+{
+"video_id": "KzgOncCdejw",
+"segment_id": "KzgOncCdejw-s1",
+"concept": "maximum likelihood estimation",
+"quote": "use what's called maximum likelihood estimation",
+"role": "teach",
+"role_source": "llm",
+"time": 101.8
+},
+{
+"video_id": "KzgOncCdejw",
+"segment_id": "KzgOncCdejw-s1",
+"concept": "model parameters",
+"quote": "choose a set of model parameters",
+"role": "use",
+"role_source": "llm",
+"time": 109.0
+},
+{
+"video_id": "KzgOncCdejw",
+"segment_id": "KzgOncCdejw-s1",
+"concept": "fitness function",
+"quote": "we have to have some sort of Fitness function",
+"role": "use",
+"role_source": "llm",
+"time": 130.1
+},
+{
+"video_id": "KzgOncCdejw",
+"segment_id": "KzgOncCdejw-s1",
+"concept": "optimization methods",
+"quote": "we use optimization methods for this",
+"role": "use",
+"role_source": "llm",
+"time": 138.0
+},
+{
+"video_id": "KzgOncCdejw",
+"segment_id": "KzgOncCdejw-s1",
+"concept": "computational intensity",
+"quote": "can be computationally intensive",
+"role": "use",
+"role_source": "llm",
+"time": 159.9
+},
+{
+"video_id": "KzgOncCdejw",
+"segment_id": "KzgOncCdejw-s1",
+"concept": "copula families",
+"quote": "for certain copula families there is at least a conceptually",
+"role": "forward",
+"role_source": "llm",
+"time": 173.9
+},
+{
+"video_id": "KzgOncCdejw",
+"segment_id": "KzgOncCdejw-s2",
+"concept": "rank correlation",
+"quote": "the concept of rank correlation",
+"role": "teach",
+"role_source": "llm",
+"time": 187.6
+},
+{
+"video_id": "KzgOncCdejw",
+"segment_id": "KzgOncCdejw-s2",
+"concept": "correlation",
+"quote": "correlation is a measure of the degree of similarity",
+"role": "teach",
+"role_source": "llm",
+"time": 190.6
+},
+{
+"video_id": "KzgOncCdejw",
+"segment_id": "KzgOncCdejw-s2",
+"concept": "rank",
+"quote": "and the rank simply means how is this number in relation to other numbers in the",
+"role": "forward",
+"role_source": "cue 'later'",
+"time": 227.2
+},
+{
+"video_id": "KzgOncCdejw",
+"segment_id": "KzgOncCdejw-s2",
+"concept": "data set",
+"quote": "0.6 is the third largest value in the data set",
+"role": "use",
+"role_source": "llm",
+"time": 244.7
+},
+{
+"video_id": "KzgOncCdejw",
+"segment_id": "KzgOncCdejw-s3",
+"concept": "correlation",
+"quote": "compute a correlation on top of the",
+"role": "teach",
+"role_source": "llm",
+"time": 299.6
+},
+{
+"video_id": "KzgOncCdejw",
+"segment_id": "KzgOncCdejw-s3",
+"concept": "correlation",
+"quote": "Computing the correlation of the rank",
+"role": "use",
+"role_source": "llm",
+"time": 309.9
+},
+{
+"video_id": "KzgOncCdejw",
+"segment_id": "KzgOncCdejw-s3",
+"concept": "correlation",
+"quote": "Computing the correlation of the original layer",
+"role": "use",
+"role_source": "llm",
+"time": 316.7
+},
+{
+"video_id": "KzgOncCdejw",
+"segment_id": "KzgOncCdejw-s3",
+"concept": "rank correlation",
+"quote": "Computing a rank correlation over",
+"role": "teach",
+"role_source": "llm",
+"time": 325.4
+},
+{
+"video_id": "KzgOncCdejw",
+"segment_id": "KzgOncCdejw-s3",
+"concept": "marginal",
+"quote": "rank correlations do not depend on the marginal",
+"role": "use",
+"role_source": "llm",
+"time": 335.4
+},
+{
+"video_id": "KzgOncCdejw",
+"segment_id": "KzgOncCdejw-s4",
+"concept": "probability distribution",
+"quote": "joint probability distribution where",
+"role": "forward",
+"role_source": "cue 'later'",
+"time": 347.6
+},
+{
+"video_id": "KzgOncCdejw",
+"segment_id": "KzgOncCdejw-s4",
+"concept": "marginal distribution",
+"quote": "the marginals have some specific form",
+"role": "forward",
+"role_source": "cue 'later'",
+"time": 350.3
+},
+{
+"video_id": "KzgOncCdejw",
+"segment_id": "KzgOncCdejw-s4",
+"concept": "gaussian copula",
+"quote": "generate a data set from a gaussian copilot",
+"role": "forward",
+"role_source": "cue 'later'",
+"time": 374.4
+},
+{
+"video_id": "KzgOncCdejw",
+"segment_id": "KzgOncCdejw-s4",
+"concept": "normal distribution",
+"quote": "normal distributions margins",
+"role": "forward",
+"role_source": "cue 'later'",
+"time": 388.4
+},
+{
+"video_id": "KzgOncCdejw",
+"segment_id": "KzgOncCdejw-s4",
+"concept": "beta distribution",
+"quote": "one of the marginals is a beta distribution",
+"role": "forward",
+"role_source": "cue 'later'",
+"time": 394.0
+},
+{
+"video_id": "KzgOncCdejw",
+"segment_id": "KzgOncCdejw-s4",
+"concept": "koshi distribution",
+"quote": "one of them is a Koshi distribution",
+"role": "forward",
+"role_source": "cue 'later'",
+"time": 397.5
+},
+{
+"video_id": "KzgOncCdejw",
+"segment_id": "KzgOncCdejw-s4",
+"concept": "rank correlation",
+"quote": "compute the Pearson correlation and the and a measure of rank correlation",
+"role": "forward",
+"role_source": "cue 'later'",
+"time": 414.9
+},
+{
+"video_id": "KzgOncCdejw",
+"segment_id": "KzgOncCdejw-s4",
+"concept": "kendall's tau",
+"quote": "a measure of rank correlation called Kendall's Tau",
+"role": "forward",
+"role_source": "cue 'later'",
+"time": 418.1
+},
+{
+"video_id": "KzgOncCdejw",
+"segment_id": "KzgOncCdejw-s5",
+"concept": "rank correlation",
+"quote": "measure of rank correlation I see that the value the dependence value stays the same",
+"role": "review",
+"role_source": "cue 'recall'",
+"time": 487.3
+},
+{
+"video_id": "KzgOncCdejw",
+"segment_id": "KzgOncCdejw-s5",
+"concept": "copula",
+"quote": "relationship between the copula and the rank correlation",
+"role": "review",
+"role_source": "cue 'recall'",
+"time": 543.6
+},
+{
+"video_id": "KzgOncCdejw",
+"segment_id": "KzgOncCdejw-s5",
+"concept": "pseudo observations",
+"quote": "Computing the pseudo observations of the data",
+"role": "review",
+"role_source": "cue 'recall'",
+"time": 566.9
+},
+{
+"video_id": "KzgOncCdejw",
+"segment_id": "KzgOncCdejw-s5",
+"concept": "marginal distributions",
+"quote": "independent of what those marginal distributions are",
+"role": "review",
+"role_source": "cue 'recall'",
+"time": 511.3
+},
+{
+"video_id": "KzgOncCdejw",
+"segment_id": "KzgOncCdejw-s5",
+"concept": "dependent structure",
+"quote": "capture the underlying dependent structure",
+"role": "review",
+"role_source": "cue 'recall'",
+"time": 538.6
+},
+{
+"video_id": "KzgOncCdejw",
+"segment_id": "KzgOncCdejw-s5",
+"concept": "probability density functions",
+"quote": "need all the values to be between 0 and 1 to satisfy some properties of probability density functions",
+"role": "review",
+"role_source": "cue 'recall'",
+"time": 591.5
+},
+{
+"video_id": "KzgOncCdejw",
+"segment_id": "KzgOncCdejw-s5",
+"concept": "copulas",
+"quote": "the point here is to think of a data set the whole point of copulas is to think of a data set as a combination",
+"role": "review",
+"role_source": "cue 'recall'",
+"time": 623.7
+},
+{
+"video_id": "KzgOncCdejw",
+"segment_id": "KzgOncCdejw-s6",
+"concept": "rank correlation",
+"quote": "two different important measures of rank correlation",
+"role": "teach",
+"role_source": "llm",
+"time": 773.1
+},
+{
+"video_id": "KzgOncCdejw",
+"segment_id": "KzgOncCdejw-s6",
+"concept": "copulas",
+"quote": "connection between rank correlation and copulas",
+"role": "teach",
+"role_source": "llm",
+"time": 768.4
+},
+{
+"video_id": "KzgOncCdejw",
+"segment_id": "KzgOncCdejw-s6",
+"concept": "spearman's row",
+"quote": "called uh spearman's row and Kendall's Tau",
+"role": "teach",
+"role_source": "llm",
+"time": 777.3
+},
+{
+"video_id": "KzgOncCdejw",
+"segment_id": "KzgOncCdejw-s6",
+"concept": "kendall's tau",
+"quote": "called uh spearman's row and Kendall's Tau",
+"role": "teach",
+"role_source": "llm",
+"time": 777.3
+},
+{
+"video_id": "KzgOncCdejw",
+"segment_id": "KzgOncCdejw-s6",
+"concept": "lower tail dependence",
+"quote": "there's a lower tail dependence on the data",
+"role": "use",
+"role_source": "llm",
+"time": 743.8
+},
+{
+"video_id": "KzgOncCdejw",
+"segment_id": "KzgOncCdejw-s7",
+"concept": "copula",
+"quote": "theoretical form of Kindle style I see that it is indeed just dependent on the copula",
+"role": "teach",
+"role_source": "llm",
+"time": 803.7
+},
+{
+"video_id": "KzgOncCdejw",
+"segment_id": "KzgOncCdejw-s7",
+"concept": "marginal distributions",
+"quote": "it was invariant to the marginal distributions",
+"role": "review",
+"role_source": "llm",
+"time": 798.5
+},
+{
+"video_id": "KzgOncCdejw",
+"segment_id": "KzgOncCdejw-s7",
+"concept": "kendall's tau",
+"quote": "empirical estimate of the Kendall's Tau",
+"role": "teach",
+"role_source": "llm",
+"time": 839.3
+},
+{
+"video_id": "KzgOncCdejw",
+"segment_id": "KzgOncCdejw-s7",
+"concept": "rank correlation",
+"quote": "rank correlation measure does not depend on the marginal distributions",
+"role": "review",
+"role_source": "llm",
+"time": 827.2
+},
+{
+"video_id": "KzgOncCdejw",
+"segment_id": "KzgOncCdejw-s7",
+"concept": "sine function",
+"quote": "it depends on this the sine function basically how the values are related to each other",
+"role": "use",
+"role_source": "llm",
+"time": 848.3
+},
+{
+"video_id": "KzgOncCdejw",
+"segment_id": "KzgOncCdejw-s7",
+"concept": "ranks of the data",
+"quote": "this is a kind of sign that this is looking at the ranks of the data",
+"role": "teach",
+"role_source": "llm",
+"time": 855.2
+},
+{
+"video_id": "KzgOncCdejw",
+"segment_id": "KzgOncCdejw-s8",
+"concept": "rank correlation",
+"quote": "rank correlation and its relationship to copulas",
+"role": "review",
+"role_source": "cue 'recall'",
+"time": 866.7
+},
+{
+"video_id": "KzgOncCdejw",
+"segment_id": "KzgOncCdejw-s8",
+"concept": "kendall's tau",
+"quote": "Kendall's tau is a measure of rank correlation",
+"role": "review",
+"role_source": "cue 'recall'",
+"time": 878.6
+},
+{
+"video_id": "KzgOncCdejw",
+"segment_id": "KzgOncCdejw-s8",
+"concept": "maximum likelihood estimation",
+"quote": "maximum likelihood estimation is a nice way to estimate parameters",
+"role": "review",
+"role_source": "cue 'recall'",
+"time": 899.7
+},
+{
+"video_id": "KzgOncCdejw",
+"segment_id": "KzgOncCdejw-s8",
+"concept": "parameter",
+"quote": "we can actually come up with a relationship between the parameter of",
+"role": "review",
+"role_source": "cue 'recall'",
+"time": 919.4
+},
+{
+"video_id": "KzgOncCdejw",
+"segment_id": "KzgOncCdejw-s8",
+"concept": "correlation coefficient",
+"quote": "the correlation coefficient and Kendall's tau is given by this equation",
+"role": "review",
+"role_source": "cue 'recall'",
+"time": 936.2
+},
+{
+"video_id": "KzgOncCdejw",
+"segment_id": "KzgOncCdejw-s8",
+"concept": "kendall's tau",
+"quote": "Kendall's Tau multiplied by pi over two",
+"role": "review",
+"role_source": "cue 'recall'",
+"time": 948.3
+},
+{
+"video_id": "KzgOncCdejw",
+"segment_id": "KzgOncCdejw-s8",
+"concept": "clayton copula",
+"quote": "the Clayton copula there's a relationship given here",
+"role": "review",
+"role_source": "cue 'recall'",
+"time": 971.7
+},
+{
+"video_id": "KzgOncCdejw",
+"segment_id": "KzgOncCdejw-s8",
+"concept": "gumbel copula",
+"quote": "the Gumball copula the relationship is given here",
+"role": "review",
+"role_source": "cue 'recall'",
+"time": 975.7
+},
+{
+"video_id": "KzgOncCdejw",
+"segment_id": "KzgOncCdejw-s8",
+"concept": "frank copula",
+"quote": "Frank Coppola the relationship is given here",
+"role": "review",
+"role_source": "cue 'recall'",
+"time": 979.8
+},
+{
+"video_id": "KzgOncCdejw",
+"segment_id": "KzgOncCdejw-s8",
+"concept": "copula parameter",
+"quote": "the parameter of the copula and candles Tau",
+"role": "review",
+"role_source": "cue 'recall'",
+"time": 923.1
+},
+{
+"video_id": "KzgOncCdejw",
+"segment_id": "KzgOncCdejw-s8",
+"concept": "gaussian marginals",
+"quote": "one is with gaussian marginals and one is with again with the beta",
+"role": "use",
+"role_source": "llm",
+"time": 1018.0
+},
+{
+"video_id": "KzgOncCdejw",
+"segment_id": "KzgOncCdejw-s8",
+"concept": "beta distribution",
+"quote": "one is with gaussian marginals and one is with again with the beta",
+"role": "use",
+"role_source": "llm",
+"time": 1018.0
+},
+{
+"video_id": "KzgOncCdejw",
+"segment_id": "KzgOncCdejw-s8",
+"concept": "kendall's tau",
+"quote": "now I compute the kendo's Tau of these two data sets",
+"role": "use",
+"role_source": "llm",
+"time": 1024.0
+},
+{
+"video_id": "KzgOncCdejw",
+"segment_id": "KzgOncCdejw-s8",
+"concept": "pearson correlation coefficient",
+"quote": "compute the Pearson correlation coefficient of this data directly",
+"role": "use",
+"role_source": "llm",
+"time": 1046.5
+},
+{
+"video_id": "KzgOncCdejw",
+"segment_id": "KzgOncCdejw-s8",
+"concept": "marginal distribution",
+"quote": "when the marginals are gaussian the estimate's pretty good",
+"role": "use",
+"role_source": "llm",
+"time": 1052.3
+},
+{
+"video_id": "KzgOncCdejw",
+"segment_id": "KzgOncCdejw-s8",
+"concept": "copula parameter estimation",
+"quote": "this is why you might want to use ring correlation and this is this is a nice way to estimate the parameters of the copula",
+"role": "teach",
+"role_source": "llm",
+"time": 1064.8
+},
+{
+"video_id": "KzgOncCdejw",
+"segment_id": "KzgOncCdejw-s9",
+"concept": "copula",
+"quote": "fitting copulas to data",
+"role": "teach",
+"role_source": "llm",
+"time": 1116.9
+},
+{
+"video_id": "KzgOncCdejw",
+"segment_id": "KzgOncCdejw-s9",
+"concept": "rank correlation coefficient",
+"quote": "relationship between the rank correlation coefficient of the data set and its copula parameter",
+"role": "teach",
+"role_source": "llm",
+"time": 1138.3
+},
+{
+"video_id": "KzgOncCdejw",
+"segment_id": "KzgOncCdejw-s9",
+"concept": "maximum likelihood",
+"quote": "maximum likelihood route",
+"role": "use",
+"role_source": "llm",
+"time": 1120.4
+},
+{
+"video_id": "KzgOncCdejw",
+"segment_id": "KzgOncCdejw-s9",
+"concept": "bivariate data",
+"quote": "looking at bivariate data sets",
+"role": "review",
+"role_source": "llm",
+"time": 1149.9
+},
+{
+"video_id": "KzgOncCdejw",
+"segment_id": "KzgOncCdejw-s9",
+"concept": "multivariate data",
+"quote": "expanding into multivariate data sets",
+"role": "forward",
+"role_source": "llm",
+"time": 1155.1
+},
+{
+"video_id": "A6i5orLpgQI",
+"segment_id": "A6i5orLpgQI-s1",
+"concept": "copula",
+"quote": "fitting data to some well-known parametric families of copulas",
+"role": "teach",
+"role_source": "llm",
+"time": 5.9
+},
+{
+"video_id": "A6i5orLpgQI",
+"segment_id": "A6i5orLpgQI-s1",
+"concept": "sklar's theorem",
+"quote": "sklar's theorem which we introduced a couple of lectures ago",
+"role": "review",
+"role_source": "llm",
+"time": 53.2
+},
+{
+"video_id": "A6i5orLpgQI",
+"segment_id": "A6i5orLpgQI-s1",
+"concept": "joint cdf",
+"quote": "Define a joint CDF of D Dimensions as a function of the copula",
+"role": "teach",
+"role_source": "llm",
+"time": 72.0
+},
+{
+"video_id": "A6i5orLpgQI",
+"segment_id": "A6i5orLpgQI-s2",
+"concept": "copula",
+"quote": "theoretical framework of copulas holds for multiple Dimensions",
+"role": "review",
+"role_source": "cue 'last time'",
+"time": 131.6
+},
+{
+"video_id": "A6i5orLpgQI",
+"segment_id": "A6i5orLpgQI-s2",
+"concept": "parametric forms",
+"quote": "number of parametric copulas that have been discovered",
+"role": "review",
+"role_source": "cue 'last time'",
+"time": 168.1
+},
+{
+"video_id": "A6i5orLpgQI",
+"segment_id": "A6i5orLpgQI-s2",
+"concept": "empirical copula",
+"quote": "you can get around this by building an empirical copula",
+"role": "review",
+"role_source": "cue 'last time'",
+"time": 176.1
+},
+{
+"video_id": "A6i5orLpgQI",
+"segment_id": "A6i5orLpgQI-s2",
+"concept": "statistical problem",
+"quote": "this is just a general statistical problem",
+"role": "review",
+"role_source": "cue 'last time'",
+"time": 210.3
+},
+{
+"video_id": "A6i5orLpgQI",
+"segment_id": "A6i5orLpgQI-s2",
+"concept": "degrees of freedom",
+"quote": "the degrees of freedom that you have with parametric forms",
+"role": "review",
+"role_source": "cue 'last time'",
+"time": 227.0
+},
+{
+"video_id": "A6i5orLpgQI",
+"segment_id": "A6i5orLpgQI-s3",
+"concept": "copula framework",
+"quote": "copula framework and so they were able to model data with better Fidelity",
+"role": "teach",
+"role_source": "llm",
+"time": 287.3
+},
+{
+"video_id": "A6i5orLpgQI",
+"segment_id": "A6i5orLpgQI-s3",
+"concept": "bayesian networks",
+"quote": "Bayesian networks to have complex dependent structures",
+"role": "use",
+"role_source": "llm",
+"time": 279.9
+},
+{
+"video_id": "A6i5orLpgQI",
+"segment_id": "A6i5orLpgQI-s3",
+"concept": "vine copulas",
+"quote": "the second approach the vine copulas they were invented by Bedford and cook in 2002",
+"role": "teach",
+"role_source": "llm",
+"time": 304.2
+},
+{
+"video_id": "A6i5orLpgQI",
+"segment_id": "A6i5orLpgQI-s3",
+"concept": "marginal distributions",
+"quote": "flexible marginal distributions with the",
+"role": "teach",
+"role_source": "llm",
+"time": 284.3
+},
+{
+"video_id": "A6i5orLpgQI",
+"segment_id": "A6i5orLpgQI-s3",
+"concept": "gaussian models",
+"quote": "traditional Bayesian networks which just use gaussian models to fit the data",
+"role": "use",
+"role_source": "llm",
+"time": 293.2
+},
+{
+"video_id": "A6i5orLpgQI",
+"segment_id": "A6i5orLpgQI-s3",
+"concept": "statistical community",
+"quote": "adopted by the statistical Community more widely than cochlear basic networks",
+"role": "use",
+"role_source": "llm",
+"time": 314.9
+},
+{
+"video_id": "A6i5orLpgQI",
+"segment_id": "A6i5orLpgQI-s3",
+"concept": "vine copulas",
+"quote": "focus on getting a basic handle on fine copulas",
+"role": "forward",
+"role_source": "llm",
+"time": 324.4
+},
+{
+"video_id": "A6i5orLpgQI",
+"segment_id": "A6i5orLpgQI-s4",
+"concept": "joint density function",
+"quote": "joint density function of X1 and X2",
+"role": "teach",
+"role_source": "llm",
+"time": 342.1
+},
+{
+"video_id": "A6i5orLpgQI",
+"segment_id": "A6i5orLpgQI-s4",
+"concept": "conditional density",
+"quote": "density of X1 given X2 multiplied by the density of X2",
+"role": "use",
+"role_source": "llm",
+"time": 352.2
+},
+{
+"video_id": "A6i5orLpgQI",
+"segment_id": "A6i5orLpgQI-s4",
+"concept": "bayes rule",
+"quote": "this actually follows from Bayes rule",
+"role": "use",
+"role_source": "llm",
+"time": 367.1
+},
+{
+"video_id": "A6i5orLpgQI",
+"segment_id": "A6i5orLpgQI-s4",
+"concept": "conditional parameterizations",
+"quote": "number of conditional parameterizations that a joint density of D Dimensions",
+"role": "teach",
+"role_source": "llm",
+"time": 403.9
+},
+{
+"video_id": "A6i5orLpgQI",
+"segment_id": "A6i5orLpgQI-s5",
+"concept": "conditional density",
+"quote": "conditional density of one given two",
+"role": "review",
+"role_source": "cue 'recall'",
+"time": 457.3
+},
+{
+"video_id": "A6i5orLpgQI",
+"segment_id": "A6i5orLpgQI-s5",
+"concept": "copula",
+"quote": "density is actually a the density of this is actually the copula",
+"role": "review",
+"role_source": "cue 'recall'",
+"time": 472.4
+},
+{
+"video_id": "A6i5orLpgQI",
+"segment_id": "A6i5orLpgQI-s5",
+"concept": "marginal",
+"quote": "multiplied by the marginals",
+"role": "review",
+"role_source": "cue 'recall'",
+"time": 482.0
+},
+{
+"video_id": "A6i5orLpgQI",
+"segment_id": "A6i5orLpgQI-s5",
+"concept": "bayes rule",
+"quote": "from Bayes rule",
+"role": "review",
+"role_source": "cue 'recall'",
+"time": 466.3
+},
+{
+"video_id": "A6i5orLpgQI",
+"segment_id": "A6i5orLpgQI-s5",
+"concept": "probability distribution",
+"quote": "model High dimensional probability distributions",
+"role": "review",
+"role_source": "cue 'recall'",
+"time": 426.1
+},
+{
+"video_id": "A6i5orLpgQI",
+"segment_id": "A6i5orLpgQI-s6",
+"concept": "conditional density",
+"quote": "how to represent conditional densities as copulas",
+"role": "teach",
+"role_source": "llm",
+"time": 508.2
+},
+{
+"video_id": "A6i5orLpgQI",
+"segment_id": "A6i5orLpgQI-s6",
+"concept": "copula",
+"quote": "represent conditional densities as copulas",
+"role": "teach",
+"role_source": "llm",
+"time": 508.7
+},
+{
+"video_id": "A6i5orLpgQI",
+"segment_id": "A6i5orLpgQI-s6",
+"concept": "joint density",
+"quote": "how to represent a joint density in terms of conditional densities",
+"role": "teach",
+"role_source": "llm",
+"time": 515.6
+},
+{
+"video_id": "A6i5orLpgQI",
+"segment_id": "A6i5orLpgQI-s6",
+"concept": "vine copula",
+"quote": "create a vine copula",
+"role": "teach",
+"role_source": "llm",
+"time": 528.4
+},
+{
+"video_id": "A6i5orLpgQI",
+"segment_id": "A6i5orLpgQI-s6",
+"concept": "copula",
+"quote": "substitute these relations here which show the conditional densities with their with their copulas",
+"role": "use",
+"role_source": "llm",
+"time": 545.7
+},
+{
+"video_id": "A6i5orLpgQI",
+"segment_id": "A6i5orLpgQI-s6",
+"concept": "marginals",
+"quote": "product of its marginals multiplied by the copula",
+"role": "use",
+"role_source": "llm",
+"time": 567.0
+},
+{
+"video_id": "A6i5orLpgQI",
+"segment_id": "A6i5orLpgQI-s6",
+"concept": "copula",
+"quote": "the copula between both of between the pairs of variables",
+"role": "use",
+"role_source": "llm",
+"time": 569.8
+},
+{
+"video_id": "A6i5orLpgQI",
+"segment_id": "A6i5orLpgQI-s6",
+"concept": "conditional copula",
+"quote": "this copula which is conditioned upon",
+"role": "use",
+"role_source": "llm",
+"time": 576.3
+},
+{
+"video_id": "A6i5orLpgQI",
+"segment_id": "A6i5orLpgQI-s6",
+"concept": "copula",
+"quote": "C of one two given three so this copula here models the dependence",
+"role": "use",
+"role_source": "llm",
+"time": 593.9
+},
+{
+"video_id": "A6i5orLpgQI",
+"segment_id": "A6i5orLpgQI-s7",
+"concept": "copula",
+"quote": "this is copula 1 3",
+"role": "teach",
+"role_source": "llm",
+"time": 664.3
+},
+{
+"video_id": "A6i5orLpgQI",
+"segment_id": "A6i5orLpgQI-s7",
+"concept": "vine copula",
+"quote": "this is the whole idea of a Vine copula",
+"role": "teach",
+"role_source": "llm",
+"time": 698.9
+},
+{
+"video_id": "A6i5orLpgQI",
+"segment_id": "A6i5orLpgQI-s7",
+"concept": "conditional densities",
+"quote": "we replace those conditional densities with copulas",
+"role": "use",
+"role_source": "llm",
+"time": 718.4
+},
+{
+"video_id": "A6i5orLpgQI",
+"segment_id": "A6i5orLpgQI-s7",
+"concept": "multi-dimensional probability distribution",
+"quote": "factorize a multi-dimensional probability distribution",
+"role": "teach",
+"role_source": "llm",
+"time": 732.3
+},
+{
+"video_id": "A6i5orLpgQI",
+"segment_id": "A6i5orLpgQI-s7",
+"concept": "bivariate problem",
+"quote": "reduced a large dimensional problem into a into a bivariate problem",
+"role": "teach",
+"role_source": "llm",
+"time": 743.0
+},
+{
+"video_id": "A6i5orLpgQI",
+"segment_id": "A6i5orLpgQI-s7",
+"concept": "bivariate parametric families",
+"quote": "we have a lot of bivariate parametric families of copulas",
+"role": "teach",
+"role_source": "llm",
+"time": 748.6
+},
+{
+"video_id": "A6i5orLpgQI",
+"segment_id": "A6i5orLpgQI-s9",
+"concept": "copula",
+"quote": "they allow us to model large dimensional data sets through a combination of bivariate copulas",
+"role": "teach",
+"role_source": "llm",
+"time": 952.8
+},
+{
+"video_id": "A6i5orLpgQI",
+"segment_id": "A6i5orLpgQI-s9",
+"concept": "conditional probability",
+"quote": "using the conditional uh probability density construct",
+"role": "use",
+"role_source": "llm",
+"time": 960.0
+},
+{
+"video_id": "A6i5orLpgQI",
+"segment_id": "A6i5orLpgQI-s10",
+"concept": "vine copula",
+"quote": "Model A C Vine copula to model the interactions",
+"role": "teach",
+"role_source": "llm",
+"time": 1007.5
+},
+{
+"video_id": "A6i5orLpgQI",
+"segment_id": "A6i5orLpgQI-s10",
+"concept": "price returns",
+"quote": "fit the price returns data to this",
+"role": "use",
+"role_source": "llm",
+"time": 1048.1
+},
+{
+"video_id": "A6i5orLpgQI",
+"segment_id": "A6i5orLpgQI-s11",
+"concept": "time series",
+"quote": "we're going to fit a Time series model to this data",
+"role": "teach",
+"role_source": "llm",
+"time": 1107.2
+},
+{
+"video_id": "A6i5orLpgQI",
+"segment_id": "A6i5orLpgQI-s11",
+"concept": "auto regressive moving average",
+"quote": "auto regressive moving average model",
+"role": "teach",
+"role_source": "llm",
+"time": 1114.2
+},
+{
+"video_id": "A6i5orLpgQI",
+"segment_id": "A6i5orLpgQI-s11",
+"concept": "time series forecasting",
+"quote": "Time series forecasting model",
+"role": "teach",
+"role_source": "llm",
+"time": 1129.0
+},
+{
+"video_id": "A6i5orLpgQI",
+"segment_id": "A6i5orLpgQI-s12",
+"concept": "residual",
+"quote": "the residuals which is basically the errors between the actual log returns",
+"role": "teach",
+"role_source": "llm",
+"time": 1142.8
+},
+{
+"video_id": "A6i5orLpgQI",
+"segment_id": "A6i5orLpgQI-s12",
+"concept": "log return",
+"quote": "errors between the actual log returns and the log returns that the model is going to predict",
+"role": "teach",
+"role_source": "llm",
+"time": 1145.6
+},
+{
+"video_id": "A6i5orLpgQI",
+"segment_id": "A6i5orLpgQI-s12",
+"concept": "copula model",
+"quote": "build a probability model that will help us predict the residuals or the errors of the model",
+"role": "teach",
+"role_source": "llm",
+"time": 1218.2
+},
+{
+"video_id": "A6i5orLpgQI",
+"segment_id": "A6i5orLpgQI-s12",
+"concept": "vine copula",
+"quote": "build a copula model A C Vine copula from this data basically",
+"role": "teach",
+"role_source": "llm",
+"time": 1229.6
+},
+{
+"video_id": "A6i5orLpgQI",
+"segment_id": "A6i5orLpgQI-s12",
+"concept": "pseudo-observations",
+"quote": "this computes the pseudo-observations and then what we do is we fit the data to the pseudo observations",
+"role": "teach",
+"role_source": "llm",
+"time": 1239.5
+},
+{
+"video_id": "A6i5orLpgQI",
+"segment_id": "A6i5orLpgQI-s13",
+"concept": "copula",
+"quote": "copulas fit between Bitcoin and filecoin",
+"role": "review",
+"role_source": "cue 'last time'",
+"time": 1287.2
+},
+{
+"video_id": "A6i5orLpgQI",
+"segment_id": "A6i5orLpgQI-s13",
+"concept": "empirical copula",
+"quote": "this tll and another empirical copyle is fit",
+"role": "review",
+"role_source": "cue 'last time'",
+"time": 1296.1
+},
+{
+"video_id": "A6i5orLpgQI",
+"segment_id": "A6i5orLpgQI-s13",
+"concept": "copula model",
+"quote": "the model by the copula model match the errors",
+"role": "review",
+"role_source": "cue 'last time'",
+"time": 1339.6
+},
+{
+"video_id": "A6i5orLpgQI",
+"segment_id": "A6i5orLpgQI-s13",
+"concept": "time series model",
+"quote": "errors that would have been produced by the time series model",
+"role": "review",
+"role_source": "cue 'last time'",
+"time": 1342.7
+},
+{
+"video_id": "5jmp-VwkqO8",
+"segment_id": "5jmp-VwkqO8-s1",
+"concept": "conditional probability",
+"quote": "is compute the probability of the vector Y",
+"role": "teach",
+"role_source": "llm",
+"time": 83.3
+},
+{
+"video_id": "5jmp-VwkqO8",
+"segment_id": "5jmp-VwkqO8-s1",
+"concept": "markov chain monte carlo",
+"quote": "General algorithms such as Markov chain Monte Carlo that are used to",
+"role": "use",
+"role_source": "llm",
+"time": 150.4
+},
+{
+"video_id": "5jmp-VwkqO8",
+"segment_id": "5jmp-VwkqO8-s1",
+"concept": "rosenblatt transform",
+"quote": "we can use the rosenblatt transform to compute a limited set of conditional distributions in a more",
+"role": "use",
+"role_source": "llm",
+"time": 159.5
+},
+{
+"video_id": "5jmp-VwkqO8",
+"segment_id": "5jmp-VwkqO8-s2",
+"concept": "copula",
+"quote": "data has a dependent structure captured by the copula C",
+"role": "review",
+"role_source": "cue 'recall'",
+"time": 195.1
+},
+{
+"video_id": "5jmp-VwkqO8",
+"segment_id": "5jmp-VwkqO8-s2",
+"concept": "conditional independence",
+"quote": "V they are conditionally independent",
+"role": "review",
+"role_source": "cue 'recall'",
+"time": 237.9
+},
+{
+"video_id": "5jmp-VwkqO8",
+"segment_id": "5jmp-VwkqO8-s2",
+"concept": "vine copula",
+"quote": "Vine copulas with the previous video",
+"role": "review",
+"role_source": "cue 'recall'",
+"time": 282.6
+},
+{
+"video_id": "5jmp-VwkqO8",
+"segment_id": "5jmp-VwkqO8-s2",
+"concept": "conditional distribution",
+"quote": "conditional distribution of two given",
+"role": "review",
+"role_source": "cue 'recall'",
+"time": 263.4
+},
+{
+"video_id": "5jmp-VwkqO8",
+"segment_id": "5jmp-VwkqO8-s3",
+"concept": "time series prediction",
+"quote": "a Time series prediction model which was trying to predict the price",
+"role": "review",
+"role_source": "cue 'recall'",
+"time": 334.2
+},
+{
+"video_id": "5jmp-VwkqO8",
+"segment_id": "5jmp-VwkqO8-s3",
+"concept": "vine copula model",
+"quote": "a second Vine copula model which was trying to",
+"role": "review",
+"role_source": "cue 'recall'",
+"time": 342.7
+},
+{
+"video_id": "5jmp-VwkqO8",
+"segment_id": "5jmp-VwkqO8-s3",
+"concept": "copula model",
+"quote": "we had a second Vine copula model which was trying to",
+"role": "review",
+"role_source": "cue 'recall'",
+"time": 342.2
+},
+{
+"video_id": "5jmp-VwkqO8",
+"segment_id": "5jmp-VwkqO8-s3",
+"concept": "copula",
+"quote": "this is the copula model that we built",
+"role": "review",
+"role_source": "cue 'recall'",
+"time": 370.5
+},
+{
+"video_id": "5jmp-VwkqO8",
+"segment_id": "5jmp-VwkqO8-s3",
+"concept": "vine copula",
+"quote": "we said let's build a Vine copula with this with this structure",
+"role": "review",
+"role_source": "cue 'recall'",
+"time": 391.2
+},
+{
+"video_id": "5jmp-VwkqO8",
+"segment_id": "5jmp-VwkqO8-s3",
+"concept": "copula order",
+"quote": "the order is actually what we what we set it to be",
+"role": "review",
+"role_source": "cue 'recall'",
+"time": 428.1
+},
+{
+"video_id": "5jmp-VwkqO8",
+"segment_id": "5jmp-VwkqO8-s3",
+"concept": "copula object",
+"quote": "take a copula object and print out its order",
+"role": "review",
+"role_source": "cue 'recall'",
+"time": 434.6
+},
+{
+"video_id": "5jmp-VwkqO8",
+"segment_id": "5jmp-VwkqO8-s3",
+"concept": "conditional",
+"quote": "the set of conditional",
+"role": "review",
+"role_source": "cue 'recall'",
+"time": 452.3
+},
+{
+"video_id": "5jmp-VwkqO8",
+"segment_id": "5jmp-VwkqO8-s4",
+"concept": "conditional probability",
+"quote": "probability of U2 less than or equal to U2 given you",
+"role": "teach",
+"role_source": "llm",
+"time": 530.5
+},
+{
+"video_id": "5jmp-VwkqO8",
+"segment_id": "5jmp-VwkqO8-s5",
+"concept": "rosenblatt transform",
+"quote": "compute the rosenblatt transform in this Library",
+"role": "teach",
+"role_source": "llm",
+"time": 544.5
+},
+{
+"video_id": "5jmp-VwkqO8",
+"segment_id": "5jmp-VwkqO8-s5",
+"concept": "copula",
+"quote": "the order of the copula",
+"role": "use",
+"role_source": "llm",
+"time": 566.4
+},
+{
+"video_id": "5jmp-VwkqO8",
+"segment_id": "5jmp-VwkqO8-s5",
+"concept": "input order",
+"quote": "the order in which we input the parameters",
+"role": "teach",
+"role_source": "llm",
+"time": 541.2
+},
+{
+"video_id": "5jmp-VwkqO8",
+"segment_id": "5jmp-VwkqO8-s5",
+"concept": "output order",
+"quote": "the output will also be of the same order",
+"role": "teach",
+"role_source": "llm",
+"time": 574.0
+},
+{
+"video_id": "5jmp-VwkqO8",
+"segment_id": "5jmp-VwkqO8-s5",
+"concept": "dimension",
+"quote": "extract the dimension that we care about",
+"role": "teach",
+"role_source": "llm",
+"time": 581.5
+},
+{
+"video_id": "5jmp-VwkqO8",
+"segment_id": "5jmp-VwkqO8-s5",
+"concept": "percentile",
+"quote": "is a percentile we can",
+"role": "teach",
+"role_source": "llm",
+"time": 650.3
+},
+{
+"video_id": "5jmp-VwkqO8",
+"segment_id": "5jmp-VwkqO8-s5",
+"concept": "error distribution",
+"quote": "error distribution of our time series prediction engine",
+"role": "use",
+"role_source": "llm",
+"time": 619.2
+},
+{
+"video_id": "5jmp-VwkqO8",
+"segment_id": "5jmp-VwkqO8-s5",
+"concept": "time series prediction engine",
+"quote": "error distribution of our time series prediction engine",
+"role": "use",
+"role_source": "llm",
+"time": 619.2
+},
+{
+"video_id": "5jmp-VwkqO8",
+"segment_id": "5jmp-VwkqO8-s5",
+"concept": "quantile function",
+"quote": "convert that to normal Space by applying the quantile function",
+"role": "teach",
+"role_source": "llm",
+"time": 732.3
+},
+{
+"video_id": "5jmp-VwkqO8",
+"segment_id": "5jmp-VwkqO8-s6",
+"concept": "quantile function",
+"quote": "what this query manifests it itself if we use the quantile function is",
+"role": "use",
+"role_source": "llm",
+"time": 863.4
+},
+{
+"video_id": "5jmp-VwkqO8",
+"segment_id": "5jmp-VwkqO8-s6",
+"concept": "probability distribution",
+"quote": "what this probability distribution says so that's it that's uh those are basically two examples",
+"role": "teach",
+"role_source": "llm",
+"time": 881.2
+},
+{
+"video_id": "MSBcFToy7qY",
+"segment_id": "MSBcFToy7qY-s1",
+"concept": "kendall's tau",
+"quote": "Computing the Kendall's Tau of the data",
+"role": "review",
+"role_source": "cue 'recall'",
+"time": 20.1
+},
+{
+"video_id": "MSBcFToy7qY",
+"segment_id": "MSBcFToy7qY-s1",
+"concept": "amh copula",
+"quote": "method for how to do this with the amh copula",
+"role": "review",
+"role_source": "cue 'recall'",
+"time": 29.1
+},
+{
+"video_id": "MSBcFToy7qY",
+"segment_id": "MSBcFToy7qY-s1",
+"concept": "kendall's tau",
+"quote": "relationship between kendo's Tau and the parameter",
+"role": "review",
+"role_source": "cue 'recall'",
+"time": 35.9
+},
+{
+"video_id": "MSBcFToy7qY",
+"segment_id": "MSBcFToy7qY-s1",
+"concept": "copula parameter",
+"quote": "given a value of theta of the copula parameter Theta",
+"role": "review",
+"role_source": "cue 'recall'",
+"time": 60.2
+},
+{
+"video_id": "MSBcFToy7qY",
+"segment_id": "MSBcFToy7qY-s2",
+"concept": "numerical optimization",
+"quote": "there are several approaches that we can take the simplest will be to would be to build a numerical mapping",
+"role": "use",
+"role_source": "llm",
+"time": 169.0
+},
+{
+"video_id": "MSBcFToy7qY",
+"segment_id": "MSBcFToy7qY-s2",
+"concept": "objective function",
+"quote": "all problems in terms of minimizing an objective function",
+"role": "teach",
+"role_source": "llm",
+"time": 204.0
+},
+{
+"video_id": "MSBcFToy7qY",
+"segment_id": "MSBcFToy7qY-s2",
+"concept": "mean squared error",
+"quote": "one called mean squared error and so let's derive this objective function from this original relationship",
+"role": "teach",
+"role_source": "llm",
+"time": 229.9
+},
+{
+"video_id": "MSBcFToy7qY",
+"segment_id": "MSBcFToy7qY-s3",
+"concept": "optimizer",
+"quote": "we're going to use an Optimizer which tries to",
+"role": "teach",
+"role_source": "llm",
+"time": 275.0
+},
+{
+"video_id": "MSBcFToy7qY",
+"segment_id": "MSBcFToy7qY-s3",
+"concept": "objective function",
+"quote": "minimize a function that we give it so we're trying to find the optimal function to minimize",
+"role": "teach",
+"role_source": "llm",
+"time": 278.8
+},
+{
+"video_id": "MSBcFToy7qY",
+"segment_id": "MSBcFToy7qY-s3",
+"concept": "error term",
+"quote": "we can think of this as an error um between the actual value of Tau and Theta",
+"role": "teach",
+"role_source": "llm",
+"time": 314.0
+},
+{
+"video_id": "MSBcFToy7qY",
+"segment_id": "MSBcFToy7qY-s3",
+"concept": "numerical optimization techniques",
+"quote": "we can use numerical optimization techniques provided by scipy",
+"role": "use",
+"role_source": "llm",
+"time": 381.6
+},
+{
+"video_id": "MSBcFToy7qY",
+"segment_id": "MSBcFToy7qY-s3",
+"concept": "minimize scalar",
+"quote": "here I'm using this specific function called minimize scalar in the scipy.optimize package",
+"role": "use",
+"role_source": "llm",
+"time": 386.8
+},
+{
+"video_id": "MSBcFToy7qY",
+"segment_id": "MSBcFToy7qY-s4",
+"concept": "optimization",
+"quote": "I specify the kind of optimization that I want because we have this discontinuity at zero",
+"role": "teach",
+"role_source": "llm",
+"time": 435.0
+},
+{
+"video_id": "MSBcFToy7qY",
+"segment_id": "MSBcFToy7qY-s4",
+"concept": "optimization",
+"quote": "we want to bound our region of optimization from 0 to 1 because though that's",
+"role": "teach",
+"role_source": "llm",
+"time": 450.7
+},
+{
+"video_id": "MSBcFToy7qY",
+"segment_id": "MSBcFToy7qY-s4",
+"concept": "optim optimization",
+"quote": "we run the actual optimization and it says oh solution found and the",
+"role": "use",
+"role_source": "llm",
+"time": 463.2
+},
+{
+"video_id": "MSBcFToy7qY",
+"segment_id": "MSBcFToy7qY-s4",
+"concept": "numerical optimization",
+"quote": "case of inverting a function into a loss function and then using numerical optimization to find the solution",
+"role": "teach",
+"role_source": "llm",
+"time": 551.2
+},
+{
+"video_id": "ql4peyWtzvU",
+"segment_id": "ql4peyWtzvU-s2",
+"concept": "copula",
+"quote": "the input and output of a copula is always between zero and one.",
+"role": "teach",
+"role_source": "llm",
+"time": 222.9
+},
+{
+"video_id": "ql4peyWtzvU",
+"segment_id": "ql4peyWtzvU-s2",
+"concept": "cumulative distribution function",
+"quote": "the copula is a cumulative distribution function,",
+"role": "teach",
+"role_source": "llm",
+"time": 237.2
+},
+{
+"video_id": "ql4peyWtzvU",
+"segment_id": "ql4peyWtzvU-s2",
+"concept": "distribution function",
+"quote": "the marginal inputs to the copula are also distribution functions.",
+"role": "teach",
+"role_source": "llm",
+"time": 260.4
+},
+{
+"video_id": "ql4peyWtzvU",
+"segment_id": "ql4peyWtzvU-s3",
+"concept": "marginal distribution",
+"quote": "two normal distributions, in this case, a beta and a Cauchy,",
+"role": "teach",
+"role_source": "llm",
+"time": 293.5
+},
+{
+"video_id": "ql4peyWtzvU",
+"segment_id": "ql4peyWtzvU-s3",
+"concept": "copula function",
+"quote": "the copula function is a function that combines marginal distributions together.",
+"role": "teach",
+"role_source": "llm",
+"time": 310.3
+},
+{
+"video_id": "ql4peyWtzvU",
+"segment_id": "ql4peyWtzvU-s3",
+"concept": "joint distribution",
+"quote": "what the copula is doing is it's combining these marginal distributions into a joint distribution.",
+"role": "teach",
+"role_source": "llm",
+"time": 334.9
+},
+{
+"video_id": "ql4peyWtzvU",
+"segment_id": "ql4peyWtzvU-s3",
+"concept": "normal distribution",
+"quote": "two normal distributions, in this case, a beta and a Cauchy,",
+"role": "teach",
+"role_source": "llm",
+"time": 293.5
+},
+{
+"video_id": "ql4peyWtzvU",
+"segment_id": "ql4peyWtzvU-s3",
+"concept": "exponential distribution",
+"quote": "two exponential distributions.",
+"role": "teach",
+"role_source": "llm",
+"time": 299.5
+},
+{
+"video_id": "ql4peyWtzvU",
+"segment_id": "ql4peyWtzvU-s3",
+"concept": "beta distribution",
+"quote": "this case, two normal distributions, in this case, a beta and a",
+"role": "teach",
+"role_source": "llm",
+"time": 292.6
+},
+{
+"video_id": "ql4peyWtzvU",
+"segment_id": "ql4peyWtzvU-s3",
+"concept": "cauchy distribution",
+"quote": "two normal distributions, in this case, a beta and a Cauchy,",
+"role": "teach",
+"role_source": "llm",
+"time": 293.5
+},
+{
+"video_id": "ql4peyWtzvU",
+"segment_id": "ql4peyWtzvU-s5",
+"concept": "time series data",
+"quote": "modeling time series data and statistics.",
+"role": "teach",
+"role_source": "llm",
+"time": 516.2
+},
+{
+"video_id": "ql4peyWtzvU",
+"segment_id": "ql4peyWtzvU-s5",
+"concept": "dependent structure",
+"quote": "dependent structure between the returns of the various tokens",
+"role": "teach",
+"role_source": "llm",
+"time": 527.5
+},
+{
+"video_id": "ql4peyWtzvU",
+"segment_id": "ql4peyWtzvU-s5",
+"concept": "profit model",
+"quote": "profit model is trained on a specific token.",
+"role": "use",
+"role_source": "llm",
+"time": 545.0
+},
+{
+"video_id": "ql4peyWtzvU",
+"segment_id": "ql4peyWtzvU-s5",
+"concept": "return state",
+"quote": "trained on the return state of a specific token,",
+"role": "use",
+"role_source": "llm",
+"time": 549.1
+},
+{
+"video_id": "ql4peyWtzvU",
+"segment_id": "ql4peyWtzvU-s5",
+"concept": "token",
+"quote": "predicts future returns for that specific token.",
+"role": "use",
+"role_source": "llm",
+"time": 554.0
+},
+{
+"video_id": "ql4peyWtzvU",
+"segment_id": "ql4peyWtzvU-s5",
+"concept": "bitcoin",
+"quote": "it's doing it for Bitcoin, Ethereum, and Filecoin independently.",
+"role": "use",
+"role_source": "llm",
+"time": 562.6
+},
+{
+"video_id": "ql4peyWtzvU",
+"segment_id": "ql4peyWtzvU-s5",
+"concept": "ethereum",
+"quote": "it's doing it for Bitcoin, Ethereum, and Filecoin independently.",
+"role": "use",
+"role_source": "llm",
+"time": 562.6
+},
+{
+"video_id": "ql4peyWtzvU",
+"segment_id": "ql4peyWtzvU-s5",
+"concept": "filecoin",
+"quote": "it's doing it for Bitcoin, Ethereum, and Filecoin independently.",
+"role": "use",
+"role_source": "llm",
+"time": 562.6
+},
+{
+"video_id": "asqI6hYM_tQ",
+"segment_id": "asqI6hYM_tQ-s2",
+"concept": "time series",
+"quote": "we have a Time series signal",
+"role": "teach",
+"role_source": "llm",
+"time": 112.5
+},
+{
+"video_id": "asqI6hYM_tQ",
+"segment_id": "asqI6hYM_tQ-s2",
+"concept": "time series",
+"quote": "this is standard stuff in Time series modeling",
+"role": "use",
+"role_source": "llm",
+"time": 140.9
+},
+{
+"video_id": "asqI6hYM_tQ",
+"segment_id": "asqI6hYM_tQ-s3",
+"concept": "probability distribution",
+"quote": "model each observation as a probability distribution",
+"role": "teach",
+"role_source": "llm",
+"time": 185.9
+},
+{
+"video_id": "asqI6hYM_tQ",
+"segment_id": "asqI6hYM_tQ-s3",
+"concept": "joint distribution",
+"quote": "create a joint distribution out of this",
+"role": "teach",
+"role_source": "llm",
+"time": 204.7
+},
+{
+"video_id": "asqI6hYM_tQ",
+"segment_id": "asqI6hYM_tQ-s4",
+"concept": "time series",
+"quote": "some real life time series uh measurement",
+"role": "use",
+"role_source": "llm",
+"time": 280.4
+},
+{
+"video_id": "asqI6hYM_tQ",
+"segment_id": "asqI6hYM_tQ-s4",
+"concept": "joint distribution",
+"quote": "there exists some joint distribution between them",
+"role": "teach",
+"role_source": "llm",
+"time": 264.3
+},
+{
+"video_id": "asqI6hYM_tQ",
+"segment_id": "asqI6hYM_tQ-s4",
+"concept": "copula",
+"quote": "modeled by a copula CUV for all time t",
+"role": "teach",
+"role_source": "llm",
+"time": 269.1
+},
+{
+"video_id": "asqI6hYM_tQ",
+"segment_id": "asqI6hYM_tQ-s4",
+"concept": "independence copula",
+"quote": "it can be the independence copula which we've",
+"role": "review",
+"role_source": "llm",
+"time": 274.2
+},
+{
+"video_id": "asqI6hYM_tQ",
+"segment_id": "asqI6hYM_tQ-s5",
+"concept": "time series",
+"quote": "generates a Time series given a particular copula type",
+"role": "teach",
+"role_source": "llm",
+"time": 350.4
+},
+{
+"video_id": "asqI6hYM_tQ",
+"segment_id": "asqI6hYM_tQ-s5",
+"concept": "copula",
+"quote": "generate samples from a gaussian copula a Clayton copula and a Gumble copula",
+"role": "use",
+"role_source": "llm",
+"time": 338.7
+},
+{
+"video_id": "asqI6hYM_tQ",
+"segment_id": "asqI6hYM_tQ-s5",
+"concept": "marginal distribution",
+"quote": "we have to apply some marginal distribution so that we can actually uh create like an observed",
+"role": "use",
+"role_source": "llm",
+"time": 364.4
+},
+{
+"video_id": "asqI6hYM_tQ",
+"segment_id": "asqI6hYM_tQ-s6",
+"concept": "time series",
+"quote": "we generate these time Series where we where we choose the copula type",
+"role": "forward",
+"role_source": "cue 'next time'",
+"time": 419.1
+},
+{
+"video_id": "asqI6hYM_tQ",
+"segment_id": "asqI6hYM_tQ-s6",
+"concept": "copula",
+"quote": "we choose the copula type we generate the samples from the copula",
+"role": "forward",
+"role_source": "cue 'next time'",
+"time": 422.1
+},
+{
+"video_id": "asqI6hYM_tQ",
+"segment_id": "asqI6hYM_tQ-s6",
+"concept": "marginal distribution",
+"quote": "and then we apply the marginal distribution to it",
+"role": "forward",
+"role_source": "cue 'next time'",
+"time": 426.5
+},
+{
+"video_id": "asqI6hYM_tQ",
+"segment_id": "asqI6hYM_tQ-s6",
+"concept": "lag plot",
+"quote": "let's look at a lag plot and the lag plot what it will is remember that the way that we generated the data",
+"role": "forward",
+"role_source": "cue 'next time'",
+"time": 479.3
+},
+{
+"video_id": "asqI6hYM_tQ",
+"segment_id": "asqI6hYM_tQ-s7",
+"concept": "copula",
+"quote": "data that we generated this is data that we generated with a gaussian copula",
+"role": "teach",
+"role_source": "llm",
+"time": 512.7
+},
+{
+"video_id": "asqI6hYM_tQ",
+"segment_id": "asqI6hYM_tQ-s7",
+"concept": "gaussian copula",
+"quote": "with a gaussian copula a Clayton copula and a gumbal copula",
+"role": "teach",
+"role_source": "llm",
+"time": 516.4
+},
+{
+"video_id": "asqI6hYM_tQ",
+"segment_id": "asqI6hYM_tQ-s7",
+"concept": "clayton copula",
+"quote": "consecutive samples of the Clayton copula we see a very",
+"role": "use",
+"role_source": "llm",
+"time": 555.9
+},
+{
+"video_id": "asqI6hYM_tQ",
+"segment_id": "asqI6hYM_tQ-s8",
+"concept": "time series",
+"quote": "we created time series with different dependent structures",
+"role": "teach",
+"role_source": "llm",
+"time": 603.4
+},
+{
+"video_id": "asqI6hYM_tQ",
+"segment_id": "asqI6hYM_tQ-s8",
+"concept": "dependent structure",
+"quote": "different dependent structures between consecutive samples",
+"role": "teach",
+"role_source": "llm",
+"time": 605.3
+},
+{
+"video_id": "asqI6hYM_tQ",
+"segment_id": "asqI6hYM_tQ-s8",
+"concept": "lag plots",
+"quote": "when we look at the lag plots we can see",
+"role": "use",
+"role_source": "llm",
+"time": 615.1
+},
+{
+"video_id": "asqI6hYM_tQ",
+"segment_id": "asqI6hYM_tQ-s8",
+"concept": "copula",
+"quote": "there's a way to look at it with copula",
+"role": "teach",
+"role_source": "llm",
+"time": 630.5
+},
+{
+"video_id": "asqI6hYM_tQ",
+"segment_id": "asqI6hYM_tQ-s8",
+"concept": "time series modeling",
+"quote": "use this sort of Time series modeling",
+"role": "use",
+"role_source": "llm",
+"time": 638.3
+},
+{
+"video_id": "asqI6hYM_tQ",
+"segment_id": "asqI6hYM_tQ-s8",
+"concept": "scatter plots",
+"quote": "these Scatter Plots so let's look at a practical example",
+"role": "use",
+"role_source": "llm",
+"time": 654.5
+},
+{
+"video_id": "asqI6hYM_tQ",
+"segment_id": "asqI6hYM_tQ-s8",
+"concept": "temperature data",
+"quote": "we're going to try to do some modeling of temper data",
+"role": "use",
+"role_source": "llm",
+"time": 660.0
+},
+{
+"video_id": "asqI6hYM_tQ",
+"segment_id": "asqI6hYM_tQ-s8",
+"concept": "copulas",
+"quote": "why this might be interesting to model for copulas",
+"role": "teach",
+"role_source": "llm",
+"time": 680.1
+},
+{
+"video_id": "asqI6hYM_tQ",
+"segment_id": "asqI6hYM_tQ-s9",
+"concept": "time series",
+"quote": "here's a plot of this time series right",
+"role": "teach",
+"role_source": "llm",
+"time": 740.5
+},
+{
+"video_id": "asqI6hYM_tQ",
+"segment_id": "asqI6hYM_tQ-s9",
+"concept": "seasonal trends",
+"quote": "shows this is showing some seasonal Trends right",
+"role": "teach",
+"role_source": "llm",
+"time": 743.5
+},
+{
+"video_id": "asqI6hYM_tQ",
+"segment_id": "asqI6hYM_tQ-s9",
+"concept": "linear regression",
+"quote": "if we were to do a linear regression we could fit a line",
+"role": "use",
+"role_source": "llm",
+"time": 813.7
+},
+{
+"video_id": "asqI6hYM_tQ",
+"segment_id": "asqI6hYM_tQ-s9",
+"concept": "probability distribution",
+"quote": "the linear regression won't give you a probability distribution",
+"role": "teach",
+"role_source": "llm",
+"time": 826.0
+},
+{
+"video_id": "asqI6hYM_tQ",
+"segment_id": "asqI6hYM_tQ-s9",
+"concept": "pearson correlation",
+"quote": "the numbers say that there's a very very strong relationship between the two so the Pearson correlation",
+"role": "use",
+"role_source": "llm",
+"time": 853.0
+},
+{
+"video_id": "asqI6hYM_tQ",
+"segment_id": "asqI6hYM_tQ-s9",
+"concept": "kendall's tau",
+"quote": "the numbers say that there's a very very strong relationship between the two so the Pearson correlation and the Kendall's towel are both very very strong",
+"role": "use",
+"role_source": "llm",
+"time": 853.0
+},
+{
+"video_id": "asqI6hYM_tQ",
+"segment_id": "asqI6hYM_tQ-s10",
+"concept": "copula",
+"quote": "model this with copulas right and what we have here is a bunch of",
+"role": "teach",
+"role_source": "llm",
+"time": 876.7
+},
+{
+"video_id": "asqI6hYM_tQ",
+"segment_id": "asqI6hYM_tQ-s10",
+"concept": "copula",
+"quote": "fits various different copulas to the data",
+"role": "use",
+"role_source": "llm",
+"time": 883.6
+},
+{
+"video_id": "asqI6hYM_tQ",
+"segment_id": "asqI6hYM_tQ-s10",
+"concept": "parameter",
+"quote": "finds the parameter that models the data the best",
+"role": "use",
+"role_source": "llm",
+"time": 905.7
+},
+{
+"video_id": "asqI6hYM_tQ",
+"segment_id": "asqI6hYM_tQ-s10",
+"concept": "goodness of fit test",
+"quote": "we can use a goodness of fit test between the copula and",
+"role": "teach",
+"role_source": "llm",
+"time": 955.7
+},
+{
+"video_id": "asqI6hYM_tQ",
+"segment_id": "asqI6hYM_tQ-s10",
+"concept": "statistic",
+"quote": "this in this statistic like the lower the value the better",
+"role": "use",
+"role_source": "llm",
+"time": 963.3
+},
+{
+"video_id": "asqI6hYM_tQ",
+"segment_id": "asqI6hYM_tQ-s11",
+"concept": "conditional distribution",
+"quote": "compute a conditional distribution",
+"role": "teach",
+"role_source": "llm",
+"time": 1003.1
+},
+{
+"video_id": "asqI6hYM_tQ",
+"segment_id": "asqI6hYM_tQ-s11",
+"concept": "conditional distribution",
+"quote": "given the temperature at a particular time t what is the distribution of temperature at Time t+ 1",
+"role": "teach",
+"role_source": "llm",
+"time": 1012.8
+},
+{
+"video_id": "asqI6hYM_tQ",
+"segment_id": "asqI6hYM_tQ-s11",
+"concept": "inference problem",
+"quote": "this is an inference problem it's saying given a particular value what is my distribution of the other dimension",
+"role": "teach",
+"role_source": "llm",
+"time": 1037.3
+},
+{
+"video_id": "asqI6hYM_tQ",
+"segment_id": "asqI6hYM_tQ-s12",
+"concept": "time series modeling",
+"quote": "this is a slider widget that we can use and you can explore how different copulas are modeling this temperature data",
+"role": "use",
+"role_source": "llm",
+"time": 1150.3
+},
+{
+"video_id": "asqI6hYM_tQ",
+"segment_id": "asqI6hYM_tQ-s12",
+"concept": "temporal dependence",
+"quote": "extend these Concepts to multivariate time series where we'll need to consider not just temporal dependence like the dependence between samples but also cross-sectional dependence between different time series",
+"role": "forward",
+"role_source": "llm",
+"time": 1177.1
+}
+],
+"same": {}
+}

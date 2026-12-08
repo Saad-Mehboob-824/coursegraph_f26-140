@@ -3,10 +3,13 @@
     python -m modules.compiler.cli list
     python -m modules.compiler.cli run --config C --playlist P --out runs/X
     python -m modules.compiler.cli run-stage edges --run runs/X
+    python -m modules.compiler.cli report --run runs/X
 """
 from __future__ import annotations
 import argparse
-from modules.compiler.pipeline import compile_playlist, run_single_stage
+import json
+from pathlib import Path
+from modules.compiler.pipeline import compile_run, run_single_stage
 from modules.compiler.stage import REGISTRY, get_stage
 
 
@@ -22,6 +25,8 @@ def main(argv=None) -> None:
     s.add_argument("stage")
     s.add_argument("--run", required=True)
     s.add_argument("--config")
+    t = sub.add_parser("report", help="print the report of a finished run")
+    t.add_argument("--run", required=True)
     a = p.parse_args(argv)
 
     if a.cmd == "list":
@@ -31,10 +36,18 @@ def main(argv=None) -> None:
             status = "TODO" if getattr(cls, "todo", False) else "ready"
             print(f"{name:32s} {status:6s} needs={list(cls.needs)} -> {cls.produces}")
     elif a.cmd == "run":
-        g = compile_playlist(a.config, a.playlist, a.out)
+        arts = compile_run(a.config, a.playlist, a.out)
+        g = arts["graph"]
         print(f"done: {len(g.concepts)} concepts, {len(g.edges)} edges -> {a.out}")
-    else:
+        if "report" in arts:
+            print(json.dumps(arts["report"].get("summary", {}), indent=1))
+    elif a.cmd == "run-stage":
         run_single_stage(a.stage, a.run, a.config)
+    else:
+        found = sorted(Path(a.run).glob("[0-9][0-9]_report.json"))
+        if not found:
+            raise SystemExit(f"no report in {a.run}")
+        print(json.dumps(json.loads(found[-1].read_text(encoding="utf-8")), indent=1))
 
 
 if __name__ == "__main__":

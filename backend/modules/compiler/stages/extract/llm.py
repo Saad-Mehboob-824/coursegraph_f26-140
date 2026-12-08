@@ -1,173 +1,205 @@
-"""The LLM returns every concept mention in a segment with its exact words and time.
-Qwen3-8B on the lab GPU API (remote backend), never a local model;
-the stage only talks to the LLM client, so the backend is a config change.
+"""One LLM call per chunk returns every concept mention with its canonical name, kind,
+role, importance, exact quote, line and (for teach) a definition.
 
-Each segment (in parts of at most `max_words` words, so prompts stay small) is shown
-as timestamped lines with the prompt in prompt.txt. The reply must validate against
-ExtractReply; one retry, then the part is skipped with a logged warning. Every quote
-is then located in the segment text: the mention keeps the transcript's own words
-and the time where they occur. A quote that is not in the transcript, or that does
-not contain its concept, is dropped and logged.
+The reply must validate against ExtractReply (strict: enums, lengths, no unknown fields
+on a concept); invalid replies are retried `retries` times with the error named, then
+the chunk is skipped with a warning. Every accepted concept is then checked against the
+transcript: the quote must be found on its line (or, failing that, anywhere in the chunk,
+with a lower confidence), it must name the concept, the name must not be vague, and a
+mention already produced by the previous chunk's overlap is not produced twice. Everything
+rejected is written to the side artifact `extract.rejected` with its reason, and every
+attempt to `extract.attempts`.
 
-Params: backend, model, device, dtype, max_new_tokens, cache (see llm.py),
-max_words (400), max_segments (0 = all; for quick trials).
+Params: backend, model, max_new_tokens, cache, record, retries (see adapters/llm.py),
+max_chunks (0 = all; for quick trials), vague (extra vague words).
 """
 from __future__ import annotations
-import re
 import time
-from difflib import SequenceMatcher
 from pathlib import Path
-from pydantic import BaseModel, Field
-from contracts import Mention, Segment
-from modules.compiler import llm
+from pydantic import BaseModel, ConfigDict, Field, field_validator
+from contracts import Chunk, ConceptKind, Mention, Role
+from modules.compiler.adapters import llm
+from modules.compiler.normalise import canonical as canon, is_vague, tokens
 from modules.compiler.stage import PipelineContext, register
+from modules.compiler.textmatch import locate, names_concept
 
-PROMPT = Path(__file__).with_name("prompt.txt")
-LINE_WORDS = 30                  # words per transcript line when there is no punctuation
-VAGUE = {"thing", "things", "example", "problem", "data", "lecture", "course", "video",
-         "question", "idea", "concept", "way", "stuff", "information"}
+PROMPT = Path(__file__).resolve().parents[2] / "prompts" / "extract.txt"
+VAGUE = {"thing", "things", "example", "examples", "problem", "problems", "data", "lecture",
+         "course", "video", "question", "idea", "concept", "way", "stuff", "information", "value",
+         "values", "function", "functions", "number", "numbers", "part", "case", "step", "steps",
+         "result", "method", "point", "line", "code", "program", "slide", "presentation", "topic",
+         "element", "elements", "item", "items", "input", "output", "process", "operation",
+         "operations", "approach", "technique", "object", "objects", "structure", "type", "form"}
 
 
-class MentionOut(BaseModel):
-    concept: str = Field(min_length=2, max_length=80)
-    quote: str = Field(min_length=3)
-    time: float | None = None
+class ConceptOut(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    name: str = Field(min_length=2, max_length=80)
+    canonical: str = Field(min_length=2, max_length=80)
+    kind: ConceptKind = ConceptKind.other
+    role: Role
+    importance: int = Field(ge=1, le=3)
+    quote: str = Field(min_length=3, max_length=400)
+    line: int = Field(ge=1)
+    definition: str = Field(default="", max_length=400)
+
+    @field_validator("role", "kind", mode="before")
+    @classmethod
+    def lower_case(cls, v):
+        return v.strip().lower().replace(" ", "_") if isinstance(v, str) else v
+
+    @field_validator("canonical", "name", mode="before")
+    @classmethod
+    def tidy(cls, v):
+        return " ".join(v.split()) if isinstance(v, str) else v
 
 
 class ExtractReply(BaseModel):
-    mentions: list[MentionOut]
+    model_config = ConfigDict(extra="ignore")
+    concepts: list[ConceptOut] = Field(max_length=80)
 
 
-def parts_of(seg: Segment, max_words: int) -> list[tuple[int, int]]:
-    """Character spans of the segment text, each at most max_words words, cut at
-    sentence ends where possible."""
-    words = list(re.finditer(r"\S+", seg.text))
-    spans, first = [], 0
-    while first < len(words):
-        last = min(first + max_words, len(words)) - 1
-        if last + 1 < len(words):
-            for k in range(last, first + max_words // 2, -1):    # back up to a sentence end
-                if re.search(r"[.!?][\"')\]]*$", words[k].group()):
-                    last = k
-                    break
-        spans.append((words[first].start(), words[last].end()))
-        first = last + 1
-    return spans
+def clock(seconds: float) -> str:
+    s = max(0, int(round(seconds)))
+    h, m, sec = s // 3600, (s % 3600) // 60, s % 60
+    return f"{h}:{m:02d}:{sec:02d}" if h else f"{m}:{sec:02d}"
 
 
-def time_at(seg: Segment, offset: int) -> float:
-    """Approximate time of a character in the segment text, assuming a steady pace."""
-    return round(seg.start + (seg.end - seg.start) * offset / max(len(seg.text), 1), 1)
+def render(chunk: Chunk) -> str:
+    return "\n".join(f"[L{line.n} {clock(line.start)}] {line.text}" for line in chunk.lines)
 
 
-def timestamped(seg: Segment, span: tuple[int, int]) -> str:
-    """The part as lines "[seconds] text", one sentence (or LINE_WORDS words) per line."""
-    a, b = span
-    text = seg.text[a:b]
-    pieces = re.split(r"(?<=[.!?])\s+", text)
-    if len(pieces) * LINE_WORDS < len(text.split()) / 2:            # barely punctuated
-        w = text.split()
-        pieces = [" ".join(w[i:i + LINE_WORDS]) for i in range(0, len(w), LINE_WORDS)]
-    lines, pos = [], a
-    for piece in pieces:
-        at = seg.text.find(piece.split()[0], pos) if piece.split() else pos
-        lines.append(f"[{time_at(seg, max(at, a))}] {piece}")
-        pos = max(at, pos) + len(piece)
-    return "\n".join(lines)
+def build_prompt(template: str, chunk: Chunk) -> str:
+    return (template.replace("{{video_id}}", chunk.video_id).replace("{{chunk_id}}", chunk.id)
+            .replace("{{transcript}}", render(chunk)))
 
 
-def _tokens(text: str):
-    """(normalised word, start, end) for every word."""
-    out = []
-    for m in re.finditer(r"\S+", text):
-        w = re.sub(r"^\W+|\W+$", "", m.group()).lower()
-        if w:
-            out.append((w, m.start(), m.end()))
-    return out
+def time_in_line(line, offset: int) -> float:
+    span = max(line.end - line.start, 0.0)
+    return round(line.start + span * offset / max(len(line.text), 1), 2)
 
 
-def locate(quote: str, text: str, min_ratio: float = 0.8) -> tuple[int, int] | None:
-    """Character span of the quote in the text: exact word match first, then the most
-    similar run of words with at least min_ratio of them in common."""
-    q = [w for w, *_ in _tokens(quote)]
-    t = _tokens(text)
-    if not q or len(q) > len(t):
+def looks_like_identifier(name: str) -> bool:
+    """ptr1, head2, temp_node: a variable name from the code on screen, not a concept."""
+    words = tokens(name)
+    return len(words) == 1 and any(ch.isdigit() for ch in words[0]) and any(ch.isalpha() for ch in words[0]) \
+        and len(words[0]) <= 8 and not words[0].startswith(("c", "x", "k"))
+
+
+def place_in_chunk(chunk: Chunk, quote: str, name: str, canonical: str):
+    """Find a quote anywhere in the chunk, even across a line boundary. Returns
+    (line, offset in that line, quote text, match ratio): the line is the one holding the
+    concept's words when the quote spans two, else the first."""
+    full = locate(quote, chunk.text)
+    if full is None:
         return None
-    words = [w for w, *_ in t]
-    n = len(q)
-    for i in range(len(t) - n + 1):
-        if words[i:i + n] == q:
-            return t[i][1], t[i + n - 1][2]
-    best, best_i = 0.0, None
-    for i in range(len(t) - n + 1):
-        r = SequenceMatcher(None, words[i:i + n], q, autojunk=False).ratio()
-        if r > best:
-            best, best_i = r, i
-    if best_i is None or best < min_ratio:
+    a, b, ratio = full
+    text = chunk.text[a:b]
+    acc = 0
+    candidates = []
+    for line in chunk.lines:
+        start, end = acc, acc + len(line.text)
+        if start < b and a < end:                      # the line overlaps the quote
+            candidates.append((line, max(a - start, 0), chunk.text[max(a, start):min(b, end)]))
+        acc = end + 1
+    if not candidates:
         return None
-    return t[best_i][1], t[best_i + n - 1][2]
-
-
-def clean_concept(name: str) -> str:
-    name = re.sub(r"\s+", " ", name.strip().strip(".,;:!?\"'").lower())
-    return re.sub(r"^(the|a|an) ", "", name)
-
-
-def names_concept(concept: str, quote: str) -> bool:
-    """Some word of the concept (or its first four letters, for recursion/recursive)
-    appears in the quote."""
-    qwords = [w for w, *_ in _tokens(quote)]
-    for c in (w for w, *_ in _tokens(concept)):
-        if any(q == c or (len(c) >= 4 and q.startswith(c[:4])) for q in qwords):
-            return True
-    return False
+    for line, offset, part in candidates:
+        if names_concept(name, part) or names_concept(canonical, part):
+            return line, offset, text, ratio
+    line, offset, _ = candidates[0]
+    return line, offset, text, ratio
 
 
 @register
 class LLMExtractor:
     name = "extract.llm"
-    needs = ('segments',)
+    needs = ("chunks",)
     produces = "mentions"
 
     @classmethod
     def models(cls, params):
         return llm.llm_models(params)
 
-    def run(self, ctx: PipelineContext, segments):
+    def run(self, ctx: PipelineContext, chunks):
         p = ctx.params
         client = llm.get_client(p)
         template = PROMPT.read_text(encoding="utf-8")
-        max_words = int(p.get("max_words", 400))
-        todo = segments[:int(p["max_segments"])] if int(p.get("max_segments", 0)) else segments
+        vague = VAGUE | {w.lower() for w in p.get("vague", [])}
+        todo = chunks[:int(p["max_chunks"])] if int(p.get("max_chunks", 0)) else chunks
         out: list[Mention] = []
-        seen: set[tuple] = set()
-        dropped = skipped = 0
-        for k, seg in enumerate(todo, start=1):
-            ctx.progress(k - 1, len(todo), f"segment {k} of {len(todo)} ({seg.id})")
+        rejected: list[dict] = []
+        attempts: dict[str, list] = {}
+        produced: dict[tuple, str] = {}       # (segment, canonical, absolute line time) -> mention id
+        skipped = 0
+        previous: Chunk | None = None
+        for k, chunk in enumerate(todo, start=1):
+            ctx.progress(k - 1, len(todo), f"chunk {k} of {len(todo)} ({chunk.id})")
             t0, before = time.perf_counter(), len(out)
-            for span in parts_of(seg, max_words):
-                prompt = template.replace("{{transcript}}", timestamped(seg, span))
-                reply = llm.ask_json(client, prompt, ExtractReply, ctx.info, what=f"extract {seg.id}")
-                if reply is None:
-                    skipped += 1
+            reply, tries = llm.ask_json(client, build_prompt(template, chunk), ExtractReply, ctx.info,
+                                        what=f"extract {chunk.id}")
+            attempts[chunk.id] = tries
+            if reply is None:
+                skipped += 1
+                previous = chunk
+                continue
+            seen_here: set[tuple] = set()
+            for c in reply.concepts:
+                reason = None
+                canonical = canon(c.canonical) or canon(c.name)
+                if not canonical or is_vague(canonical, vague) or is_vague(c.name, vague):
+                    reason = "vague or empty name"
+                elif len(tokens(canonical)) > 5:
+                    reason = "canonical name longer than five words"
+                elif c.line > len(chunk.lines):
+                    reason = f"line {c.line} is not in the chunk"
+                if reason:
+                    rejected.append({"chunk": chunk.id, "name": c.name, "quote": c.quote, "reason": reason})
                     continue
-                for m in reply.mentions:
-                    concept = clean_concept(m.concept)
-                    where = locate(m.quote, seg.text)
-                    if not concept or concept in VAGUE or len(concept.split()) > 6:
+                if looks_like_identifier(c.name) or looks_like_identifier(canonical):
+                    rejected.append({"chunk": chunk.id, "name": c.name, "quote": c.quote,
+                                     "reason": "looks like a variable name, not a concept"})
+                    continue
+                line = chunk.lines[c.line - 1]
+                hit = locate(c.quote, line.text)
+                confidence, where_line, offset, quote = 1.0, line, 0, ""
+                if hit is not None:
+                    offset, quote = hit[0], line.text[hit[0]:hit[1]]
+                    confidence = hit[2]
+                else:                                      # wrong line, or a quote across two lines
+                    placed = place_in_chunk(chunk, c.quote, c.name, canonical)
+                    if placed is None:
+                        rejected.append({"chunk": chunk.id, "name": c.name, "quote": c.quote,
+                                         "reason": "quote not in the transcript"})
                         continue
-                    if where is None or not names_concept(concept, seg.text[where[0]:where[1]]):
-                        dropped += 1
-                        ctx.info(f"{seg.id}: dropped {concept!r}, quote not in the transcript "
-                                 f"or not about it: {m.quote[:60]!r}")
-                        continue
-                    key = (seg.id, concept, where)
-                    if key in seen:
-                        continue
-                    seen.add(key)
-                    out.append(Mention(id=f"m{len(out) + 1}", segment_id=seg.id, concept_name=concept,
-                                       quote=seg.text[where[0]:where[1]], time=time_at(seg, where[0])))
-            ctx.info(f"{seg.id}: {len(out) - before} mentions ({time.perf_counter() - t0:.1f} s)")
-        ctx.info(f"{len(out)} mentions from {len(todo)} segments; {dropped} dropped, "
-                 f"{skipped} parts skipped after invalid JSON; {client.calls} LLM calls")
+                    where_line, offset, quote, ratio = placed
+                    confidence = round(0.7 * ratio, 3)
+                quote = quote.rstrip(".,;:!?")
+                if not (names_concept(c.name, quote) or names_concept(canonical, quote)):
+                    rejected.append({"chunk": chunk.id, "name": c.name, "quote": quote,
+                                     "reason": "quote does not mention the concept"})
+                    continue
+                at = time_in_line(where_line, offset)
+                key = (chunk.segment_id, canonical, round(at, 0))
+                if key in seen_here:
+                    continue
+                seen_here.add(key)
+                if previous is not None and previous.segment_id == chunk.segment_id and key in produced:
+                    rejected.append({"chunk": chunk.id, "name": c.name, "quote": quote,
+                                     "reason": f"already found by {previous.id} (overlap)"})
+                    continue
+                m = Mention(id=f"m{len(out) + 1}", segment_id=chunk.segment_id, concept_name=c.name,
+                            quote=quote, time=at, role=c.role, confidence=confidence,
+                            canonical=canonical, kind=c.kind, importance=c.importance,
+                            definition=c.definition.strip() if c.role == Role.teach else "",
+                            chunk_id=chunk.id, line=where_line.n, source="llm", role_source="llm")
+                produced[key] = m.id
+                out.append(m)
+            ctx.info(f"{chunk.id}: {len(out) - before} mentions ({time.perf_counter() - t0:.1f} s)")
+            previous = chunk
+        ctx.save("attempts", attempts)
+        ctx.save("rejected", rejected)
+        ctx.info(f"{len(out)} mentions from {len(todo)} chunks; {len(rejected)} rejected, "
+                 f"{skipped} chunks skipped after invalid replies; {client.calls} LLM calls, "
+                 f"{client.cache_hits} cache hits")
         return out

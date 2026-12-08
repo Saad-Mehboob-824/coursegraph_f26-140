@@ -1,0 +1,48 @@
+{
+ "playlist_id": "PLBlnK6fEyqRgFNP3HnaVayBYev4SGPwJs",
+ "title": "Linked List Applications | Chapter 5 | Data Structures",
+ "channel": "Neso Academy",
+ "_about": "From coursegraph_v-1 job-1; transcripts in transcripts/<video_id>.json",
+ "videos": [
+  {
+   "id": "eppL94aNwBI",
+   "title": "Application of Linked List (Polynomial Arithmetic) - Part 1",
+   "duration_s": 254.0
+  },
+  {
+   "id": "YrwAuv0n1Wk",
+   "title": "Application of Linked List (Polynomial Arithmetic) - Part 2",
+   "duration_s": 1374.0
+  },
+  {
+   "id": "cFHZ-a87Vp4",
+   "title": "Application of Linked List (Addition of Two Polynomials)",
+   "duration_s": 1049.0
+  },
+  {
+   "id": "_XjzQzZY2gg",
+   "title": "Application of Linked List (Multiplication of Two Polynomials)",
+   "duration_s": 840.0
+  },
+  {
+   "id": "bNWPciD7ogg",
+   "title": "Application of Linked List (Multiplication of Two Polynomials) - Improvements",
+   "duration_s": 721.0
+  },
+  {
+   "id": "DB0L2_pDFeo",
+   "title": "Adding Two Numbers using Linked Lists - Part 1",
+   "duration_s": 1114.0
+  },
+  {
+   "id": "bkElP6EjVEA",
+   "title": "Adding Two Numbers using Linked Lists - Part 2",
+   "duration_s": 578.0
+  },
+  {
+   "id": "N0K16q61Hw8",
+   "title": "Adding Two Numbers using Linked Lists - Part 3",
+   "duration_s": 1076.0
+  }
+ ]
+}

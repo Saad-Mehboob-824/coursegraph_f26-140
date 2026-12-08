@@ -1,0 +1,4443 @@
+{
+"_about": "Every mention Qwen3-8B (lab GPU API, 4-bit) returned for this playlist in coursegraph_v-1 job-1, with the role it then labelled. role_source says whether the LLM chose the role or v1's cue rule did (bare 'later' and 'recall', which v1.1 does not trust: 1 of 493 here). The oracle LLM adapter answers extraction prompts from this table.",
+"mentions": [
+{
+"video_id": "eppL94aNwBI",
+"segment_id": "eppL94aNwBI-s1",
+"concept": "linked list",
+"quote": "we are representing a polynomial using a linked list,",
+"role": "use",
+"role_source": "llm",
+"time": 80.0
+},
+{
+"video_id": "eppL94aNwBI",
+"segment_id": "eppL94aNwBI-s1",
+"concept": "linked list",
+"quote": "when we are representing a polynomial using a linked list,",
+"role": "use",
+"role_source": "llm",
+"time": 79.7
+},
+{
+"video_id": "eppL94aNwBI",
+"segment_id": "eppL94aNwBI-s1",
+"concept": "singly linked list",
+"quote": "we are talking about a singly linked list",
+"role": "teach",
+"role_source": "llm",
+"time": 112.5
+},
+{
+"video_id": "eppL94aNwBI",
+"segment_id": "eppL94aNwBI-s1",
+"concept": "struct node",
+"quote": "I'll declare a struct node with these three fields.",
+"role": "teach",
+"role_source": "llm",
+"time": 99.5
+},
+{
+"video_id": "eppL94aNwBI",
+"segment_id": "eppL94aNwBI-s1",
+"concept": "coefficient",
+"quote": "each term of a polynomial has a coefficient and an exponent.",
+"role": "teach",
+"role_source": "llm",
+"time": 36.2
+},
+{
+"video_id": "eppL94aNwBI",
+"segment_id": "eppL94aNwBI-s1",
+"concept": "coefficient",
+"quote": "We will store minus 3 because coefficient is minus 3",
+"role": "use",
+"role_source": "llm",
+"time": 162.1
+},
+{
+"video_id": "eppL94aNwBI",
+"segment_id": "eppL94aNwBI-s1",
+"concept": "exponent",
+"quote": "each term of a polynomial has a coefficient and an exponent.",
+"role": "teach",
+"role_source": "llm",
+"time": 36.2
+},
+{
+"video_id": "eppL94aNwBI",
+"segment_id": "eppL94aNwBI-s1",
+"concept": "node",
+"quote": "each node of the linked list will represent the term of the polynomial.",
+"role": "teach",
+"role_source": "llm",
+"time": 83.5
+},
+{
+"video_id": "eppL94aNwBI",
+"segment_id": "eppL94aNwBI-s1",
+"concept": "node",
+"quote": "this node which consists of the coefficient, the exponent and the link part.",
+"role": "teach",
+"role_source": "llm",
+"time": 130.1
+},
+{
+"video_id": "YrwAuv0n1Wk",
+"segment_id": "YrwAuv0n1Wk-s1",
+"concept": "linked list",
+"quote": "we will learn how to create a link list",
+"role": "teach",
+"role_source": "llm",
+"time": 1.4
+},
+{
+"video_id": "YrwAuv0n1Wk",
+"segment_id": "YrwAuv0n1Wk-s1",
+"concept": "linked list",
+"quote": "simply creating a link list without any order",
+"role": "use",
+"role_source": "llm",
+"time": 10.1
+},
+{
+"video_id": "YrwAuv0n1Wk",
+"segment_id": "YrwAuv0n1Wk-s1",
+"concept": "linked list",
+"quote": "those link lists will represent the polynomials",
+"role": "use",
+"role_source": "llm",
+"time": 33.0
+},
+{
+"video_id": "YrwAuv0n1Wk",
+"segment_id": "YrwAuv0n1Wk-s1",
+"concept": "linked list",
+"quote": "sort the link list before performing some arithmetic operations on them.",
+"role": "use",
+"role_source": "llm",
+"time": 38.1
+},
+{
+"video_id": "YrwAuv0n1Wk",
+"segment_id": "YrwAuv0n1Wk-s1",
+"concept": "sorted linked list",
+"quote": "we will use a sorted linked list",
+"role": "teach",
+"role_source": "llm",
+"time": 118.1
+},
+{
+"video_id": "YrwAuv0n1Wk",
+"segment_id": "YrwAuv0n1Wk-s1",
+"concept": "descending order",
+"quote": "arranged in descending order of their exponents,",
+"role": "teach",
+"role_source": "llm",
+"time": 85.2
+},
+{
+"video_id": "YrwAuv0n1Wk",
+"segment_id": "YrwAuv0n1Wk-s1",
+"concept": "descending order",
+"quote": "be in descending order based on their exponents,",
+"role": "teach",
+"role_source": "llm",
+"time": 120.9
+},
+{
+"video_id": "YrwAuv0n1Wk",
+"segment_id": "YrwAuv0n1Wk-s1",
+"concept": "exponents",
+"quote": "descending order of their exponents.",
+"role": "use",
+"role_source": "llm",
+"time": 58.5
+},
+{
+"video_id": "YrwAuv0n1Wk",
+"segment_id": "YrwAuv0n1Wk-s1",
+"concept": "exponents",
+"quote": "based on their exponents,",
+"role": "use",
+"role_source": "llm",
+"time": 122.4
+},
+{
+"video_id": "YrwAuv0n1Wk",
+"segment_id": "YrwAuv0n1Wk-s2",
+"concept": "main function",
+"quote": "we will declare a main function.",
+"role": "teach",
+"role_source": "llm",
+"time": 147.4
+},
+{
+"video_id": "YrwAuv0n1Wk",
+"segment_id": "YrwAuv0n1Wk-s2",
+"concept": "main function",
+"quote": "Everything starts from the main function,",
+"role": "use",
+"role_source": "llm",
+"time": 149.2
+},
+{
+"video_id": "YrwAuv0n1Wk",
+"segment_id": "YrwAuv0n1Wk-s2",
+"concept": "pointer",
+"quote": "I have declared a head pointer",
+"role": "teach",
+"role_source": "llm",
+"time": 154.4
+},
+{
+"video_id": "YrwAuv0n1Wk",
+"segment_id": "YrwAuv0n1Wk-s2",
+"concept": "linked list",
+"quote": "this head pointer to point to the first node of the linked list.",
+"role": "forward",
+"role_source": "cue 'later'",
+"time": 159.8
+},
+{
+"video_id": "YrwAuv0n1Wk",
+"segment_id": "YrwAuv0n1Wk-s2",
+"concept": "function",
+"quote": "create a separate function for doing all these things.",
+"role": "teach",
+"role_source": "llm",
+"time": 214.8
+},
+{
+"video_id": "YrwAuv0n1Wk",
+"segment_id": "YrwAuv0n1Wk-s3",
+"concept": "function",
+"quote": "the best option is to create a separate function.",
+"role": "teach",
+"role_source": "llm",
+"time": 230.3
+},
+{
+"video_id": "YrwAuv0n1Wk",
+"segment_id": "YrwAuv0n1Wk-s3",
+"concept": "linked list",
+"quote": "the address of the first node of the linked list,",
+"role": "teach",
+"role_source": "llm",
+"time": 245.2
+},
+{
+"video_id": "YrwAuv0n1Wk",
+"segment_id": "YrwAuv0n1Wk-s3",
+"concept": "pointer",
+"quote": "this create function here you can see I'm passing head pointer",
+"role": "use",
+"role_source": "llm",
+"time": 238.0
+},
+{
+"video_id": "YrwAuv0n1Wk",
+"segment_id": "YrwAuv0n1Wk-s3",
+"concept": "scanf function",
+"quote": "with the help of scanf function, I will receive the input",
+"role": "teach",
+"role_source": "llm",
+"time": 283.1
+},
+{
+"video_id": "YrwAuv0n1Wk",
+"segment_id": "YrwAuv0n1Wk-s3",
+"concept": "printf function",
+"quote": "with the help of this printf function.",
+"role": "teach",
+"role_source": "llm",
+"time": 274.8
+},
+{
+"video_id": "YrwAuv0n1Wk",
+"segment_id": "YrwAuv0n1Wk-s4",
+"concept": "for loop",
+"quote": "for loop which will run from 0 to n minus 1,",
+"role": "teach",
+"role_source": "llm",
+"time": 359.5
+},
+{
+"video_id": "YrwAuv0n1Wk",
+"segment_id": "YrwAuv0n1Wk-s4",
+"concept": "for loop",
+"quote": "for loop works.",
+"role": "review",
+"role_source": "llm",
+"time": 370.0
+},
+{
+"video_id": "YrwAuv0n1Wk",
+"segment_id": "YrwAuv0n1Wk-s4",
+"concept": "iterator",
+"quote": "I need an iterator because I want to run a for loop,",
+"role": "teach",
+"role_source": "llm",
+"time": 329.6
+},
+{
+"video_id": "YrwAuv0n1Wk",
+"segment_id": "YrwAuv0n1Wk-s4",
+"concept": "iterator",
+"quote": "And this is an iterator.",
+"role": "teach",
+"role_source": "llm",
+"time": 357.0
+},
+{
+"video_id": "YrwAuv0n1Wk",
+"segment_id": "YrwAuv0n1Wk-s4",
+"concept": "variable",
+"quote": "I have declared here a variable i.",
+"role": "teach",
+"role_source": "llm",
+"time": 326.3
+},
+{
+"video_id": "YrwAuv0n1Wk",
+"segment_id": "YrwAuv0n1Wk-s4",
+"concept": "variable",
+"quote": "create a separate variable for storing coefficient,",
+"role": "teach",
+"role_source": "llm",
+"time": 339.3
+},
+{
+"video_id": "YrwAuv0n1Wk",
+"segment_id": "YrwAuv0n1Wk-s4",
+"concept": "variable",
+"quote": "create an expo variable for storing the exponent,",
+"role": "teach",
+"role_source": "llm",
+"time": 347.2
+},
+{
+"video_id": "YrwAuv0n1Wk",
+"segment_id": "YrwAuv0n1Wk-s4",
+"concept": "coefficient",
+"quote": "store the coefficient.",
+"role": "use",
+"role_source": "llm",
+"time": 355.6
+},
+{
+"video_id": "YrwAuv0n1Wk",
+"segment_id": "YrwAuv0n1Wk-s4",
+"concept": "exponent",
+"quote": "store the exponent",
+"role": "use",
+"role_source": "llm",
+"time": 353.7
+},
+{
+"video_id": "YrwAuv0n1Wk",
+"segment_id": "YrwAuv0n1Wk-s5",
+"concept": "scanf function",
+"quote": "the scanf function is called and obviously this means that I am asking the user to enter some value.",
+"role": "use",
+"role_source": "llm",
+"time": 425.8
+},
+{
+"video_id": "YrwAuv0n1Wk",
+"segment_id": "YrwAuv0n1Wk-s5",
+"concept": "printf function",
+"quote": "calling this printf function enter the coefficient for term percentage d,",
+"role": "use",
+"role_source": "llm",
+"time": 410.7
+},
+{
+"video_id": "YrwAuv0n1Wk",
+"segment_id": "YrwAuv0n1Wk-s5",
+"concept": "variable",
+"quote": "this 3 will get stored over here in this cof variable.",
+"role": "teach",
+"role_source": "llm",
+"time": 435.2
+},
+{
+"video_id": "YrwAuv0n1Wk",
+"segment_id": "YrwAuv0n1Wk-s5",
+"concept": "variable",
+"quote": "store that value inside this expo variable,",
+"role": "teach",
+"role_source": "llm",
+"time": 478.2
+},
+{
+"video_id": "YrwAuv0n1Wk",
+"segment_id": "YrwAuv0n1Wk-s5",
+"concept": "loop",
+"quote": "run this loop from 0 to 1.",
+"role": "use",
+"role_source": "llm",
+"time": 403.6
+},
+{
+"video_id": "YrwAuv0n1Wk",
+"segment_id": "YrwAuv0n1Wk-s5",
+"concept": "term",
+"quote": "enter the coefficient for term 1.",
+"role": "use",
+"role_source": "llm",
+"time": 419.3
+},
+{
+"video_id": "YrwAuv0n1Wk",
+"segment_id": "YrwAuv0n1Wk-s5",
+"concept": "term",
+"quote": "enter the exponent for term 1.",
+"role": "use",
+"role_source": "llm",
+"time": 454.4
+},
+{
+"video_id": "YrwAuv0n1Wk",
+"segment_id": "YrwAuv0n1Wk-s5",
+"concept": "term",
+"quote": "enter the coefficient for term 2.",
+"role": "use",
+"role_source": "llm",
+"time": 511.5
+},
+{
+"video_id": "YrwAuv0n1Wk",
+"segment_id": "YrwAuv0n1Wk-s5",
+"concept": "term",
+"quote": "Enter the exponent for term 2",
+"role": "use",
+"role_source": "llm",
+"time": 513.5
+},
+{
+"video_id": "YrwAuv0n1Wk",
+"segment_id": "YrwAuv0n1Wk-s5",
+"concept": "polynomial",
+"quote": "coefficient and the exponent of the first term of the polynomial.",
+"role": "teach",
+"role_source": "llm",
+"time": 525.1
+},
+{
+"video_id": "YrwAuv0n1Wk",
+"segment_id": "YrwAuv0n1Wk-s6",
+"concept": "linked list",
+"quote": "insert the new node in the sorted linked list.",
+"role": "use",
+"role_source": "llm",
+"time": 538.0
+},
+{
+"video_id": "YrwAuv0n1Wk",
+"segment_id": "YrwAuv0n1Wk-s6",
+"concept": "insert function",
+"quote": "I will simply call this insert function",
+"role": "use",
+"role_source": "llm",
+"time": 547.5
+},
+{
+"video_id": "YrwAuv0n1Wk",
+"segment_id": "YrwAuv0n1Wk-s6",
+"concept": "sorted singly linked list",
+"quote": "This is the insert function from the lecture sorted singly linked list.",
+"role": "review",
+"role_source": "llm",
+"time": 578.4
+},
+{
+"video_id": "YrwAuv0n1Wk",
+"segment_id": "YrwAuv0n1Wk-s6",
+"concept": "data part",
+"quote": "we have a data part and we have the linked part.",
+"role": "teach",
+"role_source": "llm",
+"time": 594.1
+},
+{
+"video_id": "YrwAuv0n1Wk",
+"segment_id": "YrwAuv0n1Wk-s6",
+"concept": "coefficient part",
+"quote": "we have the coefficient part, exponent part and the linked part.",
+"role": "teach",
+"role_source": "llm",
+"time": 598.3
+},
+{
+"video_id": "YrwAuv0n1Wk",
+"segment_id": "YrwAuv0n1Wk-s6",
+"concept": "exponent part",
+"quote": "we have the coefficient part, exponent part and the linked part.",
+"role": "teach",
+"role_source": "llm",
+"time": 598.3
+},
+{
+"video_id": "YrwAuv0n1Wk",
+"segment_id": "YrwAuv0n1Wk-s7",
+"concept": "data part",
+"quote": "data part of the new node.",
+"role": "teach",
+"role_source": "llm",
+"time": 615.2
+},
+{
+"video_id": "YrwAuv0n1Wk",
+"segment_id": "YrwAuv0n1Wk-s7",
+"concept": "node",
+"quote": "new node must have all these three components,",
+"role": "teach",
+"role_source": "llm",
+"time": 602.3
+},
+{
+"video_id": "YrwAuv0n1Wk",
+"segment_id": "YrwAuv0n1Wk-s7",
+"concept": "head",
+"quote": "head is equal to null or key is less than head data.",
+"role": "use",
+"role_source": "llm",
+"time": 619.5
+},
+{
+"video_id": "YrwAuv0n1Wk",
+"segment_id": "YrwAuv0n1Wk-s8",
+"concept": "singly linked list",
+"quote": "we have coefficient part and the exponent part as well in our singly linked list.",
+"role": "teach",
+"role_source": "llm",
+"time": 685.8
+},
+{
+"video_id": "YrwAuv0n1Wk",
+"segment_id": "YrwAuv0n1Wk-s8",
+"concept": "exponent",
+"quote": "we have the x part that is exponent of the new node.",
+"role": "use",
+"role_source": "llm",
+"time": 699.5
+},
+{
+"video_id": "YrwAuv0n1Wk",
+"segment_id": "YrwAuv0n1Wk-s8",
+"concept": "exponent",
+"quote": "comparing it with the exponent of the head node,",
+"role": "use",
+"role_source": "llm",
+"time": 703.1
+},
+{
+"video_id": "YrwAuv0n1Wk",
+"segment_id": "YrwAuv0n1Wk-s8",
+"concept": "descending order",
+"quote": "arrange the linked list in descending order of their exponents.",
+"role": "teach",
+"role_source": "llm",
+"time": 713.9
+},
+{
+"video_id": "YrwAuv0n1Wk",
+"segment_id": "YrwAuv0n1Wk-s8",
+"concept": "exponent",
+"quote": "the exponent of the new node is greater than the exponent of the first node,",
+"role": "use",
+"role_source": "llm",
+"time": 728.1
+},
+{
+"video_id": "YrwAuv0n1Wk",
+"segment_id": "YrwAuv0n1Wk-s8",
+"concept": "exponent",
+"quote": "the exponent of the new node is greater than the exponent of the node,",
+"role": "use",
+"role_source": "llm",
+"time": 757.9
+},
+{
+"video_id": "YrwAuv0n1Wk",
+"segment_id": "YrwAuv0n1Wk-s8",
+"concept": "exponent",
+"quote": "insert this new node in front of the node whose exponent is actually less than the exponent of this new node.",
+"role": "use",
+"role_source": "llm",
+"time": 767.9
+},
+{
+"video_id": "YrwAuv0n1Wk",
+"segment_id": "YrwAuv0n1Wk-s8",
+"concept": "node",
+"quote": "we will insert the new node in front of that particular node,",
+"role": "use",
+"role_source": "llm",
+"time": 762.4
+},
+{
+"video_id": "YrwAuv0n1Wk",
+"segment_id": "YrwAuv0n1Wk-s8",
+"concept": "new node",
+"quote": "create a new node.",
+"role": "teach",
+"role_source": "llm",
+"time": 806.0
+},
+{
+"video_id": "YrwAuv0n1Wk",
+"segment_id": "YrwAuv0n1Wk-s8",
+"concept": "new node",
+"quote": "address of this new node is 1000",
+"role": "use",
+"role_source": "llm",
+"time": 808.5
+},
+{
+"video_id": "YrwAuv0n1Wk",
+"segment_id": "YrwAuv0n1Wk-s8",
+"concept": "coefficient",
+"quote": "coefficient part of this node is holding three",
+"role": "use",
+"role_source": "llm",
+"time": 811.5
+},
+{
+"video_id": "YrwAuv0n1Wk",
+"segment_id": "YrwAuv0n1Wk-s8",
+"concept": "exponent",
+"quote": "exponent part is holding two.",
+"role": "use",
+"role_source": "llm",
+"time": 814.8
+},
+{
+"video_id": "YrwAuv0n1Wk",
+"segment_id": "YrwAuv0n1Wk-s9",
+"concept": "pointer",
+"quote": "There must be some pointer which must point to the node,",
+"role": "teach",
+"role_source": "llm",
+"time": 833.4
+},
+{
+"video_id": "YrwAuv0n1Wk",
+"segment_id": "YrwAuv0n1Wk-s9",
+"concept": "link list",
+"quote": "this is our first node of the link list,",
+"role": "teach",
+"role_source": "llm",
+"time": 874.5
+},
+{
+"video_id": "YrwAuv0n1Wk",
+"segment_id": "YrwAuv0n1Wk-s9",
+"concept": "null",
+"quote": "this will get replaced by null only",
+"role": "teach",
+"role_source": "llm",
+"time": 863.2
+},
+{
+"video_id": "YrwAuv0n1Wk",
+"segment_id": "YrwAuv0n1Wk-s9",
+"concept": "head",
+"quote": "head is equal to new p means that head is now updated",
+"role": "use",
+"role_source": "llm",
+"time": 865.4
+},
+{
+"video_id": "YrwAuv0n1Wk",
+"segment_id": "YrwAuv0n1Wk-s10",
+"concept": "pointer",
+"quote": "this time new p pointer is pointing to this particular node.",
+"role": "teach",
+"role_source": "llm",
+"time": 953.0
+},
+{
+"video_id": "YrwAuv0n1Wk",
+"segment_id": "YrwAuv0n1Wk-s10",
+"concept": "node",
+"quote": "this piece of code will not get evaluated because head is not null and the exponent part of this node",
+"role": "teach",
+"role_source": "llm",
+"time": 964.3
+},
+{
+"video_id": "YrwAuv0n1Wk",
+"segment_id": "YrwAuv0n1Wk-s10",
+"concept": "exponent",
+"quote": "the exponent part of this node is not greater than the exponent part of the first node,",
+"role": "use",
+"role_source": "llm",
+"time": 968.1
+},
+{
+"video_id": "YrwAuv0n1Wk",
+"segment_id": "YrwAuv0n1Wk-s10",
+"concept": "coefficient",
+"quote": "the coefficient is five and exponent is one,",
+"role": "use",
+"role_source": "llm",
+"time": 942.8
+},
+{
+"video_id": "YrwAuv0n1Wk",
+"segment_id": "YrwAuv0n1Wk-s11",
+"concept": "pointer",
+"quote": "I have declared a temp pointer over here.",
+"role": "teach",
+"role_source": "llm",
+"time": 981.4
+},
+{
+"video_id": "YrwAuv0n1Wk",
+"segment_id": "YrwAuv0n1Wk-s11",
+"concept": "pointer",
+"quote": "This temp pointer is required for the traversal,",
+"role": "teach",
+"role_source": "llm",
+"time": 983.7
+},
+{
+"video_id": "YrwAuv0n1Wk",
+"segment_id": "YrwAuv0n1Wk-s11",
+"concept": "linked list",
+"quote": "this is the first node of the linked list",
+"role": "teach",
+"role_source": "llm",
+"time": 1026.4
+},
+{
+"video_id": "YrwAuv0n1Wk",
+"segment_id": "YrwAuv0n1Wk-s11",
+"concept": "linked list",
+"quote": "we have received the complete linked list,",
+"role": "use",
+"role_source": "llm",
+"time": 1069.2
+},
+{
+"video_id": "YrwAuv0n1Wk",
+"segment_id": "YrwAuv0n1Wk-s11",
+"concept": "pointer",
+"quote": "head pointer will receive that address one thousand",
+"role": "use",
+"role_source": "llm",
+"time": 1065.5
+},
+{
+"video_id": "YrwAuv0n1Wk",
+"segment_id": "YrwAuv0n1Wk-s12",
+"concept": "linked list",
+"quote": "this function has received the complete linked list.",
+"role": "use",
+"role_source": "llm",
+"time": 1110.4
+},
+{
+"video_id": "YrwAuv0n1Wk",
+"segment_id": "YrwAuv0n1Wk-s12",
+"concept": "pointer",
+"quote": "head pointer will receive this address one thousand",
+"role": "use",
+"role_source": "llm",
+"time": 1105.0
+},
+{
+"video_id": "YrwAuv0n1Wk",
+"segment_id": "YrwAuv0n1Wk-s12",
+"concept": "pointer",
+"quote": "temp pointer is updated by head",
+"role": "use",
+"role_source": "llm",
+"time": 1126.3
+},
+{
+"video_id": "YrwAuv0n1Wk",
+"segment_id": "YrwAuv0n1Wk-s12",
+"concept": "traversal",
+"quote": "This temp pointer is required for traversal.",
+"role": "teach",
+"role_source": "llm",
+"time": 1131.7
+},
+{
+"video_id": "YrwAuv0n1Wk",
+"segment_id": "YrwAuv0n1Wk-s12",
+"concept": "while loop",
+"quote": "we will check this condition in the while loop.",
+"role": "use",
+"role_source": "llm",
+"time": 1134.9
+},
+{
+"video_id": "YrwAuv0n1Wk",
+"segment_id": "YrwAuv0n1Wk-s12",
+"concept": "placeholder",
+"quote": "this is the placeholder for this coefficient,",
+"role": "teach",
+"role_source": "llm",
+"time": 1159.3
+},
+{
+"video_id": "YrwAuv0n1Wk",
+"segment_id": "YrwAuv0n1Wk-s12",
+"concept": "exponent",
+"quote": "this percentage d will get replaced by temp expo which means the exponent part",
+"role": "use",
+"role_source": "llm",
+"time": 1177.6
+},
+{
+"video_id": "YrwAuv0n1Wk",
+"segment_id": "YrwAuv0n1Wk-s12",
+"concept": "coefficient",
+"quote": "means. Percentage dot one f will print the coefficient up to one decimal point.",
+"role": "teach",
+"role_source": "llm",
+"time": 1167.4
+},
+{
+"video_id": "YrwAuv0n1Wk",
+"segment_id": "YrwAuv0n1Wk-s12",
+"concept": "node",
+"quote": "this particular node will also get printed on the",
+"role": "use",
+"role_source": "llm",
+"time": 1182.3
+},
+{
+"video_id": "YrwAuv0n1Wk",
+"segment_id": "YrwAuv0n1Wk-s12",
+"concept": "polynomial",
+"quote": "print the polynomial with the help of this print function,",
+"role": "teach",
+"role_source": "llm",
+"time": 1084.8
+},
+{
+"video_id": "YrwAuv0n1Wk",
+"segment_id": "YrwAuv0n1Wk-s12",
+"concept": "function",
+"quote": "This function is created by me.",
+"role": "use",
+"role_source": "llm",
+"time": 1095.8
+},
+{
+"video_id": "YrwAuv0n1Wk",
+"segment_id": "YrwAuv0n1Wk-s13",
+"concept": "linked list",
+"quote": "From this linked list we would be able to print the polynomial easily",
+"role": "use",
+"role_source": "llm",
+"time": 1270.8
+},
+{
+"video_id": "YrwAuv0n1Wk",
+"segment_id": "YrwAuv0n1Wk-s13",
+"concept": "struct node",
+"quote": "first struct node is declared,",
+"role": "teach",
+"role_source": "llm",
+"time": 1281.1
+},
+{
+"video_id": "YrwAuv0n1Wk",
+"segment_id": "YrwAuv0n1Wk-s13",
+"concept": "insert function",
+"quote": "we have this insert function which will insert the new node,",
+"role": "teach",
+"role_source": "llm",
+"time": 1283.1
+},
+{
+"video_id": "YrwAuv0n1Wk",
+"segment_id": "YrwAuv0n1Wk-s13",
+"concept": "print function",
+"quote": "then we have this print function,",
+"role": "teach",
+"role_source": "llm",
+"time": 1291.3
+},
+{
+"video_id": "YrwAuv0n1Wk",
+"segment_id": "YrwAuv0n1Wk-s13",
+"concept": "main function",
+"quote": "then we have this main function,",
+"role": "teach",
+"role_source": "llm",
+"time": 1293.3
+},
+{
+"video_id": "YrwAuv0n1Wk",
+"segment_id": "YrwAuv0n1Wk-s13",
+"concept": "polynomial",
+"quote": "This is the resultant polynomial so obtained,",
+"role": "use",
+"role_source": "llm",
+"time": 1267.7
+},
+{
+"video_id": "YrwAuv0n1Wk",
+"segment_id": "YrwAuv0n1Wk-s13",
+"concept": "coefficient",
+"quote": "enter the coefficient for term one,",
+"role": "use",
+"role_source": "llm",
+"time": 1306.3
+},
+{
+"video_id": "YrwAuv0n1Wk",
+"segment_id": "YrwAuv0n1Wk-s13",
+"concept": "exponent",
+"quote": "enter the exponent for term one,",
+"role": "use",
+"role_source": "llm",
+"time": 1311.4
+},
+{
+"video_id": "YrwAuv0n1Wk",
+"segment_id": "YrwAuv0n1Wk-s13",
+"concept": "descending order",
+"quote": "sorted in descending order.",
+"role": "use",
+"role_source": "llm",
+"time": 1346.9
+},
+{
+"video_id": "YrwAuv0n1Wk",
+"segment_id": "YrwAuv0n1Wk-s13",
+"concept": "descending order of exponents",
+"quote": "print the complete polynomial in descending order of their exponents.",
+"role": "use",
+"role_source": "llm",
+"time": 1354.0
+},
+{
+"video_id": "cFHZ-a87Vp4",
+"segment_id": "cFHZ-a87Vp4-s1",
+"concept": "linked list",
+"quote": "add two polynomials with the help of linked list.",
+"role": "teach",
+"role_source": "llm",
+"time": 2.5
+},
+{
+"video_id": "cFHZ-a87Vp4",
+"segment_id": "cFHZ-a87Vp4-s1",
+"concept": "polynomial",
+"quote": "add two polynomials",
+"role": "teach",
+"role_source": "llm",
+"time": 2.5
+},
+{
+"video_id": "cFHZ-a87Vp4",
+"segment_id": "cFHZ-a87Vp4-s1",
+"concept": "like terms",
+"quote": "combining like terms present in the two polynomials.",
+"role": "teach",
+"role_source": "llm",
+"time": 23.1
+},
+{
+"video_id": "cFHZ-a87Vp4",
+"segment_id": "cFHZ-a87Vp4-s1",
+"concept": "like terms",
+"quote": "adding terms having same variables and same exponents.",
+"role": "teach",
+"role_source": "llm",
+"time": 33.5
+},
+{
+"video_id": "cFHZ-a87Vp4",
+"segment_id": "cFHZ-a87Vp4-s1",
+"concept": "exponent",
+"quote": "exponents are also same.",
+"role": "teach",
+"role_source": "llm",
+"time": 59.5
+},
+{
+"video_id": "cFHZ-a87Vp4",
+"segment_id": "cFHZ-a87Vp4-s1",
+"concept": "exponent",
+"quote": "exponent of x is 1",
+"role": "teach",
+"role_source": "llm",
+"time": 72.0
+},
+{
+"video_id": "cFHZ-a87Vp4",
+"segment_id": "cFHZ-a87Vp4-s1",
+"concept": "like terms",
+"quote": "these two terms are also like terms.",
+"role": "teach",
+"role_source": "llm",
+"time": 79.6
+},
+{
+"video_id": "cFHZ-a87Vp4",
+"segment_id": "cFHZ-a87Vp4-s1",
+"concept": "like terms",
+"quote": "3x square and 5x square are like terms",
+"role": "teach",
+"role_source": "llm",
+"time": 53.8
+},
+{
+"video_id": "cFHZ-a87Vp4",
+"segment_id": "cFHZ-a87Vp4-s1",
+"concept": "like terms",
+"quote": "2x and x are also like terms",
+"role": "teach",
+"role_source": "llm",
+"time": 87.2
+},
+{
+"video_id": "cFHZ-a87Vp4",
+"segment_id": "cFHZ-a87Vp4-s1",
+"concept": "like terms",
+"quote": "1 and 2 are also like terms.",
+"role": "teach",
+"role_source": "llm",
+"time": 89.1
+},
+{
+"video_id": "cFHZ-a87Vp4",
+"segment_id": "cFHZ-a87Vp4-s1",
+"concept": "coefficient",
+"quote": "Addition of two terms simply means adding their coefficient.",
+"role": "teach",
+"role_source": "llm",
+"time": 97.4
+},
+{
+"video_id": "cFHZ-a87Vp4",
+"segment_id": "cFHZ-a87Vp4-s1",
+"concept": "descending order",
+"quote": "arranged in descending order of their exponents.",
+"role": "teach",
+"role_source": "llm",
+"time": 124.9
+},
+{
+"video_id": "cFHZ-a87Vp4",
+"segment_id": "cFHZ-a87Vp4-s1",
+"concept": "descending order",
+"quote": "addition becomes easier when the terms are arranged in descending order of their exponents.",
+"role": "teach",
+"role_source": "llm",
+"time": 130.1
+},
+{
+"video_id": "cFHZ-a87Vp4",
+"segment_id": "cFHZ-a87Vp4-s1",
+"concept": "exponent",
+"quote": "terms are arranged in descending order of their exponents.",
+"role": "teach",
+"role_source": "llm",
+"time": 124.3
+},
+{
+"video_id": "cFHZ-a87Vp4",
+"segment_id": "cFHZ-a87Vp4-s2",
+"concept": "linked list",
+"quote": "Let's represent above two polynomials using linked lists.",
+"role": "teach",
+"role_source": "llm",
+"time": 164.0
+},
+{
+"video_id": "cFHZ-a87Vp4",
+"segment_id": "cFHZ-a87Vp4-s2",
+"concept": "linked list",
+"quote": "we must represent these two polynomials with the help of linked lists.",
+"role": "teach",
+"role_source": "llm",
+"time": 168.1
+},
+{
+"video_id": "cFHZ-a87Vp4",
+"segment_id": "cFHZ-a87Vp4-s2",
+"concept": "linked list",
+"quote": "In the previous lecture, you have already learnt how to create a linked list equivalent to the polynomial",
+"role": "review",
+"role_source": "llm",
+"time": 185.1
+},
+{
+"video_id": "cFHZ-a87Vp4",
+"segment_id": "cFHZ-a87Vp4-s2",
+"concept": "linked list",
+"quote": "and this represents the link part which means this consists of the address of the next node of the list.",
+"role": "teach",
+"role_source": "llm",
+"time": 203.2
+},
+{
+"video_id": "cFHZ-a87Vp4",
+"segment_id": "cFHZ-a87Vp4-s2",
+"concept": "linked node",
+"quote": "This shaded region simply means that there is no node after this node.",
+"role": "teach",
+"role_source": "llm",
+"time": 208.8
+},
+{
+"video_id": "cFHZ-a87Vp4",
+"segment_id": "cFHZ-a87Vp4-s2",
+"concept": "linked list",
+"quote": "This is how the linked list of the second polynomial looks like.",
+"role": "teach",
+"role_source": "llm",
+"time": 216.8
+},
+{
+"video_id": "cFHZ-a87Vp4",
+"segment_id": "cFHZ-a87Vp4-s2",
+"concept": "linked list",
+"quote": "head1 pointer is pointing to the first node of this list and head2 pointer is pointing to the first node of this particular list.",
+"role": "use",
+"role_source": "llm",
+"time": 226.9
+},
+{
+"video_id": "cFHZ-a87Vp4",
+"segment_id": "cFHZ-a87Vp4-s3",
+"concept": "polynomial",
+"quote": "Adding two polynomials means adding their like terms.",
+"role": "teach",
+"role_source": "llm",
+"time": 240.0
+},
+{
+"video_id": "cFHZ-a87Vp4",
+"segment_id": "cFHZ-a87Vp4-s3",
+"concept": "like terms",
+"quote": "adding their like terms.",
+"role": "teach",
+"role_source": "llm",
+"time": 241.7
+},
+{
+"video_id": "cFHZ-a87Vp4",
+"segment_id": "cFHZ-a87Vp4-s3",
+"concept": "exponent",
+"quote": "compare their exponents.",
+"role": "teach",
+"role_source": "llm",
+"time": 248.4
+},
+{
+"video_id": "cFHZ-a87Vp4",
+"segment_id": "cFHZ-a87Vp4-s3",
+"concept": "exponent",
+"quote": "must compare the exponents of the terms.",
+"role": "teach",
+"role_source": "llm",
+"time": 250.7
+},
+{
+"video_id": "cFHZ-a87Vp4",
+"segment_id": "cFHZ-a87Vp4-s3",
+"concept": "exponent",
+"quote": "exponents are same,",
+"role": "teach",
+"role_source": "llm",
+"time": 253.8
+},
+{
+"video_id": "cFHZ-a87Vp4",
+"segment_id": "cFHZ-a87Vp4-s3",
+"concept": "exponent",
+"quote": "comparing their exponents.",
+"role": "teach",
+"role_source": "llm",
+"time": 266.2
+},
+{
+"video_id": "cFHZ-a87Vp4",
+"segment_id": "cFHZ-a87Vp4-s3",
+"concept": "exponent",
+"quote": "exponent of this term is 6",
+"role": "use",
+"role_source": "llm",
+"time": 269.0
+},
+{
+"video_id": "cFHZ-a87Vp4",
+"segment_id": "cFHZ-a87Vp4-s3",
+"concept": "exponent",
+"quote": "exponent of this term is also 6.",
+"role": "use",
+"role_source": "llm",
+"time": 271.0
+},
+{
+"video_id": "cFHZ-a87Vp4",
+"segment_id": "cFHZ-a87Vp4-s3",
+"concept": "like terms",
+"quote": "these two terms are like terms.",
+"role": "use",
+"role_source": "llm",
+"time": 274.6
+},
+{
+"video_id": "cFHZ-a87Vp4",
+"segment_id": "cFHZ-a87Vp4-s3",
+"concept": "exponent",
+"quote": "their exponents are same.",
+"role": "use",
+"role_source": "llm",
+"time": 278.2
+},
+{
+"video_id": "cFHZ-a87Vp4",
+"segment_id": "cFHZ-a87Vp4-s3",
+"concept": "coefficient",
+"quote": "add their coefficients",
+"role": "teach",
+"role_source": "llm",
+"time": 285.7
+},
+{
+"video_id": "cFHZ-a87Vp4",
+"segment_id": "cFHZ-a87Vp4-s3",
+"concept": "like terms",
+"quote": "these two terms are not like terms.",
+"role": "use",
+"role_source": "llm",
+"time": 309.8
+},
+{
+"video_id": "cFHZ-a87Vp4",
+"segment_id": "cFHZ-a87Vp4-s4",
+"concept": "polynomial",
+"quote": "resultant polynomial.",
+"role": "teach",
+"role_source": "llm",
+"time": 326.4
+},
+{
+"video_id": "cFHZ-a87Vp4",
+"segment_id": "cFHZ-a87Vp4-s4",
+"concept": "exponent",
+"quote": "term which has the highest exponent.",
+"role": "teach",
+"role_source": "llm",
+"time": 316.4
+},
+{
+"video_id": "cFHZ-a87Vp4",
+"segment_id": "cFHZ-a87Vp4-s4",
+"concept": "descending order",
+"quote": "maintain the descending order in the resultant polynomial",
+"role": "teach",
+"role_source": "llm",
+"time": 344.6
+},
+{
+"video_id": "cFHZ-a87Vp4",
+"segment_id": "cFHZ-a87Vp4-s4",
+"concept": "term",
+"quote": "add this term in the resultant polynomial.",
+"role": "use",
+"role_source": "llm",
+"time": 325.2
+},
+{
+"video_id": "cFHZ-a87Vp4",
+"segment_id": "cFHZ-a87Vp4-s4",
+"concept": "compare",
+"quote": "compare these two terms.",
+"role": "use",
+"role_source": "llm",
+"time": 331.4
+},
+{
+"video_id": "cFHZ-a87Vp4",
+"segment_id": "cFHZ-a87Vp4-s4",
+"concept": "descending order",
+"quote": "descending order of the exponents",
+"role": "teach",
+"role_source": "llm",
+"time": 351.1
+},
+{
+"video_id": "cFHZ-a87Vp4",
+"segment_id": "cFHZ-a87Vp4-s4",
+"concept": "term",
+"quote": "add all the remaining terms of polynomial 2",
+"role": "use",
+"role_source": "llm",
+"time": 386.2
+},
+{
+"video_id": "cFHZ-a87Vp4",
+"segment_id": "cFHZ-a87Vp4-s5",
+"concept": "polynomial",
+"quote": "the resultant polynomial must look like this.",
+"role": "teach",
+"role_source": "llm",
+"time": 396.1
+},
+{
+"video_id": "cFHZ-a87Vp4",
+"segment_id": "cFHZ-a87Vp4-s5",
+"concept": "linked list",
+"quote": "In a linked list representation as shown below,",
+"role": "teach",
+"role_source": "llm",
+"time": 419.7
+},
+{
+"video_id": "cFHZ-a87Vp4",
+"segment_id": "cFHZ-a87Vp4-s5",
+"concept": "descending order",
+"quote": "the two polynomials are arranged in descending order.",
+"role": "use",
+"role_source": "llm",
+"time": 435.1
+},
+{
+"video_id": "cFHZ-a87Vp4",
+"segment_id": "cFHZ-a87Vp4-s5",
+"concept": "exponent",
+"quote": "the exponents are properly arranged in descending order.",
+"role": "teach",
+"role_source": "llm",
+"time": 410.3
+},
+{
+"video_id": "cFHZ-a87Vp4",
+"segment_id": "cFHZ-a87Vp4-s5",
+"concept": "exponent",
+"quote": "depending on their exponents.",
+"role": "teach",
+"role_source": "llm",
+"time": 417.9
+},
+{
+"video_id": "cFHZ-a87Vp4",
+"segment_id": "cFHZ-a87Vp4-s5",
+"concept": "linked list",
+"quote": "the linked lists which are representing the polynomials must be arranged in descending order of their exponents.",
+"role": "teach",
+"role_source": "llm",
+"time": 440.2
+},
+{
+"video_id": "cFHZ-a87Vp4",
+"segment_id": "cFHZ-a87Vp4-s5",
+"concept": "exponent",
+"quote": "the exponent part of their nodes.",
+"role": "teach",
+"role_source": "llm",
+"time": 468.6
+},
+{
+"video_id": "cFHZ-a87Vp4",
+"segment_id": "cFHZ-a87Vp4-s5",
+"concept": "exponent",
+"quote": "the exponent part of this node is same as the exponent part of this node.",
+"role": "use",
+"role_source": "llm",
+"time": 487.6
+},
+{
+"video_id": "cFHZ-a87Vp4",
+"segment_id": "cFHZ-a87Vp4-s5",
+"concept": "time complexity",
+"quote": "This increases the time complexity.",
+"role": "use",
+"role_source": "llm",
+"time": 519.8
+},
+{
+"video_id": "cFHZ-a87Vp4",
+"segment_id": "cFHZ-a87Vp4-s6",
+"concept": "linked list",
+"quote": "resultant linked list.",
+"role": "teach",
+"role_source": "llm",
+"time": 598.5
+},
+{
+"video_id": "cFHZ-a87Vp4",
+"segment_id": "cFHZ-a87Vp4-s6",
+"concept": "node",
+"quote": "newly created node",
+"role": "teach",
+"role_source": "llm",
+"time": 573.0
+},
+{
+"video_id": "cFHZ-a87Vp4",
+"segment_id": "cFHZ-a87Vp4-s6",
+"concept": "pointer",
+"quote": "move these pointers towards right",
+"role": "use",
+"role_source": "llm",
+"time": 579.7
+},
+{
+"video_id": "cFHZ-a87Vp4",
+"segment_id": "cFHZ-a87Vp4-s6",
+"concept": "pointer",
+"quote": "make ptr1 point to the next node.",
+"role": "use",
+"role_source": "llm",
+"time": 601.6
+},
+{
+"video_id": "cFHZ-a87Vp4",
+"segment_id": "cFHZ-a87Vp4-s6",
+"concept": "pointer",
+"quote": "make ptr2 point to the next node.",
+"role": "use",
+"role_source": "llm",
+"time": 612.2
+},
+{
+"video_id": "cFHZ-a87Vp4",
+"segment_id": "cFHZ-a87Vp4-s6",
+"concept": "exponent",
+"quote": "exponent part of these two nodes",
+"role": "use",
+"role_source": "llm",
+"time": 640.5
+},
+{
+"video_id": "cFHZ-a87Vp4",
+"segment_id": "cFHZ-a87Vp4-s6",
+"concept": "coefficient",
+"quote": "add the coefficients",
+"role": "teach",
+"role_source": "llm",
+"time": 568.5
+},
+{
+"video_id": "cFHZ-a87Vp4",
+"segment_id": "cFHZ-a87Vp4-s6",
+"concept": "exponent",
+"quote": "comparing their exponent parts.",
+"role": "use",
+"role_source": "llm",
+"time": 680.7
+},
+{
+"video_id": "cFHZ-a87Vp4",
+"segment_id": "cFHZ-a87Vp4-s6",
+"concept": "null",
+"quote": "this must contain null.",
+"role": "use",
+"role_source": "llm",
+"time": 657.2
+},
+{
+"video_id": "cFHZ-a87Vp4",
+"segment_id": "cFHZ-a87Vp4-s7",
+"concept": "linked list",
+"quote": "we will simply put this node in the resultant linked",
+"role": "teach",
+"role_source": "llm",
+"time": 686.9
+},
+{
+"video_id": "cFHZ-a87Vp4",
+"segment_id": "cFHZ-a87Vp4-s7",
+"concept": "linked list",
+"quote": "add all the remaining nodes of the second linked list at the end of the resultant linked list.",
+"role": "teach",
+"role_source": "llm",
+"time": 699.7
+},
+{
+"video_id": "cFHZ-a87Vp4",
+"segment_id": "cFHZ-a87Vp4-s7",
+"concept": "linked list",
+"quote": "add all the remaining nodes in the resultant linked list.",
+"role": "teach",
+"role_source": "llm",
+"time": 738.7
+},
+{
+"video_id": "cFHZ-a87Vp4",
+"segment_id": "cFHZ-a87Vp4-s7",
+"concept": "linked list",
+"quote": "we will add this node in the resultant linked list.",
+"role": "teach",
+"role_source": "llm",
+"time": 742.4
+},
+{
+"video_id": "cFHZ-a87Vp4",
+"segment_id": "cFHZ-a87Vp4-s7",
+"concept": "linked list",
+"quote": "this is the resultant linked list so obtained.",
+"role": "teach",
+"role_source": "llm",
+"time": 751.3
+},
+{
+"video_id": "cFHZ-a87Vp4",
+"segment_id": "cFHZ-a87Vp4-s7",
+"concept": "polynomial",
+"quote": "This represents the resultant polynomial.",
+"role": "teach",
+"role_source": "llm",
+"time": 760.8
+},
+{
+"video_id": "cFHZ-a87Vp4",
+"segment_id": "cFHZ-a87Vp4-s7",
+"concept": "addition",
+"quote": "The addition of these two polynomials.",
+"role": "use",
+"role_source": "llm",
+"time": 763.2
+},
+{
+"video_id": "cFHZ-a87Vp4",
+"segment_id": "cFHZ-a87Vp4-s8",
+"concept": "linked list",
+"quote": "This particular function helps us in creating the linked list.",
+"role": "review",
+"role_source": "llm",
+"time": 806.3
+},
+{
+"video_id": "cFHZ-a87Vp4",
+"segment_id": "cFHZ-a87Vp4-s8",
+"concept": "pointer",
+"quote": "I have declared a head1 pointer and head2 pointer.",
+"role": "use",
+"role_source": "llm",
+"time": 794.8
+},
+{
+"video_id": "cFHZ-a87Vp4",
+"segment_id": "cFHZ-a87Vp4-s8",
+"concept": "pointer",
+"quote": "This pointer must point to the first node of the resultant linked list",
+"role": "use",
+"role_source": "llm",
+"time": 843.2
+},
+{
+"video_id": "cFHZ-a87Vp4",
+"segment_id": "cFHZ-a87Vp4-s8",
+"concept": "insert function",
+"quote": "I am calling the insert function also which looks like this.",
+"role": "review",
+"role_source": "llm",
+"time": 816.2
+},
+{
+"video_id": "cFHZ-a87Vp4",
+"segment_id": "cFHZ-a87Vp4-s8",
+"concept": "poly add function",
+"quote": "I am simply calling the poly add function and I am passing head1 and head2 to",
+"role": "use",
+"role_source": "llm",
+"time": 827.5
+},
+{
+"video_id": "cFHZ-a87Vp4",
+"segment_id": "cFHZ-a87Vp4-s8",
+"concept": "while loop",
+"quote": "we have a while loop where I have put this condition ptr1 should not be equal to null and ptr2 must not be equal to null.",
+"role": "use",
+"role_source": "llm",
+"time": 850.8
+},
+{
+"video_id": "cFHZ-a87Vp4",
+"segment_id": "cFHZ-a87Vp4-s8",
+"concept": "exponent",
+"quote": "You can also part the exponent of ptr2.",
+"role": "use",
+"role_source": "llm",
+"time": 881.0
+},
+{
+"video_id": "cFHZ-a87Vp4",
+"segment_id": "cFHZ-a87Vp4-s8",
+"concept": "coefficient",
+"quote": "ptr1 coefficient plus ptr2 coefficient,",
+"role": "use",
+"role_source": "llm",
+"time": 872.3
+},
+{
+"video_id": "cFHZ-a87Vp4",
+"segment_id": "cFHZ-a87Vp4-s9",
+"concept": "linked list",
+"quote": "add that node in the resultant linked list.",
+"role": "use",
+"role_source": "llm",
+"time": 888.5
+},
+{
+"video_id": "cFHZ-a87Vp4",
+"segment_id": "cFHZ-a87Vp4-s9",
+"concept": "while loop",
+"quote": "we have this while loop ptr1 not equal to null.",
+"role": "use",
+"role_source": "llm",
+"time": 920.8
+},
+{
+"video_id": "cFHZ-a87Vp4",
+"segment_id": "cFHZ-a87Vp4-s9",
+"concept": "while loop",
+"quote": "a while loop where I am checking this condition",
+"role": "use",
+"role_source": "llm",
+"time": 924.8
+},
+{
+"video_id": "cFHZ-a87Vp4",
+"segment_id": "cFHZ-a87Vp4-s9",
+"concept": "insert function",
+"quote": "calling this insert function and passing ptr1 coefficient",
+"role": "use",
+"role_source": "llm",
+"time": 930.8
+},
+{
+"video_id": "cFHZ-a87Vp4",
+"segment_id": "cFHZ-a87Vp4-s9",
+"concept": "print function",
+"quote": "calling this print function.",
+"role": "review",
+"role_source": "llm",
+"time": 942.9
+},
+{
+"video_id": "cFHZ-a87Vp4",
+"segment_id": "cFHZ-a87Vp4-s10",
+"concept": "polynomial",
+"quote": "enter the first polynomial",
+"role": "use",
+"role_source": "llm",
+"time": 962.9
+},
+{
+"video_id": "cFHZ-a87Vp4",
+"segment_id": "cFHZ-a87Vp4-s10",
+"concept": "term",
+"quote": "enter the number of terms.",
+"role": "use",
+"role_source": "llm",
+"time": 966.6
+},
+{
+"video_id": "cFHZ-a87Vp4",
+"segment_id": "cFHZ-a87Vp4-s10",
+"concept": "coefficient",
+"quote": "Enter the coefficient for term one.",
+"role": "use",
+"role_source": "llm",
+"time": 971.0
+},
+{
+"video_id": "cFHZ-a87Vp4",
+"segment_id": "cFHZ-a87Vp4-s10",
+"concept": "exponent",
+"quote": "the exponent is 6.",
+"role": "use",
+"role_source": "llm",
+"time": 975.2
+},
+{
+"video_id": "cFHZ-a87Vp4",
+"segment_id": "cFHZ-a87Vp4-s10",
+"concept": "term",
+"quote": "Enter the coefficient for term two,",
+"role": "use",
+"role_source": "llm",
+"time": 976.4
+},
+{
+"video_id": "cFHZ-a87Vp4",
+"segment_id": "cFHZ-a87Vp4-s10",
+"concept": "term",
+"quote": "Enter the coefficient for term three,",
+"role": "use",
+"role_source": "llm",
+"time": 981.0
+},
+{
+"video_id": "cFHZ-a87Vp4",
+"segment_id": "cFHZ-a87Vp4-s10",
+"concept": "term",
+"quote": "enter the number of terms of the second polynomial.",
+"role": "use",
+"role_source": "llm",
+"time": 992.0
+},
+{
+"video_id": "cFHZ-a87Vp4",
+"segment_id": "cFHZ-a87Vp4-s10",
+"concept": "term",
+"quote": "Enter the coefficient for term one.",
+"role": "use",
+"role_source": "llm",
+"time": 971.0
+},
+{
+"video_id": "cFHZ-a87Vp4",
+"segment_id": "cFHZ-a87Vp4-s10",
+"concept": "term",
+"quote": "coefficient for term two,",
+"role": "use",
+"role_source": "llm",
+"time": 977.1
+},
+{
+"video_id": "cFHZ-a87Vp4",
+"segment_id": "cFHZ-a87Vp4-s10",
+"concept": "exponent",
+"quote": "the exponent is 3.",
+"role": "use",
+"role_source": "llm",
+"time": 1005.5
+},
+{
+"video_id": "cFHZ-a87Vp4",
+"segment_id": "cFHZ-a87Vp4-s10",
+"concept": "term",
+"quote": "for the third term,",
+"role": "use",
+"role_source": "llm",
+"time": 1007.1
+},
+{
+"video_id": "cFHZ-a87Vp4",
+"segment_id": "cFHZ-a87Vp4-s10",
+"concept": "coefficient",
+"quote": "the coefficient is 25",
+"role": "use",
+"role_source": "llm",
+"time": 1009.1
+},
+{
+"video_id": "cFHZ-a87Vp4",
+"segment_id": "cFHZ-a87Vp4-s10",
+"concept": "exponent",
+"quote": "the exponent is, let's say, 5.",
+"role": "use",
+"role_source": "llm",
+"time": 1010.9
+},
+{
+"video_id": "cFHZ-a87Vp4",
+"segment_id": "cFHZ-a87Vp4-s10",
+"concept": "term",
+"quote": "the coefficient for term 4",
+"role": "use",
+"role_source": "llm",
+"time": 1014.0
+},
+{
+"video_id": "cFHZ-a87Vp4",
+"segment_id": "cFHZ-a87Vp4-s10",
+"concept": "exponent",
+"quote": "the exponent is 1.",
+"role": "use",
+"role_source": "llm",
+"time": 1016.5
+},
+{
+"video_id": "cFHZ-a87Vp4",
+"segment_id": "cFHZ-a87Vp4-s10",
+"concept": "polynomial",
+"quote": "here is how the added polynomial looks like.",
+"role": "use",
+"role_source": "llm",
+"time": 1018.1
+},
+{
+"video_id": "cFHZ-a87Vp4",
+"segment_id": "cFHZ-a87Vp4-s10",
+"concept": "term",
+"quote": "total 5 terms in this polynomial.",
+"role": "use",
+"role_source": "llm",
+"time": 1029.8
+},
+{
+"video_id": "_XjzQzZY2gg",
+"segment_id": "_XjzQzZY2gg-s1",
+"concept": "polynomial",
+"quote": "two polynomials",
+"role": "teach",
+"role_source": "llm",
+"time": 3.4
+},
+{
+"video_id": "_XjzQzZY2gg",
+"segment_id": "_XjzQzZY2gg-s1",
+"concept": "polynomial",
+"quote": "these two polynomials.",
+"role": "teach",
+"role_source": "llm",
+"time": 14.8
+},
+{
+"video_id": "_XjzQzZY2gg",
+"segment_id": "_XjzQzZY2gg-s1",
+"concept": "polynomial",
+"quote": "the two polynomials we are available with",
+"role": "teach",
+"role_source": "llm",
+"time": 21.3
+},
+{
+"video_id": "_XjzQzZY2gg",
+"segment_id": "_XjzQzZY2gg-s1",
+"concept": "term",
+"quote": "Each term of the polynomial",
+"role": "teach",
+"role_source": "llm",
+"time": 28.0
+},
+{
+"video_id": "_XjzQzZY2gg",
+"segment_id": "_XjzQzZY2gg-s1",
+"concept": "term",
+"quote": "each term of the first polynomial",
+"role": "teach",
+"role_source": "llm",
+"time": 35.4
+},
+{
+"video_id": "_XjzQzZY2gg",
+"segment_id": "_XjzQzZY2gg-s1",
+"concept": "term",
+"quote": "this term must be multiplied with this term.",
+"role": "use",
+"role_source": "llm",
+"time": 58.9
+},
+{
+"video_id": "_XjzQzZY2gg",
+"segment_id": "_XjzQzZY2gg-s1",
+"concept": "coefficient",
+"quote": "their coefficients must be multiplied",
+"role": "teach",
+"role_source": "llm",
+"time": 63.4
+},
+{
+"video_id": "_XjzQzZY2gg",
+"segment_id": "_XjzQzZY2gg-s1",
+"concept": "exponent",
+"quote": "their exponents must be added.",
+"role": "teach",
+"role_source": "llm",
+"time": 66.1
+},
+{
+"video_id": "_XjzQzZY2gg",
+"segment_id": "_XjzQzZY2gg-s1",
+"concept": "exponent",
+"quote": "the exponents must be added.",
+"role": "teach",
+"role_source": "llm",
+"time": 76.1
+},
+{
+"video_id": "_XjzQzZY2gg",
+"segment_id": "_XjzQzZY2gg-s2",
+"concept": "linked list",
+"quote": "the first polynomial must be represented in a linked list",
+"role": "teach",
+"role_source": "llm",
+"time": 146.1
+},
+{
+"video_id": "_XjzQzZY2gg",
+"segment_id": "_XjzQzZY2gg-s2",
+"concept": "linked list",
+"quote": "the second polynomial must also be represented by a linked list.",
+"role": "teach",
+"role_source": "llm",
+"time": 155.7
+},
+{
+"video_id": "_XjzQzZY2gg",
+"segment_id": "_XjzQzZY2gg-s2",
+"concept": "pointer",
+"quote": "head one pointer is pointing to the first node of this list",
+"role": "teach",
+"role_source": "llm",
+"time": 177.0
+},
+{
+"video_id": "_XjzQzZY2gg",
+"segment_id": "_XjzQzZY2gg-s2",
+"concept": "pointer",
+"quote": "head two pointer is pointing to the first node of this particular list.",
+"role": "teach",
+"role_source": "llm",
+"time": 180.7
+},
+{
+"video_id": "_XjzQzZY2gg",
+"segment_id": "_XjzQzZY2gg-s2",
+"concept": "pointer",
+"quote": "We need two more pointers ptr1 and ptr2 for traversal purpose.",
+"role": "teach",
+"role_source": "llm",
+"time": 185.3
+},
+{
+"video_id": "_XjzQzZY2gg",
+"segment_id": "_XjzQzZY2gg-s2",
+"concept": "nested loop",
+"quote": "We also need a nested loop as each term of the first polynomial must be multiplied with every term of the second",
+"role": "teach",
+"role_source": "llm",
+"time": 204.9
+},
+{
+"video_id": "_XjzQzZY2gg",
+"segment_id": "_XjzQzZY2gg-s3",
+"concept": "nested loop",
+"quote": "we need a nested loop as each term of the first polynomial must be multiplied with every term of the second polynomial.",
+"role": "teach",
+"role_source": "llm",
+"time": 228.3
+},
+{
+"video_id": "_XjzQzZY2gg",
+"segment_id": "_XjzQzZY2gg-s3",
+"concept": "nested loop",
+"quote": "this is how a nested loop structure looks like.",
+"role": "teach",
+"role_source": "llm",
+"time": 236.3
+},
+{
+"video_id": "_XjzQzZY2gg",
+"segment_id": "_XjzQzZY2gg-s3",
+"concept": "nested loop",
+"quote": "this is a nested loop structure.",
+"role": "teach",
+"role_source": "llm",
+"time": 240.5
+},
+{
+"video_id": "_XjzQzZY2gg",
+"segment_id": "_XjzQzZY2gg-s3",
+"concept": "outer loop",
+"quote": "this is the outer loop and this is the inner loop.",
+"role": "teach",
+"role_source": "llm",
+"time": 244.0
+},
+{
+"video_id": "_XjzQzZY2gg",
+"segment_id": "_XjzQzZY2gg-s3",
+"concept": "inner loop",
+"quote": "this is the outer loop and this is the inner loop.",
+"role": "teach",
+"role_source": "llm",
+"time": 244.0
+},
+{
+"video_id": "_XjzQzZY2gg",
+"segment_id": "_XjzQzZY2gg-s3",
+"concept": "insert function",
+"quote": "insert function is called for the purpose of creating the new node and also for the purpose of maintaining the descending order of the polynomial according to their exponents.",
+"role": "teach",
+"role_source": "llm",
+"time": 306.5
+},
+{
+"video_id": "_XjzQzZY2gg",
+"segment_id": "_XjzQzZY2gg-s3",
+"concept": "descending order",
+"quote": "must be sorted in descending order.",
+"role": "teach",
+"role_source": "llm",
+"time": 335.7
+},
+{
+"video_id": "_XjzQzZY2gg",
+"segment_id": "_XjzQzZY2gg-s4",
+"concept": "pointer",
+"quote": "head3 pointer which is currently holding null.",
+"role": "teach",
+"role_source": "llm",
+"time": 359.6
+},
+{
+"video_id": "_XjzQzZY2gg",
+"segment_id": "_XjzQzZY2gg-s4",
+"concept": "null",
+"quote": "head3 is holding null at this moment.",
+"role": "use",
+"role_source": "llm",
+"time": 364.5
+},
+{
+"video_id": "_XjzQzZY2gg",
+"segment_id": "_XjzQzZY2gg-s4",
+"concept": "coefficient",
+"quote": "This particular portion of the node represents the coefficient part,",
+"role": "teach",
+"role_source": "llm",
+"time": 396.0
+},
+{
+"video_id": "_XjzQzZY2gg",
+"segment_id": "_XjzQzZY2gg-s4",
+"concept": "exponent",
+"quote": "ptr1 expo plus ptr2 expo,",
+"role": "teach",
+"role_source": "llm",
+"time": 413.4
+},
+{
+"video_id": "_XjzQzZY2gg",
+"segment_id": "_XjzQzZY2gg-s5",
+"concept": "linked list",
+"quote": "sort the linked list in descending order",
+"role": "use",
+"role_source": "llm",
+"time": 434.1
+},
+{
+"video_id": "_XjzQzZY2gg",
+"segment_id": "_XjzQzZY2gg-s5",
+"concept": "insert function",
+"quote": "we will call insert function.",
+"role": "use",
+"role_source": "llm",
+"time": 425.9
+},
+{
+"video_id": "_XjzQzZY2gg",
+"segment_id": "_XjzQzZY2gg-s5",
+"concept": "node",
+"quote": "inserting a new node in the resultant polynomial.",
+"role": "teach",
+"role_source": "llm",
+"time": 430.1
+},
+{
+"video_id": "_XjzQzZY2gg",
+"segment_id": "_XjzQzZY2gg-s5",
+"concept": "node",
+"quote": "create a new node which will contain these two values.",
+"role": "teach",
+"role_source": "llm",
+"time": 497.4
+},
+{
+"video_id": "_XjzQzZY2gg",
+"segment_id": "_XjzQzZY2gg-s5",
+"concept": "coefficient",
+"quote": "coefficient part is containing this value 20",
+"role": "use",
+"role_source": "llm",
+"time": 458.0
+},
+{
+"video_id": "_XjzQzZY2gg",
+"segment_id": "_XjzQzZY2gg-s5",
+"concept": "exponent",
+"quote": "exponent part is containing this value 6.",
+"role": "use",
+"role_source": "llm",
+"time": 461.2
+},
+{
+"video_id": "_XjzQzZY2gg",
+"segment_id": "_XjzQzZY2gg-s5",
+"concept": "pointer",
+"quote": "ptr2 must be updated so that it can point to this particular node,",
+"role": "use",
+"role_source": "llm",
+"time": 464.4
+},
+{
+"video_id": "_XjzQzZY2gg",
+"segment_id": "_XjzQzZY2gg-s5",
+"concept": "multiplication",
+"quote": "multiplication of these two coefficient parts.",
+"role": "use",
+"role_source": "llm",
+"time": 479.4
+},
+{
+"video_id": "_XjzQzZY2gg",
+"segment_id": "_XjzQzZY2gg-s5",
+"concept": "exponent",
+"quote": "ptr1 expo plus ptr2 expo which is nothing but 3 plus 1.",
+"role": "use",
+"role_source": "llm",
+"time": 486.6
+},
+{
+"video_id": "_XjzQzZY2gg",
+"segment_id": "_XjzQzZY2gg-s5",
+"concept": "insert function",
+"quote": "with the help of insert function we will create a new node",
+"role": "use",
+"role_source": "llm",
+"time": 494.9
+},
+{
+"video_id": "_XjzQzZY2gg",
+"segment_id": "_XjzQzZY2gg-s6",
+"concept": "exponent",
+"quote": "the exponent part is 4 and here it is 6.",
+"role": "use",
+"role_source": "llm",
+"time": 510.7
+},
+{
+"video_id": "_XjzQzZY2gg",
+"segment_id": "_XjzQzZY2gg-s6",
+"concept": "node",
+"quote": "the new node will be created.",
+"role": "teach",
+"role_source": "llm",
+"time": 507.0
+},
+{
+"video_id": "_XjzQzZY2gg",
+"segment_id": "_XjzQzZY2gg-s6",
+"concept": "insert function",
+"quote": "Insert function will take care of all these things.",
+"role": "use",
+"role_source": "llm",
+"time": 519.6
+},
+{
+"video_id": "_XjzQzZY2gg",
+"segment_id": "_XjzQzZY2gg-s6",
+"concept": "ptr2",
+"quote": "After this ptr2 must be updated so that it can point to the last node of this list.",
+"role": "use",
+"role_source": "llm",
+"time": 523.2
+},
+{
+"video_id": "_XjzQzZY2gg",
+"segment_id": "_XjzQzZY2gg-s6",
+"concept": "while loop",
+"quote": "we will get inside this while loop and then we will update the res1 and res2 by these values.",
+"role": "use",
+"role_source": "llm",
+"time": 534.6
+},
+{
+"video_id": "_XjzQzZY2gg",
+"segment_id": "_XjzQzZY2gg-s6",
+"concept": "insert function",
+"quote": "we will call insert function once again.",
+"role": "use",
+"role_source": "llm",
+"time": 545.6
+},
+{
+"video_id": "_XjzQzZY2gg",
+"segment_id": "_XjzQzZY2gg-s6",
+"concept": "node",
+"quote": "this will insert the new node after this node",
+"role": "use",
+"role_source": "llm",
+"time": 548.4
+},
+{
+"video_id": "_XjzQzZY2gg",
+"segment_id": "_XjzQzZY2gg-s6",
+"concept": "descending order",
+"quote": "descending order is maintained up to now.",
+"role": "use",
+"role_source": "llm",
+"time": 558.3
+},
+{
+"video_id": "_XjzQzZY2gg",
+"segment_id": "_XjzQzZY2gg-s6",
+"concept": "ptr2",
+"quote": "after the updation ptr2 must hold null.",
+"role": "use",
+"role_source": "llm",
+"time": 566.4
+},
+{
+"video_id": "_XjzQzZY2gg",
+"segment_id": "_XjzQzZY2gg-s6",
+"concept": "while loop",
+"quote": "we will get outside of this while loop.",
+"role": "use",
+"role_source": "llm",
+"time": 573.6
+},
+{
+"video_id": "_XjzQzZY2gg",
+"segment_id": "_XjzQzZY2gg-s6",
+"concept": "ptr1",
+"quote": "we must have to update ptr1 so that it can point to",
+"role": "use",
+"role_source": "llm",
+"time": 582.3
+},
+{
+"video_id": "_XjzQzZY2gg",
+"segment_id": "_XjzQzZY2gg-s6",
+"concept": "ptr1",
+"quote": "ptr1 is now updated and it will point to the next node of this list.",
+"role": "use",
+"role_source": "llm",
+"time": 591.8
+},
+{
+"video_id": "_XjzQzZY2gg",
+"segment_id": "_XjzQzZY2gg-s6",
+"concept": "ptr2",
+"quote": "important to update ptr2 so that it can point to the first node.",
+"role": "use",
+"role_source": "llm",
+"time": 633.4
+},
+{
+"video_id": "_XjzQzZY2gg",
+"segment_id": "_XjzQzZY2gg-s6",
+"concept": "head1",
+"quote": "head1 pointer is pointing to the first node of this list",
+"role": "use",
+"role_source": "llm",
+"time": 617.5
+},
+{
+"video_id": "_XjzQzZY2gg",
+"segment_id": "_XjzQzZY2gg-s6",
+"concept": "head2",
+"quote": "head2 pointer is pointing to the first node of this particular list.",
+"role": "use",
+"role_source": "llm",
+"time": 621.2
+},
+{
+"video_id": "_XjzQzZY2gg",
+"segment_id": "_XjzQzZY2gg-s6",
+"concept": "ptr2",
+"quote": "we must update ptr2 by head2",
+"role": "use",
+"role_source": "llm",
+"time": 625.5
+},
+{
+"video_id": "_XjzQzZY2gg",
+"segment_id": "_XjzQzZY2gg-s6",
+"concept": "while loop",
+"quote": "this loop will continue to fail and the rest of the multiplications will not happen.",
+"role": "use",
+"role_source": "llm",
+"time": 663.7
+},
+{
+"video_id": "_XjzQzZY2gg",
+"segment_id": "_XjzQzZY2gg-s7",
+"concept": "polynomial",
+"quote": "resultant polynomial that we will obtain",
+"role": "forward",
+"role_source": "llm",
+"time": 685.7
+},
+{
+"video_id": "_XjzQzZY2gg",
+"segment_id": "_XjzQzZY2gg-s7",
+"concept": "polynomial",
+"quote": "we will get this polynomial after executing the code",
+"role": "forward",
+"role_source": "llm",
+"time": 692.3
+},
+{
+"video_id": "_XjzQzZY2gg",
+"segment_id": "_XjzQzZY2gg-s7",
+"concept": "polynomial",
+"quote": "this polynomial after executing the code because of insert function.",
+"role": "use",
+"role_source": "llm",
+"time": 693.0
+},
+{
+"video_id": "_XjzQzZY2gg",
+"segment_id": "_XjzQzZY2gg-s7",
+"concept": "insert function",
+"quote": "because of insert function.",
+"role": "use",
+"role_source": "llm",
+"time": 695.3
+},
+{
+"video_id": "_XjzQzZY2gg",
+"segment_id": "_XjzQzZY2gg-s7",
+"concept": "descending order",
+"quote": "terms are arranged according to their exponents and that too in descending order.",
+"role": "teach",
+"role_source": "llm",
+"time": 699.8
+},
+{
+"video_id": "_XjzQzZY2gg",
+"segment_id": "_XjzQzZY2gg-s7",
+"concept": "struct node",
+"quote": "struct node must be declared",
+"role": "teach",
+"role_source": "llm",
+"time": 708.6
+},
+{
+"video_id": "_XjzQzZY2gg",
+"segment_id": "_XjzQzZY2gg-s7",
+"concept": "insert function",
+"quote": "insert function is already defined.",
+"role": "use",
+"role_source": "llm",
+"time": 710.7
+},
+{
+"video_id": "_XjzQzZY2gg",
+"segment_id": "_XjzQzZY2gg-s7",
+"concept": "create function",
+"quote": "this is the create function.",
+"role": "teach",
+"role_source": "llm",
+"time": 718.9
+},
+{
+"video_id": "_XjzQzZY2gg",
+"segment_id": "_XjzQzZY2gg-s7",
+"concept": "print function",
+"quote": "this is the print function.",
+"role": "teach",
+"role_source": "llm",
+"time": 723.4
+},
+{
+"video_id": "_XjzQzZY2gg",
+"segment_id": "_XjzQzZY2gg-s7",
+"concept": "polymult function",
+"quote": "After this, we have this polymult function.",
+"role": "teach",
+"role_source": "llm",
+"time": 725.4
+},
+{
+"video_id": "_XjzQzZY2gg",
+"segment_id": "_XjzQzZY2gg-s7",
+"concept": "pointer",
+"quote": "two pointers ptr1 and ptr2.",
+"role": "use",
+"role_source": "llm",
+"time": 730.0
+},
+{
+"video_id": "_XjzQzZY2gg",
+"segment_id": "_XjzQzZY2gg-s7",
+"concept": "pointer",
+"quote": "head3 pointer is also declared.",
+"role": "use",
+"role_source": "llm",
+"time": 735.8
+},
+{
+"video_id": "_XjzQzZY2gg",
+"segment_id": "_XjzQzZY2gg-s7",
+"concept": "condition",
+"quote": "checking this condition.",
+"role": "use",
+"role_source": "llm",
+"time": 738.7
+},
+{
+"video_id": "_XjzQzZY2gg",
+"segment_id": "_XjzQzZY2gg-s7",
+"concept": "null",
+"quote": "head1 is equal to null or head2 is equal to null.",
+"role": "use",
+"role_source": "llm",
+"time": 740.3
+},
+{
+"video_id": "_XjzQzZY2gg",
+"segment_id": "_XjzQzZY2gg-s7",
+"concept": "polynomial",
+"quote": "print zero polynomial.",
+"role": "use",
+"role_source": "llm",
+"time": 746.0
+},
+{
+"video_id": "_XjzQzZY2gg",
+"segment_id": "_XjzQzZY2gg-s7",
+"concept": "multiply",
+"quote": "multiply the two polynomials.",
+"role": "teach",
+"role_source": "llm",
+"time": 750.5
+},
+{
+"video_id": "_XjzQzZY2gg",
+"segment_id": "_XjzQzZY2gg-s8",
+"concept": "polynomial",
+"quote": "two polynomials are created",
+"role": "teach",
+"role_source": "llm",
+"time": 758.7
+},
+{
+"video_id": "_XjzQzZY2gg",
+"segment_id": "_XjzQzZY2gg-s8",
+"concept": "polynomial",
+"quote": "multiplication of two polynomials.",
+"role": "use",
+"role_source": "llm",
+"time": 764.7
+},
+{
+"video_id": "_XjzQzZY2gg",
+"segment_id": "_XjzQzZY2gg-s8",
+"concept": "polynomial",
+"quote": "enter the first polynomial.",
+"role": "use",
+"role_source": "llm",
+"time": 770.5
+},
+{
+"video_id": "_XjzQzZY2gg",
+"segment_id": "_XjzQzZY2gg-s8",
+"concept": "polynomial",
+"quote": "enter the second polynomial",
+"role": "use",
+"role_source": "llm",
+"time": 791.3
+},
+{
+"video_id": "_XjzQzZY2gg",
+"segment_id": "_XjzQzZY2gg-s8",
+"concept": "term",
+"quote": "Let's say I want three terms in the first polynomial.",
+"role": "teach",
+"role_source": "llm",
+"time": 772.2
+},
+{
+"video_id": "_XjzQzZY2gg",
+"segment_id": "_XjzQzZY2gg-s8",
+"concept": "term",
+"quote": "coefficient for the first term",
+"role": "use",
+"role_source": "llm",
+"time": 776.5
+},
+{
+"video_id": "_XjzQzZY2gg",
+"segment_id": "_XjzQzZY2gg-s8",
+"concept": "term",
+"quote": "Coefficient for term two,",
+"role": "use",
+"role_source": "llm",
+"time": 780.6
+},
+{
+"video_id": "_XjzQzZY2gg",
+"segment_id": "_XjzQzZY2gg-s8",
+"concept": "term",
+"quote": "coefficient for term three",
+"role": "use",
+"role_source": "llm",
+"time": 786.0
+},
+{
+"video_id": "_XjzQzZY2gg",
+"segment_id": "_XjzQzZY2gg-s8",
+"concept": "term",
+"quote": "coefficient for term one.",
+"role": "use",
+"role_source": "llm",
+"time": 800.2
+},
+{
+"video_id": "_XjzQzZY2gg",
+"segment_id": "_XjzQzZY2gg-s8",
+"concept": "polynomial",
+"quote": "resultant polynomial",
+"role": "use",
+"role_source": "llm",
+"time": 807.7
+},
+{
+"video_id": "_XjzQzZY2gg",
+"segment_id": "_XjzQzZY2gg-s8",
+"concept": "exponent",
+"quote": "exponent is three.",
+"role": "teach",
+"role_source": "llm",
+"time": 779.4
+},
+{
+"video_id": "_XjzQzZY2gg",
+"segment_id": "_XjzQzZY2gg-s8",
+"concept": "exponent",
+"quote": "exponent is also six.",
+"role": "use",
+"role_source": "llm",
+"time": 783.7
+},
+{
+"video_id": "_XjzQzZY2gg",
+"segment_id": "_XjzQzZY2gg-s8",
+"concept": "exponent",
+"quote": "exponent is one.",
+"role": "use",
+"role_source": "llm",
+"time": 788.7
+},
+{
+"video_id": "_XjzQzZY2gg",
+"segment_id": "_XjzQzZY2gg-s8",
+"concept": "multiplication",
+"quote": "multiplication of two polynomials.",
+"role": "use",
+"role_source": "llm",
+"time": 764.7
+},
+{
+"video_id": "_XjzQzZY2gg",
+"segment_id": "_XjzQzZY2gg-s8",
+"concept": "polymult function",
+"quote": "polymult function is called for the purpose of multiplication of two polynomials.",
+"role": "use",
+"role_source": "llm",
+"time": 761.8
+},
+{
+"video_id": "bNWPciD7ogg",
+"segment_id": "bNWPciD7ogg-s1",
+"concept": "polynomial",
+"quote": "This is the resultant polynomial obtained after multiplying these two polynomials.",
+"role": "review",
+"role_source": "llm",
+"time": 28.4
+},
+{
+"video_id": "bNWPciD7ogg",
+"segment_id": "bNWPciD7ogg-s1",
+"concept": "polynomial",
+"quote": "this is the polynomial that we are available with",
+"role": "use",
+"role_source": "llm",
+"time": 110.0
+},
+{
+"video_id": "bNWPciD7ogg",
+"segment_id": "bNWPciD7ogg-s1",
+"concept": "linked list",
+"quote": "this is the linked list representation of this particular polynomial.",
+"role": "teach",
+"role_source": "llm",
+"time": 113.3
+},
+{
+"video_id": "bNWPciD7ogg",
+"segment_id": "bNWPciD7ogg-s1",
+"concept": "pointer",
+"quote": "we need a pointer and a while loop to traverse this list,",
+"role": "use",
+"role_source": "llm",
+"time": 123.8
+},
+{
+"video_id": "bNWPciD7ogg",
+"segment_id": "bNWPciD7ogg-s1",
+"concept": "while loop",
+"quote": "we need a pointer and a while loop to traverse this list,",
+"role": "use",
+"role_source": "llm",
+"time": 123.8
+},
+{
+"video_id": "bNWPciD7ogg",
+"segment_id": "bNWPciD7ogg-s1",
+"concept": "node",
+"quote": "head three pointer is currently pointing to the first node of this list.",
+"role": "teach",
+"role_source": "llm",
+"time": 118.5
+},
+{
+"video_id": "bNWPciD7ogg",
+"segment_id": "bNWPciD7ogg-s1",
+"concept": "pointer",
+"quote": "ptr3 is currently pointing to the first node of this list.",
+"role": "use",
+"role_source": "llm",
+"time": 129.4
+},
+{
+"video_id": "bNWPciD7ogg",
+"segment_id": "bNWPciD7ogg-s1",
+"concept": "link",
+"quote": "Is ptr3 link equal to null?",
+"role": "use",
+"role_source": "llm",
+"time": 139.0
+},
+{
+"video_id": "bNWPciD7ogg",
+"segment_id": "bNWPciD7ogg-s1",
+"concept": "null",
+"quote": "Is ptr3 link equal to null?",
+"role": "use",
+"role_source": "llm",
+"time": 139.0
+},
+{
+"video_id": "bNWPciD7ogg",
+"segment_id": "bNWPciD7ogg-s2",
+"concept": "pointer",
+"quote": "ptr3 is currently pointing to this node.",
+"role": "teach",
+"role_source": "llm",
+"time": 168.8
+},
+{
+"video_id": "bNWPciD7ogg",
+"segment_id": "bNWPciD7ogg-s2",
+"concept": "linked list",
+"quote": "we must check whether ptr3 expo is equal to ptr3 link expo or not.",
+"role": "use",
+"role_source": "llm",
+"time": 240.2
+},
+{
+"video_id": "bNWPciD7ogg",
+"segment_id": "bNWPciD7ogg-s2",
+"concept": "linked list",
+"quote": "ptr3 coefficient must be updated by ptr3 coefficient plus ptr3 link coefficient.",
+"role": "use",
+"role_source": "llm",
+"time": 250.4
+},
+{
+"video_id": "bNWPciD7ogg",
+"segment_id": "bNWPciD7ogg-s3",
+"concept": "pointer",
+"quote": "ptr3 is now updated and it will now point to this particular node.",
+"role": "use",
+"role_source": "llm",
+"time": 280.7
+},
+{
+"video_id": "bNWPciD7ogg",
+"segment_id": "bNWPciD7ogg-s3",
+"concept": "pointer",
+"quote": "ptr3 is pointing to the third node of this list.",
+"role": "use",
+"role_source": "llm",
+"time": 313.7
+},
+{
+"video_id": "bNWPciD7ogg",
+"segment_id": "bNWPciD7ogg-s4",
+"concept": "pointer",
+"quote": "this pointer temp to point to this particular node.",
+"role": "use",
+"role_source": "llm",
+"time": 390.3
+},
+{
+"video_id": "bNWPciD7ogg",
+"segment_id": "bNWPciD7ogg-s4",
+"concept": "pointer",
+"quote": "this node to point to this particular node.",
+"role": "use",
+"role_source": "llm",
+"time": 413.1
+},
+{
+"video_id": "bNWPciD7ogg",
+"segment_id": "bNWPciD7ogg-s4",
+"concept": "free function",
+"quote": "we can simply remove this node with the help of free function.",
+"role": "teach",
+"role_source": "llm",
+"time": 417.2
+},
+{
+"video_id": "bNWPciD7ogg",
+"segment_id": "bNWPciD7ogg-s4",
+"concept": "pointer",
+"quote": "we will pass temp pointer and then we will update temp to null",
+"role": "use",
+"role_source": "llm",
+"time": 427.5
+},
+{
+"video_id": "bNWPciD7ogg",
+"segment_id": "bNWPciD7ogg-s5",
+"concept": "pointer",
+"quote": "update our ptr3 pointer so that it can point to this particular",
+"role": "teach",
+"role_source": "llm",
+"time": 450.6
+},
+{
+"video_id": "bNWPciD7ogg",
+"segment_id": "bNWPciD7ogg-s5",
+"concept": "pointer",
+"quote": "we will increment our pointer so that it can point to the next node.",
+"role": "teach",
+"role_source": "llm",
+"time": 487.9
+},
+{
+"video_id": "bNWPciD7ogg",
+"segment_id": "bNWPciD7ogg-s5",
+"concept": "pointer",
+"quote": "We should not move our pointer.",
+"role": "use",
+"role_source": "llm",
+"time": 475.2
+},
+{
+"video_id": "bNWPciD7ogg",
+"segment_id": "bNWPciD7ogg-s6",
+"concept": "pointer",
+"quote": "it can point to this particular node.",
+"role": "use",
+"role_source": "llm",
+"time": 528.0
+},
+{
+"video_id": "bNWPciD7ogg",
+"segment_id": "bNWPciD7ogg-s6",
+"concept": "pointer",
+"quote": "update the link part of this node so that this node can point to this particular node.",
+"role": "use",
+"role_source": "llm",
+"time": 532.7
+},
+{
+"video_id": "bNWPciD7ogg",
+"segment_id": "bNWPciD7ogg-s6",
+"concept": "pointer",
+"quote": "put null in the temp pointer.",
+"role": "use",
+"role_source": "llm",
+"time": 543.4
+},
+{
+"video_id": "bNWPciD7ogg",
+"segment_id": "bNWPciD7ogg-s6",
+"concept": "pointer",
+"quote": "this pointer is pointing to this particular node.",
+"role": "use",
+"role_source": "llm",
+"time": 569.6
+},
+{
+"video_id": "bNWPciD7ogg",
+"segment_id": "bNWPciD7ogg-s7",
+"concept": "polynomial",
+"quote": "the first polynomial.",
+"role": "teach",
+"role_source": "llm",
+"time": 640.5
+},
+{
+"video_id": "bNWPciD7ogg",
+"segment_id": "bNWPciD7ogg-s7",
+"concept": "term",
+"quote": "number of terms for the first polynomial.",
+"role": "teach",
+"role_source": "llm",
+"time": 639.4
+},
+{
+"video_id": "bNWPciD7ogg",
+"segment_id": "bNWPciD7ogg-s7",
+"concept": "coefficient",
+"quote": "coefficient for term one is four.",
+"role": "teach",
+"role_source": "llm",
+"time": 644.6
+},
+{
+"video_id": "bNWPciD7ogg",
+"segment_id": "bNWPciD7ogg-s7",
+"concept": "exponent",
+"quote": "Exponent for term one is let's say three.",
+"role": "teach",
+"role_source": "llm",
+"time": 646.6
+},
+{
+"video_id": "bNWPciD7ogg",
+"segment_id": "bNWPciD7ogg-s7",
+"concept": "term",
+"quote": "Coefficient for term two is let's say three.",
+"role": "use",
+"role_source": "llm",
+"time": 648.9
+},
+{
+"video_id": "bNWPciD7ogg",
+"segment_id": "bNWPciD7ogg-s7",
+"concept": "exponent",
+"quote": "exponent is two.",
+"role": "use",
+"role_source": "llm",
+"time": 651.7
+},
+{
+"video_id": "bNWPciD7ogg",
+"segment_id": "bNWPciD7ogg-s7",
+"concept": "term",
+"quote": "coefficient for term three is one.",
+"role": "use",
+"role_source": "llm",
+"time": 653.2
+},
+{
+"video_id": "bNWPciD7ogg",
+"segment_id": "bNWPciD7ogg-s7",
+"concept": "exponent",
+"quote": "exponent is zero.",
+"role": "use",
+"role_source": "llm",
+"time": 655.4
+},
+{
+"video_id": "bNWPciD7ogg",
+"segment_id": "bNWPciD7ogg-s7",
+"concept": "term",
+"quote": "number of terms of the second polynomial.",
+"role": "use",
+"role_source": "llm",
+"time": 658.3
+},
+{
+"video_id": "bNWPciD7ogg",
+"segment_id": "bNWPciD7ogg-s7",
+"concept": "expression",
+"quote": "This is the expression before simplification.",
+"role": "teach",
+"role_source": "llm",
+"time": 667.6
+},
+{
+"video_id": "bNWPciD7ogg",
+"segment_id": "bNWPciD7ogg-s7",
+"concept": "expression",
+"quote": "this is the expression so obtained after simplification.",
+"role": "teach",
+"role_source": "llm",
+"time": 683.6
+},
+{
+"video_id": "DB0L2_pDFeo",
+"segment_id": "DB0L2_pDFeo-s1",
+"concept": "linkless",
+"quote": "add two numbers with the help of singly linkless.",
+"role": "teach",
+"role_source": "llm",
+"time": 2.7
+},
+{
+"video_id": "DB0L2_pDFeo",
+"segment_id": "DB0L2_pDFeo-s2",
+"concept": "singly linked list",
+"quote": "using a singly linked list.",
+"role": "teach",
+"role_source": "llm",
+"time": 115.9
+},
+{
+"video_id": "DB0L2_pDFeo",
+"segment_id": "DB0L2_pDFeo-s2",
+"concept": "singly linked list",
+"quote": "singly linked list are required.",
+"role": "teach",
+"role_source": "llm",
+"time": 130.8
+},
+{
+"video_id": "DB0L2_pDFeo",
+"segment_id": "DB0L2_pDFeo-s2",
+"concept": "singly linked list",
+"quote": "each node of the singly linked list",
+"role": "teach",
+"role_source": "llm",
+"time": 133.6
+},
+{
+"video_id": "DB0L2_pDFeo",
+"segment_id": "DB0L2_pDFeo-s3",
+"concept": "singly linked list",
+"quote": "represent an n-digit number using a singly linked list,",
+"role": "teach",
+"role_source": "llm",
+"time": 152.0
+},
+{
+"video_id": "DB0L2_pDFeo",
+"segment_id": "DB0L2_pDFeo-s3",
+"concept": "singly linked list",
+"quote": "stored in the last node of the singly linked list.",
+"role": "use",
+"role_source": "llm",
+"time": 158.6
+},
+{
+"video_id": "DB0L2_pDFeo",
+"segment_id": "DB0L2_pDFeo-s3",
+"concept": "singly linked list",
+"quote": "reverse the linked list.",
+"role": "teach",
+"role_source": "llm",
+"time": 164.9
+},
+{
+"video_id": "DB0L2_pDFeo",
+"segment_id": "DB0L2_pDFeo-s3",
+"concept": "singly linked list",
+"quote": "add the numbers and store the result in the resultant singly linked list.",
+"role": "use",
+"role_source": "llm",
+"time": 174.0
+},
+{
+"video_id": "DB0L2_pDFeo",
+"segment_id": "DB0L2_pDFeo-s3",
+"concept": "singly linked list",
+"quote": "represent these two numbers 367 and 57 with the help of singly linked lists.",
+"role": "teach",
+"role_source": "llm",
+"time": 182.4
+},
+{
+"video_id": "DB0L2_pDFeo",
+"segment_id": "DB0L2_pDFeo-s3",
+"concept": "singly linked list",
+"quote": "five will be stored in the first node of the singly linked list,",
+"role": "use",
+"role_source": "llm",
+"time": 191.1
+},
+{
+"video_id": "DB0L2_pDFeo",
+"segment_id": "DB0L2_pDFeo-s3",
+"concept": "singly linked list",
+"quote": "seven will be stored in the second node of the singly linked list.",
+"role": "use",
+"role_source": "llm",
+"time": 207.6
+},
+{
+"video_id": "DB0L2_pDFeo",
+"segment_id": "DB0L2_pDFeo-s3",
+"concept": "singly linked list",
+"quote": "we have two different singly linked lists.",
+"role": "use",
+"role_source": "llm",
+"time": 211.8
+},
+{
+"video_id": "DB0L2_pDFeo",
+"segment_id": "DB0L2_pDFeo-s3",
+"concept": "singly linked list",
+"quote": "reverse the singly linked lists.",
+"role": "teach",
+"role_source": "llm",
+"time": 227.8
+},
+{
+"video_id": "DB0L2_pDFeo",
+"segment_id": "DB0L2_pDFeo-s4",
+"concept": "singly linked list",
+"quote": "we can store the result in the resultant singly linked list.",
+"role": "use",
+"role_source": "llm",
+"time": 237.9
+},
+{
+"video_id": "DB0L2_pDFeo",
+"segment_id": "DB0L2_pDFeo-s4",
+"concept": "singly linked list",
+"quote": "represent an end digit number using a singly linked list.",
+"role": "teach",
+"role_source": "llm",
+"time": 243.9
+},
+{
+"video_id": "DB0L2_pDFeo",
+"segment_id": "DB0L2_pDFeo-s4",
+"concept": "singly linked list",
+"quote": "we must have n nodes in the linked list for an end digit number",
+"role": "teach",
+"role_source": "llm",
+"time": 265.6
+},
+{
+"video_id": "DB0L2_pDFeo",
+"segment_id": "DB0L2_pDFeo-s4",
+"concept": "singly linked list",
+"quote": "we must have n nodes in the linked list",
+"role": "teach",
+"role_source": "llm",
+"time": 265.6
+},
+{
+"video_id": "DB0L2_pDFeo",
+"segment_id": "DB0L2_pDFeo-s4",
+"concept": "singly linked list",
+"quote": "This is how the linked list for this number looks like.",
+"role": "use",
+"role_source": "llm",
+"time": 299.5
+},
+{
+"video_id": "DB0L2_pDFeo",
+"segment_id": "DB0L2_pDFeo-s4",
+"concept": "singly linked list",
+"quote": "This is how the singly linked list looks like.",
+"role": "use",
+"role_source": "llm",
+"time": 343.8
+},
+{
+"video_id": "DB0L2_pDFeo",
+"segment_id": "DB0L2_pDFeo-s4",
+"concept": "singly linked list",
+"quote": "This number is represented with the help of following singly linked list.",
+"role": "use",
+"role_source": "llm",
+"time": 339.6
+},
+{
+"video_id": "DB0L2_pDFeo",
+"segment_id": "DB0L2_pDFeo-s4",
+"concept": "singly linked list",
+"quote": "head two pointer is currently pointing to the first node of the singly linked list.",
+"role": "use",
+"role_source": "llm",
+"time": 354.6
+},
+{
+"video_id": "DB0L2_pDFeo",
+"segment_id": "DB0L2_pDFeo-s5",
+"concept": "singly linked list",
+"quote": "store them in the singly linked list.",
+"role": "teach",
+"role_source": "llm",
+"time": 375.4
+},
+{
+"video_id": "DB0L2_pDFeo",
+"segment_id": "DB0L2_pDFeo-s5",
+"concept": "mod",
+"quote": "take the mod of 567 and 10.",
+"role": "use",
+"role_source": "llm",
+"time": 398.9
+},
+{
+"video_id": "DB0L2_pDFeo",
+"segment_id": "DB0L2_pDFeo-s6",
+"concept": "linked list",
+"quote": "add the new node at the beginning of the linked list.",
+"role": "teach",
+"role_source": "llm",
+"time": 554.7
+},
+{
+"video_id": "DB0L2_pDFeo",
+"segment_id": "DB0L2_pDFeo-s6",
+"concept": "linked list",
+"quote": "add the new node at the beginning of the linked",
+"role": "teach",
+"role_source": "llm",
+"time": 554.7
+},
+{
+"video_id": "DB0L2_pDFeo",
+"segment_id": "DB0L2_pDFeo-s6",
+"concept": "linked list",
+"quote": "return the address of the first node of the linked list",
+"role": "teach",
+"role_source": "llm",
+"time": 569.7
+},
+{
+"video_id": "DB0L2_pDFeo",
+"segment_id": "DB0L2_pDFeo-s6",
+"concept": "linked list",
+"quote": "this is the first node of the singly linked list.",
+"role": "teach",
+"role_source": "llm",
+"time": 636.0
+},
+{
+"video_id": "DB0L2_pDFeo",
+"segment_id": "DB0L2_pDFeo-s6",
+"concept": "node",
+"quote": "create a new node and you can see this is the new node pointer",
+"role": "teach",
+"role_source": "llm",
+"time": 593.4
+},
+{
+"video_id": "DB0L2_pDFeo",
+"segment_id": "DB0L2_pDFeo-s6",
+"concept": "node",
+"quote": "this is the new node created so far.",
+"role": "teach",
+"role_source": "llm",
+"time": 600.8
+},
+{
+"video_id": "DB0L2_pDFeo",
+"segment_id": "DB0L2_pDFeo-s6",
+"concept": "node",
+"quote": "the new node looks like.",
+"role": "teach",
+"role_source": "llm",
+"time": 697.1
+},
+{
+"video_id": "DB0L2_pDFeo",
+"segment_id": "DB0L2_pDFeo-s6",
+"concept": "pointer",
+"quote": "this head pointer will receive null",
+"role": "teach",
+"role_source": "llm",
+"time": 585.4
+},
+{
+"video_id": "DB0L2_pDFeo",
+"segment_id": "DB0L2_pDFeo-s6",
+"concept": "pointer",
+"quote": "this head pointer is now pointing to this node.",
+"role": "teach",
+"role_source": "llm",
+"time": 632.8
+},
+{
+"video_id": "DB0L2_pDFeo",
+"segment_id": "DB0L2_pDFeo-s6",
+"concept": "pointer",
+"quote": "this head, this pointer will receive that",
+"role": "teach",
+"role_source": "llm",
+"time": 644.9
+},
+{
+"video_id": "DB0L2_pDFeo",
+"segment_id": "DB0L2_pDFeo-s6",
+"concept": "pointer",
+"quote": "Head pointer will simply receive the address 7000",
+"role": "teach",
+"role_source": "llm",
+"time": 688.3
+},
+{
+"video_id": "DB0L2_pDFeo",
+"segment_id": "DB0L2_pDFeo-s6",
+"concept": "mod",
+"quote": "n mod 10 must be replaced by 6.",
+"role": "use",
+"role_source": "llm",
+"time": 675.4
+},
+{
+"video_id": "DB0L2_pDFeo",
+"segment_id": "DB0L2_pDFeo-s6",
+"concept": "division",
+"quote": "n must be divided by 10.",
+"role": "use",
+"role_source": "llm",
+"time": 651.6
+},
+{
+"video_id": "DB0L2_pDFeo",
+"segment_id": "DB0L2_pDFeo-s6",
+"concept": "function",
+"quote": "this addNode function looks like.",
+"role": "teach",
+"role_source": "llm",
+"time": 579.0
+},
+{
+"video_id": "DB0L2_pDFeo",
+"segment_id": "DB0L2_pDFeo-s6",
+"concept": "function",
+"quote": "this addNode function will receive that head.",
+"role": "use",
+"role_source": "llm",
+"time": 641.8
+},
+{
+"video_id": "DB0L2_pDFeo",
+"segment_id": "DB0L2_pDFeo-s7",
+"concept": "linked list",
+"quote": "this is how the linked list looks like,",
+"role": "teach",
+"role_source": "llm",
+"time": 729.9
+},
+{
+"video_id": "DB0L2_pDFeo",
+"segment_id": "DB0L2_pDFeo-s7",
+"concept": "head pointer",
+"quote": "head pointer must be updated so that it can point to this particular node.",
+"role": "use",
+"role_source": "llm",
+"time": 725.3
+},
+{
+"video_id": "DB0L2_pDFeo",
+"segment_id": "DB0L2_pDFeo-s7",
+"concept": "head pointer",
+"quote": "head pointer has received this value 6000,",
+"role": "use",
+"role_source": "llm",
+"time": 769.3
+},
+{
+"video_id": "DB0L2_pDFeo",
+"segment_id": "DB0L2_pDFeo-s7",
+"concept": "new node",
+"quote": "new node is created.",
+"role": "teach",
+"role_source": "llm",
+"time": 775.7
+},
+{
+"video_id": "DB0L2_pDFeo",
+"segment_id": "DB0L2_pDFeo-s7",
+"concept": "link part",
+"quote": "link part is holding null.",
+"role": "use",
+"role_source": "llm",
+"time": 783.2
+},
+{
+"video_id": "DB0L2_pDFeo",
+"segment_id": "DB0L2_pDFeo-s7",
+"concept": "link part",
+"quote": "update the link part of this node by head.",
+"role": "use",
+"role_source": "llm",
+"time": 798.4
+},
+{
+"video_id": "DB0L2_pDFeo",
+"segment_id": "DB0L2_pDFeo-s8",
+"concept": "linked list",
+"quote": "this linked list where head pointer is pointing to the first node of this list",
+"role": "use",
+"role_source": "llm",
+"time": 847.8
+},
+{
+"video_id": "DB0L2_pDFeo",
+"segment_id": "DB0L2_pDFeo-s8",
+"concept": "head pointer",
+"quote": "head pointer will receive that address.",
+"role": "use",
+"role_source": "llm",
+"time": 824.3
+},
+{
+"video_id": "DB0L2_pDFeo",
+"segment_id": "DB0L2_pDFeo-s8",
+"concept": "head pointer",
+"quote": "head pointer will receive the address 5000",
+"role": "use",
+"role_source": "llm",
+"time": 870.8
+},
+{
+"video_id": "DB0L2_pDFeo",
+"segment_id": "DB0L2_pDFeo-s8",
+"concept": "pointer",
+"quote": "this head pointer will receive that address.",
+"role": "use",
+"role_source": "llm",
+"time": 824.1
+},
+{
+"video_id": "DB0L2_pDFeo",
+"segment_id": "DB0L2_pDFeo-s8",
+"concept": "pointer",
+"quote": "head pointer will receive the address 5000",
+"role": "use",
+"role_source": "llm",
+"time": 870.8
+},
+{
+"video_id": "DB0L2_pDFeo",
+"segment_id": "DB0L2_pDFeo-s8",
+"concept": "pointer",
+"quote": "this, the stem pointer is created which will simply point the first node of this linked",
+"role": "use",
+"role_source": "llm",
+"time": 877.4
+},
+{
+"video_id": "DB0L2_pDFeo",
+"segment_id": "DB0L2_pDFeo-s8",
+"concept": "traversal",
+"quote": "This particular pointer is required for the purpose of traversal.",
+"role": "use",
+"role_source": "llm",
+"time": 882.8
+},
+{
+"video_id": "DB0L2_pDFeo",
+"segment_id": "DB0L2_pDFeo-s8",
+"concept": "null",
+"quote": "Is head equal to null?",
+"role": "use",
+"role_source": "llm",
+"time": 888.8
+},
+{
+"video_id": "DB0L2_pDFeo",
+"segment_id": "DB0L2_pDFeo-s8",
+"concept": "null",
+"quote": "If head is equal to null, then there is no such number.",
+"role": "use",
+"role_source": "llm",
+"time": 892.4
+},
+{
+"video_id": "DB0L2_pDFeo",
+"segment_id": "DB0L2_pDFeo-s8",
+"concept": "temp link",
+"quote": "Is temp link equal to null?",
+"role": "use",
+"role_source": "llm",
+"time": 904.8
+},
+{
+"video_id": "DB0L2_pDFeo",
+"segment_id": "DB0L2_pDFeo-s9",
+"concept": "linked list",
+"quote": "this is nothing but a linked list.",
+"role": "teach",
+"role_source": "llm",
+"time": 995.2
+},
+{
+"video_id": "DB0L2_pDFeo",
+"segment_id": "DB0L2_pDFeo-s9",
+"concept": "linked list",
+"quote": "linked list representation of first number",
+"role": "use",
+"role_source": "llm",
+"time": 1055.7
+},
+{
+"video_id": "DB0L2_pDFeo",
+"segment_id": "DB0L2_pDFeo-s9",
+"concept": "linked list",
+"quote": "linked list representation of second number",
+"role": "use",
+"role_source": "llm",
+"time": 1068.4
+},
+{
+"video_id": "DB0L2_pDFeo",
+"segment_id": "DB0L2_pDFeo-s9",
+"concept": "pointer",
+"quote": "temp pointer so that it can point to the second node of this linked list.",
+"role": "use",
+"role_source": "llm",
+"time": 932.0
+},
+{
+"video_id": "DB0L2_pDFeo",
+"segment_id": "DB0L2_pDFeo-s9",
+"concept": "pointer",
+"quote": "increment our temp pointer so that it can point to the last node of the linked list.",
+"role": "use",
+"role_source": "llm",
+"time": 952.8
+},
+{
+"video_id": "DB0L2_pDFeo",
+"segment_id": "DB0L2_pDFeo-s9",
+"concept": "pointer",
+"quote": "stop my pointer at the last node",
+"role": "use",
+"role_source": "llm",
+"time": 1012.7
+},
+{
+"video_id": "DB0L2_pDFeo",
+"segment_id": "DB0L2_pDFeo-s9",
+"concept": "struct",
+"quote": "we have a struct node,",
+"role": "teach",
+"role_source": "llm",
+"time": 1028.4
+},
+{
+"video_id": "bkElP6EjVEA",
+"segment_id": "bkElP6EjVEA-s1",
+"concept": "linked list",
+"quote": "using linked lists is actually divided into three parts.",
+"role": "review",
+"role_source": "llm",
+"time": 10.2
+},
+{
+"video_id": "bkElP6EjVEA",
+"segment_id": "bkElP6EjVEA-s1",
+"concept": "linked list",
+"quote": "represent an end digit number using a singly linked list.",
+"role": "teach",
+"role_source": "llm",
+"time": 25.8
+},
+{
+"video_id": "bkElP6EjVEA",
+"segment_id": "bkElP6EjVEA-s1",
+"concept": "singly linked list",
+"quote": "using a singly linked list.",
+"role": "use",
+"role_source": "llm",
+"time": 27.7
+},
+{
+"video_id": "bkElP6EjVEA",
+"segment_id": "bkElP6EjVEA-s1",
+"concept": "singly linked list",
+"quote": "reverse a particular singly linked list for the purpose of addition.",
+"role": "teach",
+"role_source": "llm",
+"time": 54.8
+},
+{
+"video_id": "bkElP6EjVEA",
+"segment_id": "bkElP6EjVEA-s2",
+"concept": "linked list",
+"quote": "reverse this particular singly linked list.",
+"role": "teach",
+"role_source": "llm",
+"time": 64.4
+},
+{
+"video_id": "bkElP6EjVEA",
+"segment_id": "bkElP6EjVEA-s2",
+"concept": "linked list",
+"quote": "This linked list is currently representing this number 567.",
+"role": "teach",
+"role_source": "llm",
+"time": 67.0
+},
+{
+"video_id": "bkElP6EjVEA",
+"segment_id": "bkElP6EjVEA-s2",
+"concept": "linked list",
+"quote": "this linked list is representing this number 567.",
+"role": "use",
+"role_source": "llm",
+"time": 71.6
+},
+{
+"video_id": "bkElP6EjVEA",
+"segment_id": "bkElP6EjVEA-s2",
+"concept": "linked list",
+"quote": "make the first node the last node of the linked list.",
+"role": "use",
+"role_source": "llm",
+"time": 110.9
+},
+{
+"video_id": "bkElP6EjVEA",
+"segment_id": "bkElP6EjVEA-s2",
+"concept": "linked list",
+"quote": "make the first node of this linked list the last node of this linked list,",
+"role": "use",
+"role_source": "llm",
+"time": 116.5
+},
+{
+"video_id": "bkElP6EjVEA",
+"segment_id": "bkElP6EjVEA-s2",
+"concept": "linked list",
+"quote": "replace this 6000 by null in order to make this the last node of the linked list.",
+"role": "use",
+"role_source": "llm",
+"time": 127.7
+},
+{
+"video_id": "bkElP6EjVEA",
+"segment_id": "bkElP6EjVEA-s2",
+"concept": "linked list",
+"quote": "put null in the linked part of the first node?",
+"role": "use",
+"role_source": "llm",
+"time": 133.7
+},
+{
+"video_id": "bkElP6EjVEA",
+"segment_id": "bkElP6EjVEA-s2",
+"concept": "linked list",
+"quote": "update the linked part of the second node so that it can point to the first node of the linked list.",
+"role": "use",
+"role_source": "llm",
+"time": 184.2
+},
+{
+"video_id": "bkElP6EjVEA",
+"segment_id": "bkElP6EjVEA-s2",
+"concept": "linked list",
+"quote": "update the linked part of this node so that it can point to this node.",
+"role": "use",
+"role_source": "llm",
+"time": 206.9
+},
+{
+"video_id": "bkElP6EjVEA",
+"segment_id": "bkElP6EjVEA-s2",
+"concept": "linked list",
+"quote": "update the linked part of this particular node at this stage?",
+"role": "use",
+"role_source": "llm",
+"time": 212.0
+},
+{
+"video_id": "bkElP6EjVEA",
+"segment_id": "bkElP6EjVEA-s3",
+"concept": "linked list",
+"quote": "we will lose the reference to the last node of this linked list.",
+"role": "use",
+"role_source": "llm",
+"time": 221.8
+},
+{
+"video_id": "bkElP6EjVEA",
+"segment_id": "bkElP6EjVEA-s3",
+"concept": "linked list",
+"quote": "we will lose the reference to the third node of the linked list",
+"role": "use",
+"role_source": "llm",
+"time": 230.6
+},
+{
+"video_id": "bkElP6EjVEA",
+"segment_id": "bkElP6EjVEA-s3",
+"concept": "pointer",
+"quote": "we need a pointer to the third node of the linked list.",
+"role": "teach",
+"role_source": "llm",
+"time": 237.3
+},
+{
+"video_id": "bkElP6EjVEA",
+"segment_id": "bkElP6EjVEA-s3",
+"concept": "pointer",
+"quote": "we want this next pointer to point to this node,",
+"role": "teach",
+"role_source": "llm",
+"time": 249.1
+},
+{
+"video_id": "bkElP6EjVEA",
+"segment_id": "bkElP6EjVEA-s3",
+"concept": "pointer",
+"quote": "current pointer to point to this node and we want this next pointer to point to this node,",
+"role": "teach",
+"role_source": "llm",
+"time": 246.7
+},
+{
+"video_id": "bkElP6EjVEA",
+"segment_id": "bkElP6EjVEA-s3",
+"concept": "pointer",
+"quote": "we want that current pointer to point to this node",
+"role": "teach",
+"role_source": "llm",
+"time": 245.9
+},
+{
+"video_id": "bkElP6EjVEA",
+"segment_id": "bkElP6EjVEA-s3",
+"concept": "pointer",
+"quote": "I want that current pointer must point to the node which has to be updated,",
+"role": "teach",
+"role_source": "llm",
+"time": 261.3
+},
+{
+"video_id": "bkElP6EjVEA",
+"segment_id": "bkElP6EjVEA-s3",
+"concept": "pointer",
+"quote": "current pointer is currently pointing to this node.",
+"role": "use",
+"role_source": "llm",
+"time": 269.0
+},
+{
+"video_id": "bkElP6EjVEA",
+"segment_id": "bkElP6EjVEA-s3",
+"concept": "pointer",
+"quote": "it is important that there must be some pointer pointing to the next node of this list,",
+"role": "teach",
+"role_source": "llm",
+"time": 279.2
+},
+{
+"video_id": "bkElP6EjVEA",
+"segment_id": "bkElP6EjVEA-s3",
+"concept": "pointer",
+"quote": "I have put a next pointer over here which is currently pointing to the last node of this list,",
+"role": "teach",
+"role_source": "llm",
+"time": 285.3
+},
+{
+"video_id": "bkElP6EjVEA",
+"segment_id": "bkElP6EjVEA-s3",
+"concept": "pointer",
+"quote": "we can easily update our head pointer.",
+"role": "use",
+"role_source": "llm",
+"time": 325.5
+},
+{
+"video_id": "bkElP6EjVEA",
+"segment_id": "bkElP6EjVEA-s4",
+"concept": "linked list",
+"quote": "the linked part of this node",
+"role": "use",
+"role_source": "llm",
+"time": 384.0
+},
+{
+"video_id": "bkElP6EjVEA",
+"segment_id": "bkElP6EjVEA-s4",
+"concept": "pointer",
+"quote": "current pointer so that it can point to this particular node,",
+"role": "use",
+"role_source": "llm",
+"time": 350.9
+},
+{
+"video_id": "bkElP6EjVEA",
+"segment_id": "bkElP6EjVEA-s4",
+"concept": "pointer",
+"quote": "current pointer must point to this node.",
+"role": "use",
+"role_source": "llm",
+"time": 366.1
+},
+{
+"video_id": "bkElP6EjVEA",
+"segment_id": "bkElP6EjVEA-s4",
+"concept": "pointer",
+"quote": "next pointer must be updated and we know that next link is holding null.",
+"role": "use",
+"role_source": "llm",
+"time": 369.0
+},
+{
+"video_id": "bkElP6EjVEA",
+"segment_id": "bkElP6EjVEA-s4",
+"concept": "pointer",
+"quote": "next pointer will now hold null,",
+"role": "use",
+"role_source": "llm",
+"time": 373.6
+},
+{
+"video_id": "bkElP6EjVEA",
+"segment_id": "bkElP6EjVEA-s4",
+"concept": "pointer",
+"quote": "head pointer is currently pointing to this node.",
+"role": "use",
+"role_source": "llm",
+"time": 388.7
+},
+{
+"video_id": "bkElP6EjVEA",
+"segment_id": "bkElP6EjVEA-s4",
+"concept": "pointer",
+"quote": "update our head pointer every time,",
+"role": "use",
+"role_source": "llm",
+"time": 411.3
+},
+{
+"video_id": "bkElP6EjVEA",
+"segment_id": "bkElP6EjVEA-s4",
+"concept": "pointer",
+"quote": "head pointer is pointing to this node.",
+"role": "use",
+"role_source": "llm",
+"time": 433.3
+},
+{
+"video_id": "bkElP6EjVEA",
+"segment_id": "bkElP6EjVEA-s4",
+"concept": "pointer",
+"quote": "current pointer is also holding the address 7000,",
+"role": "use",
+"role_source": "llm",
+"time": 438.4
+},
+{
+"video_id": "bkElP6EjVEA",
+"segment_id": "bkElP6EjVEA-s4",
+"concept": "pointer",
+"quote": "next pointer is holding null at this moment.",
+"role": "use",
+"role_source": "llm",
+"time": 435.7
+},
+{
+"video_id": "bkElP6EjVEA",
+"segment_id": "bkElP6EjVEA-s5",
+"concept": "linked list",
+"quote": "our linked list is also reversed,",
+"role": "use",
+"role_source": "llm",
+"time": 452.8
+},
+{
+"video_id": "bkElP6EjVEA",
+"segment_id": "bkElP6EjVEA-s5",
+"concept": "linked list",
+"quote": "reverse the linked list.",
+"role": "teach",
+"role_source": "llm",
+"time": 461.9
+},
+{
+"video_id": "bkElP6EjVEA",
+"segment_id": "bkElP6EjVEA-s5",
+"concept": "linked list",
+"quote": "print function for the purpose of printing the first linked list,",
+"role": "use",
+"role_source": "llm",
+"time": 523.9
+},
+{
+"video_id": "bkElP6EjVEA",
+"segment_id": "bkElP6EjVEA-s5",
+"concept": "linked list",
+"quote": "reversed linked lists are 7 6 5.",
+"role": "use",
+"role_source": "llm",
+"time": 552.5
+},
+{
+"video_id": "bkElP6EjVEA",
+"segment_id": "bkElP6EjVEA-s5",
+"concept": "linked list",
+"quote": "reversed linked list representation of this particular linked list,",
+"role": "use",
+"role_source": "llm",
+"time": 563.5
+},
+{
+"video_id": "N0K16q61Hw8",
+"segment_id": "N0K16q61Hw8-s1",
+"concept": "linked list",
+"quote": "using linked lists.",
+"role": "teach",
+"role_source": "llm",
+"time": 3.0
+},
+{
+"video_id": "N0K16q61Hw8",
+"segment_id": "N0K16q61Hw8-s1",
+"concept": "linked list",
+"quote": "adding two numbers using linked lists",
+"role": "teach",
+"role_source": "llm",
+"time": 8.5
+},
+{
+"video_id": "N0K16q61Hw8",
+"segment_id": "N0K16q61Hw8-s1",
+"concept": "linked list",
+"quote": "represent these two numbers with the help of linked lists.",
+"role": "use",
+"role_source": "llm",
+"time": 47.9
+},
+{
+"video_id": "N0K16q61Hw8",
+"segment_id": "N0K16q61Hw8-s1",
+"concept": "linked list",
+"quote": "these are the original linked lists which are representing these two numbers",
+"role": "use",
+"role_source": "llm",
+"time": 53.1
+},
+{
+"video_id": "N0K16q61Hw8",
+"segment_id": "N0K16q61Hw8-s1",
+"concept": "linked list",
+"quote": "this linked list is representing this number",
+"role": "use",
+"role_source": "llm",
+"time": 60.3
+},
+{
+"video_id": "N0K16q61Hw8",
+"segment_id": "N0K16q61Hw8-s1",
+"concept": "linked list",
+"quote": "this linked list is representing this number that is 999,",
+"role": "use",
+"role_source": "llm",
+"time": 64.5
+},
+{
+"video_id": "N0K16q61Hw8",
+"segment_id": "N0K16q61Hw8-s2",
+"concept": "linked list",
+"quote": "head one pointer is pointing to the first node of this linked list",
+"role": "use",
+"role_source": "llm",
+"time": 69.6
+},
+{
+"video_id": "N0K16q61Hw8",
+"segment_id": "N0K16q61Hw8-s2",
+"concept": "linked list",
+"quote": "head two pointer is pointing to the first node of this linked list.",
+"role": "use",
+"role_source": "llm",
+"time": 73.6
+},
+{
+"video_id": "N0K16q61Hw8",
+"segment_id": "N0K16q61Hw8-s2",
+"concept": "reversed linked lists",
+"quote": "we need reversed linked lists.",
+"role": "use",
+"role_source": "llm",
+"time": 78.4
+},
+{
+"video_id": "N0K16q61Hw8",
+"segment_id": "N0K16q61Hw8-s2",
+"concept": "linked list",
+"quote": "resultant linked list looks like, 765.",
+"role": "use",
+"role_source": "llm",
+"time": 90.2
+},
+{
+"video_id": "N0K16q61Hw8",
+"segment_id": "N0K16q61Hw8-s2",
+"concept": "linked list",
+"quote": "resultant linked list that is reversed linked list of this number, 999.",
+"role": "use",
+"role_source": "llm",
+"time": 93.4
+},
+{
+"video_id": "N0K16q61Hw8",
+"segment_id": "N0K16q61Hw8-s2",
+"concept": "two pointers",
+"quote": "we need two pointers for the purpose of traversal.",
+"role": "teach",
+"role_source": "llm",
+"time": 101.1
+},
+{
+"video_id": "N0K16q61Hw8",
+"segment_id": "N0K16q61Hw8-s2",
+"concept": "traversal",
+"quote": "we need to traverse these lists,",
+"role": "use",
+"role_source": "llm",
+"time": 104.6
+},
+{
+"video_id": "N0K16q61Hw8",
+"segment_id": "N0K16q61Hw8-s2",
+"concept": "two pointers",
+"quote": "we need two pointers that can point to these two nodes",
+"role": "teach",
+"role_source": "llm",
+"time": 111.1
+},
+{
+"video_id": "N0K16q61Hw8",
+"segment_id": "N0K16q61Hw8-s2",
+"concept": "traversal",
+"quote": "Traversal is required as we have to add two digits at a time,",
+"role": "use",
+"role_source": "llm",
+"time": 121.8
+},
+{
+"video_id": "N0K16q61Hw8",
+"segment_id": "N0K16q61Hw8-s2",
+"concept": "two pointers",
+"quote": "I have declared these two pointers ptr1 and ptr2.",
+"role": "teach",
+"role_source": "llm",
+"time": 126.8
+},
+{
+"video_id": "N0K16q61Hw8",
+"segment_id": "N0K16q61Hw8-s2",
+"concept": "linked list",
+"quote": "ptr1 is pointing to the first node of this linked list",
+"role": "use",
+"role_source": "llm",
+"time": 131.3
+},
+{
+"video_id": "N0K16q61Hw8",
+"segment_id": "N0K16q61Hw8-s2",
+"concept": "linked list",
+"quote": "ptr2 is pointing to the first node of this linked list.",
+"role": "use",
+"role_source": "llm",
+"time": 134.7
+},
+{
+"video_id": "N0K16q61Hw8",
+"segment_id": "N0K16q61Hw8-s2",
+"concept": "linked list",
+"quote": "head three pointer to store the address of the first node of the resultant linked list.",
+"role": "use",
+"role_source": "llm",
+"time": 142.8
+},
+{
+"video_id": "N0K16q61Hw8",
+"segment_id": "N0K16q61Hw8-s2",
+"concept": "sum",
+"quote": "two variables to store the sum and the carry.",
+"role": "teach",
+"role_source": "llm",
+"time": 152.5
+},
+{
+"video_id": "N0K16q61Hw8",
+"segment_id": "N0K16q61Hw8-s2",
+"concept": "carry",
+"quote": "two variables to store the sum and the carry.",
+"role": "teach",
+"role_source": "llm",
+"time": 152.5
+},
+{
+"video_id": "N0K16q61Hw8",
+"segment_id": "N0K16q61Hw8-s2",
+"concept": "sum",
+"quote": "sum is holding this value zero.",
+"role": "teach",
+"role_source": "llm",
+"time": 164.4
+},
+{
+"video_id": "N0K16q61Hw8",
+"segment_id": "N0K16q61Hw8-s2",
+"concept": "carry",
+"quote": "Carry is currently holding this value zero",
+"role": "teach",
+"role_source": "llm",
+"time": 161.7
+},
+{
+"video_id": "N0K16q61Hw8",
+"segment_id": "N0K16q61Hw8-s3",
+"concept": "linked list",
+"quote": "new node of the resultant linked list.",
+"role": "use",
+"role_source": "llm",
+"time": 236.6
+},
+{
+"video_id": "N0K16q61Hw8",
+"segment_id": "N0K16q61Hw8-s4",
+"concept": "carry",
+"quote": "we have to obtain a carry from it.",
+"role": "teach",
+"role_source": "llm",
+"time": 241.1
+},
+{
+"video_id": "N0K16q61Hw8",
+"segment_id": "N0K16q61Hw8-s4",
+"concept": "carry",
+"quote": "one must be carry forward",
+"role": "use",
+"role_source": "llm",
+"time": 248.5
+},
+{
+"video_id": "N0K16q61Hw8",
+"segment_id": "N0K16q61Hw8-s4",
+"concept": "carry",
+"quote": "carry equals to sum divided by 10.",
+"role": "teach",
+"role_source": "llm",
+"time": 254.5
+},
+{
+"video_id": "N0K16q61Hw8",
+"segment_id": "N0K16q61Hw8-s4",
+"concept": "linked list",
+"quote": "create the new node and push that node in front of the resultant linked list.",
+"role": "teach",
+"role_source": "llm",
+"time": 273.8
+},
+{
+"video_id": "N0K16q61Hw8",
+"segment_id": "N0K16q61Hw8-s4",
+"concept": "linked list",
+"quote": "push that node in front of the resultant linked list.",
+"role": "teach",
+"role_source": "llm",
+"time": 275.2
+},
+{
+"video_id": "N0K16q61Hw8",
+"segment_id": "N0K16q61Hw8-s4",
+"concept": "node",
+"quote": "create the new node",
+"role": "teach",
+"role_source": "llm",
+"time": 273.8
+},
+{
+"video_id": "N0K16q61Hw8",
+"segment_id": "N0K16q61Hw8-s4",
+"concept": "node",
+"quote": "new p pointer is pointing to the first node of this linked list.",
+"role": "use",
+"role_source": "llm",
+"time": 312.6
+},
+{
+"video_id": "N0K16q61Hw8",
+"segment_id": "N0K16q61Hw8-s4",
+"concept": "linked list",
+"quote": "receiving the linked list, right?",
+"role": "use",
+"role_source": "llm",
+"time": 346.6
+},
+{
+"video_id": "N0K16q61Hw8",
+"segment_id": "N0K16q61Hw8-s4",
+"concept": "while loop",
+"quote": "we must put this piece of code within a while loop.",
+"role": "teach",
+"role_source": "llm",
+"time": 377.8
+},
+{
+"video_id": "N0K16q61Hw8",
+"segment_id": "N0K16q61Hw8-s5",
+"concept": "null",
+"quote": "we are writing ptr1 not equal to null.",
+"role": "use",
+"role_source": "llm",
+"time": 399.2
+},
+{
+"video_id": "N0K16q61Hw8",
+"segment_id": "N0K16q61Hw8-s5",
+"concept": "null",
+"quote": "the value of null is zero,",
+"role": "use",
+"role_source": "llm",
+"time": 402.3
+},
+{
+"video_id": "N0K16q61Hw8",
+"segment_id": "N0K16q61Hw8-s5",
+"concept": "null",
+"quote": "this ptr1 will get replaced by null and null means zero.",
+"role": "use",
+"role_source": "llm",
+"time": 405.9
+},
+{
+"video_id": "N0K16q61Hw8",
+"segment_id": "N0K16q61Hw8-s5",
+"concept": "sum",
+"quote": "sum variable is holding the previous value.",
+"role": "use",
+"role_source": "llm",
+"time": 440.4
+},
+{
+"video_id": "N0K16q61Hw8",
+"segment_id": "N0K16q61Hw8-s5",
+"concept": "sum",
+"quote": "sum equal to zero.",
+"role": "teach",
+"role_source": "llm",
+"time": 457.4
+},
+{
+"video_id": "N0K16q61Hw8",
+"segment_id": "N0K16q61Hw8-s5",
+"concept": "sum",
+"quote": "sum becomes six,",
+"role": "use",
+"role_source": "llm",
+"time": 496.3
+},
+{
+"video_id": "N0K16q61Hw8",
+"segment_id": "N0K16q61Hw8-s5",
+"concept": "carry",
+"quote": "divide sum by ten and put that value inside carry.",
+"role": "teach",
+"role_source": "llm",
+"time": 484.9
+},
+{
+"video_id": "N0K16q61Hw8",
+"segment_id": "N0K16q61Hw8-s5",
+"concept": "carry",
+"quote": "carry will not get affected at all.",
+"role": "use",
+"role_source": "llm",
+"time": 493.6
+},
+{
+"video_id": "N0K16q61Hw8",
+"segment_id": "N0K16q61Hw8-s5",
+"concept": "push function",
+"quote": "we will simply call this push function.",
+"role": "use",
+"role_source": "llm",
+"time": 498.9
+},
+{
+"video_id": "N0K16q61Hw8",
+"segment_id": "N0K16q61Hw8-s5",
+"concept": "head",
+"quote": "pass the head three and sum.",
+"role": "use",
+"role_source": "llm",
+"time": 503.5
+},
+{
+"video_id": "N0K16q61Hw8",
+"segment_id": "N0K16q61Hw8-s5",
+"concept": "address",
+"quote": "Head three means the address seven thousand",
+"role": "use",
+"role_source": "llm",
+"time": 505.2
+},
+{
+"video_id": "N0K16q61Hw8",
+"segment_id": "N0K16q61Hw8-s6",
+"concept": "linked list",
+"quote": "This is the resultant linked list so obtained",
+"role": "review",
+"role_source": "llm",
+"time": 545.9
+},
+{
+"video_id": "N0K16q61Hw8",
+"segment_id": "N0K16q61Hw8-s6",
+"concept": "pointer",
+"quote": "head three pointer will receive this address eight thousand.",
+"role": "use",
+"role_source": "llm",
+"time": 553.8
+},
+{
+"video_id": "N0K16q61Hw8",
+"segment_id": "N0K16q61Hw8-s6",
+"concept": "pointer",
+"quote": "we have to update our pointers,",
+"role": "use",
+"role_source": "llm",
+"time": 557.8
+},
+{
+"video_id": "N0K16q61Hw8",
+"segment_id": "N0K16q61Hw8-s6",
+"concept": "pointer",
+"quote": "ptr two is pointing to this particular node,",
+"role": "use",
+"role_source": "llm",
+"time": 591.0
+},
+{
+"video_id": "N0K16q61Hw8",
+"segment_id": "N0K16q61Hw8-s7",
+"concept": "null",
+"quote": "ptr one is not equal to null,",
+"role": "use",
+"role_source": "llm",
+"time": 636.8
+},
+{
+"video_id": "N0K16q61Hw8",
+"segment_id": "N0K16q61Hw8-s7",
+"concept": "null",
+"quote": "ptr one is null,",
+"role": "use",
+"role_source": "llm",
+"time": 650.3
+},
+{
+"video_id": "N0K16q61Hw8",
+"segment_id": "N0K16q61Hw8-s7",
+"concept": "null",
+"quote": "ptr two becomes null",
+"role": "use",
+"role_source": "llm",
+"time": 666.0
+},
+{
+"video_id": "N0K16q61Hw8",
+"segment_id": "N0K16q61Hw8-s7",
+"concept": "if construct",
+"quote": "put this line of code inside this if construct.",
+"role": "teach",
+"role_source": "llm",
+"time": 632.2
+},
+{
+"video_id": "N0K16q61Hw8",
+"segment_id": "N0K16q61Hw8-s7",
+"concept": "if construct",
+"quote": "put this line of code within this if construct as well.",
+"role": "teach",
+"role_source": "llm",
+"time": 660.5
+},
+{
+"video_id": "N0K16q61Hw8",
+"segment_id": "N0K16q61Hw8-s7",
+"concept": "if construct",
+"quote": "we will get inside this if construct",
+"role": "use",
+"role_source": "llm",
+"time": 686.9
+},
+{
+"video_id": "N0K16q61Hw8",
+"segment_id": "N0K16q61Hw8-s8",
+"concept": "linked list",
+"quote": "this is how the resultant linked list looks like zero six six.",
+"role": "teach",
+"role_source": "llm",
+"time": 749.3
+},
+{
+"video_id": "N0K16q61Hw8",
+"segment_id": "N0K16q61Hw8-s8",
+"concept": "node",
+"quote": "this obviously new node will be created and this new node will point to this particular",
+"role": "teach",
+"role_source": "llm",
+"time": 735.3
+},
+{
+"video_id": "N0K16q61Hw8",
+"segment_id": "N0K16q61Hw8-s8",
+"concept": "pointer",
+"quote": "this new node will point to this particular node because of this line of code that is new plink equals to head",
+"role": "use",
+"role_source": "llm",
+"time": 737.8
+},
+{
+"video_id": "N0K16q61Hw8",
+"segment_id": "N0K16q61Hw8-s8",
+"concept": "pointer",
+"quote": "head must be updated so that it can point to this particular node.",
+"role": "use",
+"role_source": "llm",
+"time": 745.2
+},
+{
+"video_id": "N0K16q61Hw8",
+"segment_id": "N0K16q61Hw8-s8",
+"concept": "while loop",
+"quote": "we'll get outside of this while loop.",
+"role": "teach",
+"role_source": "llm",
+"time": 800.3
+},
+{
+"video_id": "N0K16q61Hw8",
+"segment_id": "N0K16q61Hw8-s9",
+"concept": "carry",
+"quote": "We have to create a new node and add the carry to the data part of that node.",
+"role": "teach",
+"role_source": "llm",
+"time": 808.1
+},
+{
+"video_id": "N0K16q61Hw8",
+"segment_id": "N0K16q61Hw8-s9",
+"concept": "linked list",
+"quote": "adding two numbers with the help of linked lists.",
+"role": "use",
+"role_source": "llm",
+"time": 910.6
+},
+{
+"video_id": "N0K16q61Hw8",
+"segment_id": "N0K16q61Hw8-s9",
+"concept": "node",
+"quote": "create a new node which will store carry in its data part,",
+"role": "teach",
+"role_source": "llm",
+"time": 822.1
+},
+{
+"video_id": "N0K16q61Hw8",
+"segment_id": "N0K16q61Hw8-s9",
+"concept": "data part",
+"quote": "add the carry to the data part of that node.",
+"role": "teach",
+"role_source": "llm",
+"time": 809.9
+},
+{
+"video_id": "N0K16q61Hw8",
+"segment_id": "N0K16q61Hw8-s9",
+"concept": "pointer",
+"quote": "head three pointer will receive that address.",
+"role": "use",
+"role_source": "llm",
+"time": 892.9
+},
+{
+"video_id": "N0K16q61Hw8",
+"segment_id": "N0K16q61Hw8-s9",
+"concept": "function",
+"quote": "we have this push function.",
+"role": "use",
+"role_source": "llm",
+"time": 914.2
+},
+{
+"video_id": "N0K16q61Hw8",
+"segment_id": "N0K16q61Hw8-s9",
+"concept": "function",
+"quote": "We have this add function.",
+"role": "use",
+"role_source": "llm",
+"time": 915.7
+},
+{
+"video_id": "N0K16q61Hw8",
+"segment_id": "N0K16q61Hw8-s9",
+"concept": "head",
+"quote": "Head three is nine thousand so nine thousand will be passed",
+"role": "use",
+"role_source": "llm",
+"time": 845.0
+},
+{
+"video_id": "N0K16q61Hw8",
+"segment_id": "N0K16q61Hw8-s9",
+"concept": "address",
+"quote": "head three pointer will receive that address.",
+"role": "use",
+"role_source": "llm",
+"time": 892.9
+},
+{
+"video_id": "N0K16q61Hw8",
+"segment_id": "N0K16q61Hw8-s9",
+"concept": "linked list",
+"quote": "the complete code for adding two numbers with the help of linked lists.",
+"role": "use",
+"role_source": "llm",
+"time": 909.4
+},
+{
+"video_id": "N0K16q61Hw8",
+"segment_id": "N0K16q61Hw8-s10",
+"concept": "linked list",
+"quote": "address of the resultant linked list.",
+"role": "use",
+"role_source": "llm",
+"time": 953.7
+},
+{
+"video_id": "N0K16q61Hw8",
+"segment_id": "N0K16q61Hw8-s10",
+"concept": "linked list",
+"quote": "print the whole linked list on the screen.",
+"role": "use",
+"role_source": "llm",
+"time": 962.9
+},
+{
+"video_id": "N0K16q61Hw8",
+"segment_id": "N0K16q61Hw8-s10",
+"concept": "linked list",
+"quote": "address of the first node of the resultant linked list.",
+"role": "use",
+"role_source": "llm",
+"time": 956.6
+},
+{
+"video_id": "N0K16q61Hw8",
+"segment_id": "N0K16q61Hw8-s10",
+"concept": "linked list",
+"quote": "traverse the list",
+"role": "use",
+"role_source": "llm",
+"time": 999.9
+},
+{
+"video_id": "N0K16q61Hw8",
+"segment_id": "N0K16q61Hw8-s10",
+"concept": "linked list",
+"quote": "addition of two numbers with the help of linked",
+"role": "use",
+"role_source": "llm",
+"time": 1055.4
+},
+{
+"video_id": "N0K16q61Hw8",
+"segment_id": "N0K16q61Hw8-s10",
+"concept": "linked list",
+"quote": "addition of two numbers with the help of linked list",
+"role": "use",
+"role_source": "llm",
+"time": 1055.4
+}
+],
+"same": {}
+}

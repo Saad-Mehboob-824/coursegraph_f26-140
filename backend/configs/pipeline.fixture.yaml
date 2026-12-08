@@ -1,0 +1,44 @@
+# Offline pipeline on a real course: the Neso Academy "Linked List Applications" playlist
+# as v1 transcribed it on the lab GPU (Whisper medium), with the LLM replaced by the oracle
+# that answers from the real Qwen3-8B mentions of that run. No model, no network.
+#
+#   python -m modules.compiler.cli run --config configs/pipeline.fixture.yaml
+#     --playlist fixtures/courses/neso_linked_list/playlist.json --out runs/neso
+#
+# The copula course works the same way:
+#   --playlist fixtures/courses/copula_short_course/playlist.json, with
+#   extract.llm.fixture: fixtures/courses/copula_short_course/mentions.json
+stages:
+  - ingest.fixture
+  - transcribe.fixture:
+      fix_terms: true
+  - segment.sentence_windows:
+      target_seconds: 150
+      min_seconds: 60
+      max_seconds: 300
+      pause_s: 2.0
+  - chunk.lines:
+      max_words: 250
+      overlap_lines: 2
+  - extract.llm:
+      backend: oracle
+      fixture: fixtures/courses/neso_linked_list/mentions.json
+      cache: false
+      retries: 2
+  - label_roles.rules
+  - merge.canonical:
+      min_mentions: 2
+      merge_similarity: 0.75
+      confirm: false
+  - edges.evidence:
+      base_probability: 0.55
+      min_probability: 0.55
+      transitive_margin: 0.15
+      max_prereqs: 6
+      max_dependents: 10
+  - calibrate.basic:
+      enforce_at: 0.8
+  - layout.layered:
+      max_per_row: 6
+      max_nodes_per_view: 40
+  - report.summary

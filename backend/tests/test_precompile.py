@@ -19,8 +19,8 @@ def run(tmp_path, *extra):
 
 def test_compiles_each_playlist_into_runs_by_playlist_id(tmp_path):
     code, printed = run(tmp_path)
-    assert code == 0 and (tmp_path / "runs" / "tiny_ds" / "08_graph.json").exists()
-    assert any(line.startswith("tiny_ds: 7 concepts") for line in printed)
+    assert code == 0 and (tmp_path / "runs" / "tiny_ds" / "09_graph.json").exists()
+    assert any(line.startswith("tiny_ds: 5 concepts") for line in printed)
 
 
 def test_finished_playlists_are_skipped_unless_forced(tmp_path):

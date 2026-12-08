@@ -97,7 +97,7 @@ def test_think_block_is_removed_before_json_parsing(lab):
     class Ok(BaseModel):
         ok: bool
     client = llm.get_client({"backend": "remote", "model": "qwen3-8b", "cache": False})
-    assert llm.ask_json(client, "q", Ok) == Ok(ok=True)
+    assert llm.ask_json(client, "q", Ok)[0] == Ok(ok=True)        # (reply, attempts) since v1.1
     with pytest.raises(ValueError):
         llm.extract_json("<think>never closed, {\"ok\": 1")
 
@@ -134,10 +134,12 @@ def test_wrong_key_is_not_mistaken_for_the_lab_being_off(lab, monkeypatch):
 def test_extract_stage_stops_with_gpu_unavailable_instead_of_skipping(monkeypatch, tmp_path):
     broken(monkeypatch, error=httpx.ConnectError("down"))
     monkeypatch.setattr(llm, "_LOADED", {})
-    seg = Segment(id="v1-s1", video_id="v1", start=0, end=60, text="A heap is a tree.")
+    from contracts import Chunk, Line
+    chunk = Chunk(id="v1-s1-c1", segment_id="v1-s1", video_id="v1", index=1, start=0, end=60,
+                  lines=[Line(n=1, start=0, end=60, text="A heap is a tree.")])
     ctx = PipelineContext(run_dir=tmp_path, params={"backend": "remote", "model": "qwen3-8b", "cache": False})
     with pytest.raises(GpuUnavailable):
-        get_stage("extract.llm").run(ctx, segments=[seg])
+        get_stage("extract.llm").run(ctx, chunks=[chunk])
 
 
 @pytest.fixture

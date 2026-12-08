@@ -1,7 +1,5 @@
-"""Role plug for development: labels Teach, Use, Review or Forward from cue words.
-
-The real plug asks the LLM (later the small verifier) about each mention.
-"""
+"""Role plug for development: labels teach, use, review or forward from cue words in the
+quote alone (v1's dev plug, kept so the tiny_ds pipeline is unchanged)."""
 from contracts import Role
 from modules.compiler.stage import PipelineContext, register
 
@@ -29,7 +27,7 @@ class CueWordRoles:
                 role = Role.teach
             else:
                 role = Role.use
-            out.append(m.model_copy(update={"role": role}))
+            out.append(m.model_copy(update={"role": role, "role_source": "cue_words"}))
         counts = {r.value: sum(1 for m in out if m.role == r) for r in Role}
         ctx.info(f"roles {counts}")
         return out

@@ -1,0 +1,73 @@
+{
+ "playlist_id": "PLJYjjnnccKYDppALiJlHskU8md904FXgd",
+ "title": "Copula Short Course",
+ "channel": "Kiran Karra",
+ "_about": "From coursegraph_v-1 job-2; transcripts in transcripts/<video_id>.json",
+ "videos": [
+  {
+   "id": "9o1JU5b2Tcw",
+   "title": "Lesson 1 - Motivation for Copulas",
+   "duration_s": 343.0
+  },
+  {
+   "id": "pqScSNfasiE",
+   "title": "Lesson 2 - The Pearson Correlation Coefficient",
+   "duration_s": 397.0
+  },
+  {
+   "id": "XqBE12c-VhI",
+   "title": "Lesson 3 - Deficiencies of the Correlation Coefficient",
+   "duration_s": 318.0
+  },
+  {
+   "id": "KAeFQh6g9xc",
+   "title": "Lesson 4 - Dependence Metrics",
+   "duration_s": 569.0
+  },
+  {
+   "id": "BENfhWpZNzs",
+   "title": "Lesson 5   Beyond Metrics",
+   "duration_s": 450.0
+  },
+  {
+   "id": "JR_z2rBWVE8",
+   "title": "Lesson 6 - Theoretical Foundations of Copulas (Sklar's Theorem)",
+   "duration_s": 953.0
+  },
+  {
+   "id": "pXtk5wyR_30",
+   "title": "Lesson 7 - Closed Form Copulas",
+   "duration_s": 1282.0
+  },
+  {
+   "id": "KzgOncCdejw",
+   "title": "Lesson 8 - Fitting Data to Copulas",
+   "duration_s": 1170.0
+  },
+  {
+   "id": "A6i5orLpgQI",
+   "title": "Lesson 9 - Introduction to Vine Copulas",
+   "duration_s": 1383.0
+  },
+  {
+   "id": "5jmp-VwkqO8",
+   "title": "Lesson 10 - Inference with Vine Copulas",
+   "duration_s": 908.0
+  },
+  {
+   "id": "MSBcFToy7qY",
+   "title": "Lesson 11 - Computing the AMH Copula Parameter from Kendall's Tau",
+   "duration_s": 571.0
+  },
+  {
+   "id": "ql4peyWtzvU",
+   "title": "Lecture 12 - Q&A Part 1",
+   "duration_s": 685.0
+  },
+  {
+   "id": "asqI6hYM_tQ",
+   "title": "Lesson 13 - Univariate Time Series Modeling with Copulas",
+   "duration_s": 1194.0
+  }
+ ]
+}

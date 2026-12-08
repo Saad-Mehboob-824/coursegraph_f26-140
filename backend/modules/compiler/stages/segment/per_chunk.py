@@ -1,9 +1,7 @@
 """Segment plug for development: one teaching segment per transcript chunk."""
-from contracts import Segment, SegmentKind
+from contracts import Segment
 from modules.compiler.stage import PipelineContext, register
-
-RECAP_CUES = ("last time", "previously", "recap")
-PREVIEW_CUES = ("next week", "next time", "later we will", "we will see later")
+from modules.compiler.stages.segment.sentences import kind_of
 
 
 @register
@@ -16,11 +14,8 @@ class PerChunkSegmenter:
         out = []
         for t in transcripts:
             for i, c in enumerate(t.chunks, start=1):
-                low = c.text.lower()
-                kind = (SegmentKind.recap if any(k in low for k in RECAP_CUES)
-                        else SegmentKind.preview if any(k in low for k in PREVIEW_CUES)
-                        else SegmentKind.lecture)
-                out.append(Segment(id=f"{t.video_id}-s{i}", video_id=t.video_id,
-                                   start=c.start, end=c.end, text=c.text, kind=kind))
+                out.append(Segment(id=f"{t.video_id}-s{i}", video_id=t.video_id, index=i,
+                                   start=c.start, end=c.end, text=c.text, kind=kind_of(c.text),
+                                   cut_reason="transcript chunk"))
         ctx.info(f"{len(out)} segments")
         return out

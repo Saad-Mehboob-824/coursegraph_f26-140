@@ -18,6 +18,10 @@ export interface MapConcept {
   linked: boolean;               // has at least one link
   teaching?: GraphSegment;
   evidence?: GraphMention;       // the mention that teaches it, or the first use
+  taughtAt: number | null;       // seconds into the teaching video (v1.1), else the segment start
+  definition: string;
+  mentions: number;
+  importance: number;
 }
 
 export interface MapUnit {
@@ -79,13 +83,19 @@ export function buildMap(r: CourseGraphResponse): CourseMap {
     }
   }
 
-  // evidence: the mention that teaches it, else its first use
-  const bySlug = new Map<string, GraphMention[]>();
-  for (const m of r.mentions) (bySlug.get(slug(m.concept_name)) ?? bySlug.set(slug(m.concept_name), []).get(slug(m.concept_name))!).push(m);
+  // evidence: the mention that teaches it, else its first use. v1.1 mentions carry a
+  // canonical name that merge may have folded into an alias, so every name and alias of
+  // the concept is a key.
+  const byName = new Map<string, GraphMention[]>();
+  for (const m of r.mentions) {
+    for (const key of new Set([slug(m.concept_name), slug(m.canonical ?? m.concept_name)])) {
+      (byName.get(key) ?? byName.set(key, []).get(key)!).push(m);
+    }
+  }
 
   const concepts: MapConcept[] = g.concepts.map((c: GraphConcept) => {
     const teaching = c.teaching_segment_id ? segments.get(c.teaching_segment_id) : undefined;
-    const own = bySlug.get(c.id) ?? [];
+    const own = [c.name, ...c.aliases].flatMap((n) => byName.get(slug(n)) ?? []);
     const evidence = own.find((m) => m.role === "teach" && m.segment_id === c.teaching_segment_id)
       ?? own.find((m) => m.role === "teach") ?? own[0];
     const p = prereqs.get(c.id) ?? [], d = dependents.get(c.id) ?? [];
@@ -101,6 +111,10 @@ export function buildMap(r: CourseGraphResponse): CourseMap {
       linked: p.length + d.length > 0,
       teaching,
       evidence,
+      taughtAt: c.taught_at ?? (teaching ? teaching.start : null),
+      definition: c.definition ?? "",
+      mentions: c.mention_count ?? own.length,
+      importance: c.importance ?? 1,
     };
   });
   const byId = Object.fromEntries(concepts.map((c) => [c.id, c]));

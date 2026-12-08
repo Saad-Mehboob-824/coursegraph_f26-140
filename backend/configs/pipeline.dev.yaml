@@ -1,14 +1,20 @@
-# Development pipeline: runs on any laptop, no GPU, no network.
+# Development pipeline: the hand-made tiny_ds course, no GPU, no network, no model.
 # Each line is one plug; swap a line to swap the implementation.
 stages:
   - ingest.fixture
   - transcribe.fixture
   - segment.per_chunk
+  - chunk.lines:
+      max_words: 250
+      overlap_lines: 1
   - extract.vocabulary:
       vocabulary: [pointer, array, linked list, node, stack, queue, recursion, big o]
-  - label_roles.cue_words
-  - merge.exact_name
+  - label_roles.rules
+  - merge.canonical:
+      min_mentions: 1
   - edges.evidence:
-      base_probability: 0.6
+      min_probability: 0.5
   - calibrate.basic:
       enforce_at: 0.8
+  - layout.layered
+  - report.summary

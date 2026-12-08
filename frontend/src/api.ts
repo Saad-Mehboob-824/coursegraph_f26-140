@@ -73,27 +73,64 @@ export interface Job extends JobSummary {
   retry_at: string | null;
 }
 
-export interface GraphVideo { id: string; title: string; position: number; duration_s: number }
-export interface GraphSegment { id: string; video_id: string; start: number; end: number; text: string; kind: string }
+export interface GraphVideo { id: string; title: string; position: number; duration_s: number; source?: string; url?: string }
+export interface GraphSegment {
+  id: string; video_id: string; start: number; end: number; text: string; kind: string;
+  index?: number; title?: string; cut_reason?: string;
+}
 export interface GraphConcept {
   id: string; name: string; aliases: string[]; definition: string; taught: boolean;
   teaching_segment_id: string | null;
+  kind?: string; importance?: number; mention_count?: number; segment_count?: number; teach_count?: number;
+  unit?: number; video_id?: string | null; taught_at?: number | null;
 }
 export interface GraphEdge {
   prereq: string; target: string; probability: number; evidence_mention_id: string | null;
   status: "proposed" | "soft" | "enforced" | "rejected";
+  kind?: "prerequisite" | "external"; support?: number; reason?: string;
 }
 export interface GraphMention {
   id: string; segment_id: string; concept_name: string; quote: string; time: number;
   role: "teach" | "use" | "review" | "forward" | null; confidence: number;
+  canonical?: string; definition?: string; importance?: number;
 }
 export interface CourseGraphResponse {
-  course_id: number;
+  course_id: number | string;
   title: string;
   meta: Job["meta"];
-  graph: { course_id: string; playlist_id: string; videos: GraphVideo[]; segments: GraphSegment[];
-           concepts: GraphConcept[]; edges: GraphEdge[] };
+  graph: { course_id: string; playlist_id: string; title?: string; videos: GraphVideo[]; segments: GraphSegment[];
+           concepts: GraphConcept[]; edges: GraphEdge[]; stats?: Record<string, number> };
   mentions: GraphMention[];
+}
+
+// ---- v1.1: the layout the pipeline computed, chapters for the player, the run report ----
+
+export interface LayoutNode { id: string; x: number; y: number; group: number; row: number; col: number; r: number; depth: number }
+export interface LayoutGroup {
+  id: number; title: string; video_id: string | null; x: number; y: number; w: number; h: number;
+  node_ids: string[]; collapsed: boolean;
+}
+export interface LayoutView { id: string; title: string; node_ids: string[]; groups: number[] }
+export interface Layout {
+  nodes: LayoutNode[]; groups: LayoutGroup[]; views: LayoutView[]; width: number; height: number;
+  params: Record<string, number>;
+}
+export interface ChapterConcept { id: string; name: string; at: number | null; importance: number }
+export interface ChapterSegment {
+  id: string; start: number; end: number; kind: string; title: string; index: number; concepts: ChapterConcept[];
+}
+export interface Chapter { video: GraphVideo; segments: ChapterSegment[] }
+export interface RunReport { course: string; summary: Record<string, number | string[] | Record<string, number>>; warnings: string[] }
+export interface CourseBundle extends CourseGraphResponse {
+  layout: Layout | null;
+  report: RunReport | null;
+  chapters: Chapter[];
+}
+export interface RunSummary { name: string; title: string; videos: number; concepts: number; edges: number; has_layout: boolean }
+
+/** A course id in a URL is a compile job id ("12") or a run folder ("run:neso"). */
+export function courseLabel(id: string): string {
+  return id.startsWith("run:") ? id.slice(4) : id;
 }
 
 export const api = {
@@ -107,4 +144,8 @@ export const api = {
   job: (id: number | string) => call<Job>(`/jobs/${id}`),
   retry: (id: number | string) => call<JobSummary>(`/jobs/${id}/retry`, { method: "POST" }),
   courseGraph: (id: number | string) => call<CourseGraphResponse>(`/courses/${id}/graph`),
+  runs: () => call<RunSummary[]>("/runs"),
+  course: (id: string) => id.startsWith("run:")
+    ? call<CourseBundle>(`/runs/${encodeURIComponent(id.slice(4))}`)
+    : call<CourseBundle>(`/courses/${id}/course`),
 };

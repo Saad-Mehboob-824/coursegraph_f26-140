@@ -1,0 +1,7 @@
+{
+ "model": "qwen3-8b",
+ "system": "You annotate lecture transcripts for a course compiler. Reply with one JSON object and nothing else.",
+ "user": "TASK: same_concept\nA: end digit number\nB: n digit number\n\nTwo concept names were extracted from the same lecture course. Decide how they relate.\n\nContext for A: \"we will learn how to represent an end digit number using a singly linked list\"\nContext for B: \"how to represent an n-digit number using a singly linked list\"\n\nReply with one JSON object and nothing else:\n{\"relation\": \"same\" | \"specialisation\" | \"different\", \"reason\": \"one short sentence\"}\n\n- \"same\": A and B are two names or spellings for one concept (for example \"big O\" and \"big O notation\", \"copula\" and \"copula function\")\n- \"specialisation\": one is a special case, part or variant of the other and a student would learn them separately (for example \"singly linked list\" and \"linked list\", \"head pointer\" and \"pointer\")\n- \"different\": they are different concepts\n",
+ "reply": "{\"relation\": \"same\", \"reason\": \"both refer to representing numbers with a linked list where the number of digits is variable.\"}",
+ "seconds": 2.0
+}

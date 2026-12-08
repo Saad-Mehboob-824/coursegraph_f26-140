@@ -1,0 +1,7 @@
+{
+ "model": "qwen3-8b",
+ "system": "You annotate lecture transcripts for a course compiler. Reply with one JSON object and nothing else.",
+ "user": "TASK: same_concept\nA: decimal point\nB: pointer\n\nTwo concept names were extracted from the same lecture course. Decide how they relate.\n\nContext for A: \"print my coefficient up to one decimal point\"\nContext for B: \"new p pointer is pointing to\"\n\nReply with one JSON object and nothing else:\n{\"relation\": \"same\" | \"specialisation\" | \"different\", \"reason\": \"one short sentence\"}\n\n- \"same\": A and B are two names or spellings for one concept (for example \"big O\" and \"big O notation\", \"copula\" and \"copula function\")\n- \"specialisation\": one is a special case, part or variant of the other and a student would learn them separately (for example \"singly linked list\" and \"linked list\", \"head pointer\" and \"pointer\")\n- \"different\": they are different concepts\n",
+ "reply": "{\"relation\": \"different\", \"reason\": \"A refers to a decimal point in numerical representation while B refers to a pointer in programming.\"}",
+ "seconds": 2.3
+}

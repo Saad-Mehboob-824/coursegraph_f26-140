@@ -100,7 +100,7 @@ def test_second_pass_fixes_a_misheard_term_and_logs_it(fakes, tmp_path):
     out, ctx = transcribe(tmp_path)
     auto = " ".join(c.text for c in out[1].chunks)
     assert "dykstra" not in auto and "today dijkstra on graphs" in auto
-    log = json.loads((tmp_path / "term_corrections.json").read_text())
+    log = json.loads(next(tmp_path.glob("*term_corrections.json")).read_text())   # a stage decision log
     assert log == [{"video_id": "autocap0002", "time": 5.9, "from": "dykstra", "to": "dijkstra"}]
     assert any("dykstra -> dijkstra" in line for line in ctx.log)
     assert "Dijkstra's algorithm" in out[0].chunks[0].text      # possessive left alone

@@ -1,29 +1,20 @@
-"""Use an English caption track when the video has one, otherwise faster-whisper on the
+"""Use an English caption track when the video has one, otherwise speech recognition on the
 downloaded audio (only when the config allows audio download), then a second pass that
 fixes near-miss spellings of the playlist's frequent technical terms (terms.py).
 
-Order per video: manually made captions, then YouTube's auto-generated ones (when
-`accept_auto_captions`), then Whisper on the audio, only when `allow_audio_download`.
-Whisper runs on the lab GPU API (faster-whisper medium) when GPU_API_URL is set and the
-lab answers; otherwise, or when the upload fails because the lab is off, it falls back to
-local faster-whisper `model` (small, int8 on CPU). The log says which path was used.
-Everything fetched or transcribed is cached in cache/videos/<video_id>/, so a rerun never
-fetches or transcribes twice. The downloaded audio is deleted once its transcript is saved
-(`keep_audio: false`), since only the transcript is used.
-
-Audio comes from yt-dlp: the 48 kbps audio-only stream of the video's original language
-(not one of YouTube's auto-dubbed tracks), about 22 MB per lecture hour, which keeps the
-upload to the lab under Cloudflare's 100 MB limit for lectures of up to four hours.
-yt-dlp needs a JavaScript runtime for YouTube; Node is used (YTDLP_JS_RUNTIME to change).
-Caption requests are spaced CAPTION_GAP_S seconds apart (default 2), since a quick burst
-of them gets the IP blocked by YouTube for a while.
+This is v1's plug with the model calls moved behind adapters/whisper.py: `whisper` picks
+auto (lab GPU API, else local), remote, local or fixture (recorded transcripts, no audio).
+Everything fetched or transcribed is cached in cache/videos/<video_id>/ as in v1, so a
+rerun never fetches or transcribes twice, and the log says which path each video took.
 
 Params:
+    captions              try caption tracks first                     (default true)
     languages             caption languages, in order of preference   (default [en])
     accept_auto_captions  use auto-generated captions                 (default true)
     allow_audio_download  download audio for Whisper                  (default false)
     keep_audio            keep the audio after transcribing            (default false)
-    whisper               auto (lab API, else local) | remote | local  (default auto)
+    whisper               auto | remote | local | fixture              (default auto)
+    fixture_dir           folder of <video_id>.json for whisper: fixture
     model                 local Whisper size or repo                  (default small)
     device, compute_type  auto: cuda/float16 with a GPU, else cpu/int8
     beam_size             Whisper beam size                           (default 5)
@@ -40,11 +31,11 @@ import time
 from pathlib import Path
 from contracts import Transcript, TranscriptChunk
 from modules.compiler import gpu_api
-from modules.compiler.models import CACHE_DIR, ModelSpec, model_path, pick_device
+from modules.compiler.adapters.whisper import DEFAULT_MODEL, LocalWhisper, RemoteWhisper, get_transcriber
+from modules.compiler.models import CACHE_DIR, ModelSpec, pick_device
 from modules.compiler.stage import PipelineContext, register
 from modules.compiler.stages.transcribe.terms import apply_corrections, find_corrections
 
-DEFAULT_MODEL = "small"
 # yt-dlp format choice: original-language audio at 48 kbps (m4a when there is one); when
 # bitrates are unknown, the smallest original-language track, never a large one
 AUDIO_FORMAT = ("bestaudio[ext=m4a][abr<=64][format_note*=original]/bestaudio[ext=m4a][abr<=64]"
@@ -98,25 +89,16 @@ def download_audio(video_id: str, dest: Path) -> Path:
     return Path(ydl.prepare_filename(info))
 
 
-_WHISPER: dict[tuple, object] = {}
-
-
 def asr(audio: Path, model: str, device: str, compute_type: str, beam_size: int,
         language: str) -> list[dict]:
-    """faster-whisper segments with start and end times."""
-    from faster_whisper import WhisperModel
-    key = (model, device, compute_type)
-    if key not in _WHISPER:
-        _WHISPER[key] = WhisperModel(model_path(ModelSpec("whisper", model)), device=device,
-                                     compute_type=compute_type)
-    segments, _ = _WHISPER[key].transcribe(str(audio), language=language, beam_size=beam_size,
-                                           vad_filter=True)
-    return [{"start": s.start, "end": s.end, "text": s.text} for s in segments]
+    """faster-whisper segments with start and end times, on this machine."""
+    return LocalWhisper(model=model, device=device, compute_type=compute_type,
+                        beam_size=beam_size).transcribe(audio, "", language)
 
 
 def remote_asr(audio: Path) -> list[dict]:
     """Segments with start and end times from the lab GPU API."""
-    return gpu_api.GpuApi().transcribe(audio, timestamps=True)["segments"]
+    return RemoteWhisper().transcribe(audio, "", "en")
 
 
 def clean(text: str) -> str:
@@ -151,11 +133,13 @@ def _write(path: Path, data) -> None:
 @register
 class WhisperTranscribe:
     name = "transcribe.captions_then_whisper"
-    needs = ('videos',)
+    needs = ("videos",)
     produces = "transcripts"
 
     @classmethod
     def models(cls, params):
+        if str(params.get("whisper", "auto")) in ("fixture", "remote"):
+            return []
         return [ModelSpec("whisper", params.get("model", DEFAULT_MODEL))]
 
     def run(self, ctx: PipelineContext, videos):
@@ -163,6 +147,7 @@ class WhisperTranscribe:
         languages = list(p.get("languages", ["en"]))
         self.blocked: set[str] = set()               # caption request refused by YouTube
         self.download_failed: dict[str, str] = {}    # audio download refused or broken
+        self.paths: dict[str, str] = {}              # video id -> how its transcript was made
         out: list[Transcript] = []
         for k, v in enumerate(videos, start=1):
             ctx.progress(k - 1, len(videos), f"video {k} of {len(videos)}: {v.title}")
@@ -170,13 +155,13 @@ class WhisperTranscribe:
             if t is not None:
                 out.append(t)
             elif v.id in self.download_failed:
-                ctx.info(f"WARNING {v.id}: audio download failed ({self.download_failed[v.id]}); "
-                         "skipped this time")
+                ctx.warn(f"{v.id}: audio download failed ({self.download_failed[v.id]}); skipped this time")
             elif v.id in self.blocked:
-                ctx.info(f"WARNING {v.id}: YouTube blocked the caption request; skipped this time")
+                ctx.warn(f"{v.id}: YouTube blocked the caption request; skipped this time")
             else:
-                ctx.info(f"WARNING {v.id}: no English captions and audio download is off; skipped")
+                ctx.warn(f"{v.id}: no English captions and audio download is off; skipped")
         ctx.progress(len(videos), len(videos), f"{len(out)} of {len(videos)} videos transcribed")
+        ctx.save("sources", self.paths)
         if not out and self.download_failed:
             raise RuntimeError(
                 f"no transcripts: YouTube refused the audio download for {len(self.download_failed)} "
@@ -197,34 +182,42 @@ class WhisperTranscribe:
     def _one(self, ctx: PipelineContext, video_id: str, languages: list[str]) -> Transcript | None:
         p = ctx.params
         vdir = CACHE_DIR / "videos" / video_id
-        accept_auto = bool(p.get("accept_auto_captions", True))
-        cap_file = vdir / ("captions.json" if accept_auto else "captions_manual.json")
-        cap = _read(cap_file)
-        if cap is None:
-            try:
-                cap = fetch_captions(video_id, languages, accept_auto) or {"kind": None}
-                _write(cap_file, cap)
-            except CaptionsUnavailable as e:
-                self.blocked.add(video_id)
-                ctx.info(f"WARNING {video_id}: captions unavailable right now ({e})")
-                cap = {"kind": None}
-        else:
-            ctx.info(f"{video_id}: captions from cache")
-        if cap["kind"]:
-            chunks = caption_chunks(cap["snippets"])
-            ctx.info(f"{video_id}: {cap['kind']} captions ({cap['language']}), {len(chunks)} chunks")
-            return Transcript(video_id=video_id, source="captions", chunks=chunks)
+        mode = str(p.get("whisper", "auto"))
+        if p.get("captions", True) and mode != "fixture":
+            accept_auto = bool(p.get("accept_auto_captions", True))
+            cap_file = vdir / ("captions.json" if accept_auto else "captions_manual.json")
+            cap = _read(cap_file)
+            if cap is None:
+                try:
+                    cap = fetch_captions(video_id, languages, accept_auto) or {"kind": None}
+                    _write(cap_file, cap)
+                except CaptionsUnavailable as e:
+                    self.blocked.add(video_id)
+                    ctx.warn(f"{video_id}: captions unavailable right now ({e})")
+                    cap = {"kind": None}
+            else:
+                ctx.info(f"{video_id}: captions from cache")
+            if cap["kind"]:
+                chunks = caption_chunks(cap["snippets"])
+                ctx.info(f"{video_id}: {cap['kind']} captions ({cap['language']}), {len(chunks)} chunks")
+                self.paths[video_id] = f"{cap['kind']} captions"
+                return Transcript(video_id=video_id, source="captions", chunks=chunks)
 
         model = str(p.get("model", DEFAULT_MODEL))
-        mode = p.get("whisper", "auto")
         remote_file = vdir / "asr_remote.json"
         local_file = vdir / f"asr_{re.sub(r'[^A-Za-z0-9_.-]', '_', model)}.json"
-        cached = [f for f in ((remote_file,) if mode == "remote" else
-                              (local_file,) if mode == "local" else (remote_file, local_file))
-                  if f.exists()]
+        cached = [] if mode == "fixture" else [
+            f for f in ((remote_file,) if mode == "remote" else
+                        (local_file,) if mode == "local" else (remote_file, local_file)) if f.exists()]
         if cached:
             segs = _read(cached[0])
             ctx.info(f"{video_id}: whisper transcript from cache ({cached[0].name})")
+            self.paths[video_id] = f"cache {cached[0].name}"
+        elif mode == "fixture":
+            transcriber = get_transcriber(p)
+            segs = transcriber.transcribe(None, video_id, languages[0])
+            ctx.info(f"{video_id}: {transcriber.describe()}")
+            self.paths[video_id] = transcriber.describe()
         else:
             if not p.get("allow_audio_download", False):
                 return None
@@ -235,17 +228,22 @@ class WhisperTranscribe:
             except Exception as e:          # yt-dlp: HTTP 403, bot check, network
                 self.download_failed[video_id] = str(e).replace("ERROR: ", "").splitlines()[0][:160]
                 return None
-            license_ = (_read(vdir / 'meta.json') or {}).get('license', 'unknown')
+            license_ = (_read(vdir / "meta.json") or {}).get("license", "unknown")
             segs = None
             if mode in ("auto", "remote") and gpu_api.configured():
                 try:
                     segs = remote_asr(audio)
                     _write(remote_file, segs)
                     ctx.info(f"{video_id}: whisper on the lab GPU API (license: {license_})")
+                    self.paths[video_id] = "whisper medium on the lab GPU API"
                 except gpu_api.GpuUnavailable as e:
                     if mode == "remote":
                         raise
                     ctx.info(f"{video_id}: lab GPU API unreachable ({e}); local whisper instead")
+                except RuntimeError as e:      # the lab answered with an error (HTTP 500)
+                    if mode == "remote":
+                        raise
+                    ctx.warn(f"{video_id}: lab whisper failed ({e}); local whisper instead")
             elif mode == "remote":
                 raise gpu_api.GpuUnavailable("whisper: remote needs GPU_API_URL in .env")
             if segs is None:
@@ -256,9 +254,11 @@ class WhisperTranscribe:
                 ctx.info(f"{video_id}: whisper {model} locally on {device}/{compute} (license: {license_})")
                 segs = asr(audio, model, device, compute, int(p.get("beam_size", 5)), languages[0])
                 _write(local_file, segs)
+                self.paths[video_id] = f"whisper {model} locally on {device}/{compute}"
             if not p.get("keep_audio", False):     # only the transcript is used from here on
                 Path(audio).unlink(missing_ok=True)
-        chunks =[TranscriptChunk(start=round(s["start"], 2), end=round(s["end"], 2), text=clean(s["text"]))
+        chunks = [TranscriptChunk(start=round(float(s["start"]), 2), end=round(float(s["end"]), 2),
+                                  text=clean(s["text"]))
                   for s in segs if clean(s["text"])]
         return Transcript(video_id=video_id, source="asr", chunks=chunks)
 
@@ -273,5 +273,5 @@ class WhisperTranscribe:
         for r in log:
             ctx.info(f"term fix {r['video_id']} @{r['time']:.0f}s: {r['from']} -> {r['to']}")
         ctx.info(f"{len(log)} term corrections ({len(fixes)} distinct spellings)")
-        (ctx.run_dir / "term_corrections.json").write_text(json.dumps(log, indent=1), encoding="utf-8")
+        ctx.save("term_corrections", log)
         return fixed

@@ -1,0 +1,193 @@
+/* ============================================================
+   Preview player (v1.1): the course plays through in a player with
+   the page's own controls, the map follows, the chapter list sits
+   beside it. Tokens come from tokens.css; the chrome reuses the
+   prototype's button, chip and segment styles.
+   ============================================================ */
+
+.pv {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  min-height: 0;
+  flex: 1 1 auto;
+  overflow: hidden;
+}
+.pv__main {
+  min-width: 0; min-height: 0;
+  overflow-y: auto;
+  padding: var(--s-5) var(--s-6) var(--s-8);
+  display: flex; flex-direction: column; gap: var(--s-4);
+}
+.pv__side {
+  min-height: 0;
+  border-left: 1px solid var(--line);
+  background: var(--ink-870);
+  display: flex; flex-direction: column;
+}
+.pv__side-head {
+  display: flex; align-items: baseline; gap: var(--s-3);
+  padding: var(--s-4) var(--s-4) var(--s-3);
+  border-bottom: 1px solid var(--line-soft);
+}
+.pv__side-head h3 { font-size: var(--t-h3); }
+.pv__side-head .dim { font-size: var(--t-xs); margin-left: auto; }
+
+/* ---- Stage ---- */
+.pv__stage-wrap {
+  position: relative;
+  border-radius: var(--r-card);
+  overflow: hidden;
+  background: #000;
+  border: 1px solid var(--line);
+  aspect-ratio: 16 / 9;
+  max-height: 58vh;
+  flex: none;
+  width: 100%;
+  max-width: calc(58vh * 16 / 9);
+  align-self: center;
+}
+.pv__controls, .pv__now { flex: none; }
+.pv__segment { cursor: pointer; }
+.pv__stage, .pv__stage > div, .pv__stage iframe, .pv__stage video {
+  position: absolute; inset: 0; width: 100%; height: 100%; border: 0;
+}
+.pv__overlay {
+  position: absolute; z-index: 2; pointer-events: none;
+  display: flex; flex-wrap: wrap; gap: var(--s-2);
+}
+.pv__overlay--top { top: var(--s-3); left: var(--s-3); right: var(--s-3); }
+.pv__overlay--error { inset: auto var(--s-3) var(--s-3); pointer-events: auto; }
+.pv__pill {
+  display: inline-flex; align-items: center; gap: 8px;
+  max-width: 100%;
+  padding: 5px 12px 5px 6px;
+  border-radius: var(--r-pill);
+  background: rgba(11, 16, 19, .82); backdrop-filter: blur(8px);
+  border: 1px solid var(--line-strong);
+  color: var(--fg-1); font-size: var(--t-xs); font-weight: 600;
+}
+.pv__pill--teach { padding-left: 12px; color: var(--accent-hi); border-color: var(--accent-dim); }
+.pv__pill--teach strong { color: var(--fg-0); }
+.pv__unit {
+  flex: none; width: 22px; height: 22px; border-radius: 6px;
+  display: grid; place-items: center;
+  color: var(--accent-ink); font-family: var(--font-mono); font-size: 11px; font-weight: 700;
+}
+
+/* ---- Controls and scrub bar ---- */
+.pv__controls {
+  display: flex; align-items: center; gap: var(--s-2);
+  padding: var(--s-2) var(--s-3);
+  background: var(--ink-840); border: 1px solid var(--line); border-radius: var(--r-card);
+}
+.pv__time { font-size: var(--t-xs); color: var(--fg-1); white-space: nowrap; padding: 0 var(--s-1); }
+.pv__rate .select { height: 32px; width: 76px; font-size: var(--t-xs); padding-right: 24px; }
+.pv__scrub {
+  position: relative; height: 26px; cursor: pointer; border-radius: 6px;
+  touch-action: none; user-select: none;
+}
+.pv__scrub:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.pv__band {
+  position: absolute; top: 8px; height: 10px;
+  background: var(--ink-780); border-right: 2px solid var(--ink-900); border-radius: 2px;
+  transition: background var(--dur-1);
+}
+.pv__band.is-current { background: var(--accent-dim); }
+.pv__band.is-recap { background-image: repeating-linear-gradient(135deg, transparent 0 4px, rgba(255,255,255,.08) 4px 6px); }
+.pv__band.is-preview { background-image: repeating-linear-gradient(45deg, transparent 0 4px, rgba(255,255,255,.08) 4px 6px); }
+.pv__tick {
+  position: absolute; top: 4px; width: 2px; height: 18px; margin-left: -1px;
+  background: var(--fg-0); opacity: .55; border-radius: 1px; pointer-events: none;
+}
+.pv__played {
+  position: absolute; top: 11px; left: 0; height: 4px;
+  background: var(--accent); border-radius: 2px; pointer-events: none; opacity: .9;
+}
+.pv__head {
+  position: absolute; top: 5px; width: 14px; height: 16px; margin-left: -7px;
+  border-radius: 4px; background: var(--accent-hi); box-shadow: var(--shadow-1); pointer-events: none;
+}
+
+/* ---- Now playing ---- */
+.pv__now {
+  display: flex; gap: var(--s-6); align-items: flex-start;
+  padding: var(--s-4) var(--s-5);
+  background: var(--ink-840); border: 1px solid var(--line); border-radius: var(--r-card);
+}
+.pv__now h2 { font-size: var(--t-h2); margin-top: 2px; }
+.pv__definition {
+  margin-top: var(--s-3); color: var(--fg-1); font-size: var(--t-sm);
+  border-left: 2px solid var(--accent-dim); padding-left: var(--s-3);
+}
+.pv__concept {
+  flex: 0 0 300px; max-width: 42%;
+  padding: var(--s-3) var(--s-4);
+  background: var(--ink-810); border: 1px solid var(--line-soft); border-radius: var(--r-ctl);
+}
+.pv__concept h3 { font-size: var(--t-h3); margin: 2px 0; }
+.eyebrow { font-size: var(--t-micro); text-transform: uppercase; letter-spacing: .08em; color: var(--fg-3); font-weight: 700; }
+
+/* ---- Map ---- */
+.pv__map {
+  display: flex; flex-direction: column;
+  border: 1px solid var(--line); border-radius: var(--r-card); overflow: hidden;
+  background: var(--ink-900);
+  min-height: 420px; flex: 1 0 420px;
+}
+.pv__map-head {
+  display: flex; align-items: center; gap: var(--s-2);
+  padding: var(--s-2) var(--s-3);
+  border-bottom: 1px solid var(--line-soft); background: var(--ink-840);
+}
+.pv__map-head .gx__toggle { height: 30px; padding: 0 10px; font-size: var(--t-xs); background: var(--ink-810); }
+.pv__canvas { position: relative; flex: 1 1 auto; min-height: 360px; cursor: grab; }
+.pv__hint { padding: 6px var(--s-3); font-size: var(--t-micro); border-top: 1px solid var(--line-soft); }
+.pv__hint kbd {
+  font-family: var(--font-mono); font-size: 10px;
+  background: var(--ink-780); border: 1px solid var(--line-strong); border-radius: 4px; padding: 1px 5px;
+}
+
+/* ---- Chapters ---- */
+.pv__chapters { overflow-y: auto; min-height: 0; padding: var(--s-2) var(--s-2) var(--s-6); }
+.pv__chapter { border-radius: var(--r-ctl); }
+.pv__chapter.is-current { background: var(--accent-wash-2); }
+.pv__chapter-head {
+  display: flex; align-items: center; gap: var(--s-3); width: 100%;
+  padding: 10px; background: none; border: 0; border-radius: var(--r-ctl);
+  color: var(--fg-1); text-align: left;
+}
+.pv__chapter-head:hover { background: var(--ink-810); color: var(--fg-0); }
+.pv__chapter.is-current .pv__chapter-head { color: var(--fg-0); }
+.pv__chapter-title { display: block; font-size: var(--t-sm); font-weight: 600; }
+.pv__chapter-meta { display: block; font-size: var(--t-micro); color: var(--fg-3); margin-top: 2px; }
+.pv__segments { padding: 0 0 var(--s-2) 14px; display: grid; gap: 2px; }
+.pv__segment {
+  display: flex; align-items: flex-start; gap: var(--s-3); width: 100%;
+  text-align: left; background: none; border: 0;
+  border-radius: var(--r-ctl); padding: 8px 10px; color: var(--fg-1);
+  transition: background var(--dur-1);
+}
+.pv__segment:hover { background: var(--ink-810); color: var(--fg-0); }
+.pv__segment[aria-current="true"] { background: var(--accent-wash); color: var(--fg-0); }
+.pv__segment[aria-current="true"] .seg__time { background: var(--accent); color: var(--accent-ink); }
+.pv__segment > i { color: var(--accent); margin-top: 3px; }
+.pv__segment-title { display: block; font-size: var(--t-sm); }
+.pv__segment-concepts { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 5px; }
+.pv__concept-chip {
+  font-size: var(--t-micro); color: var(--fg-2);
+  background: var(--ink-780); border: 1px solid var(--line-soft); border-radius: var(--r-pill);
+  padding: 2px 8px;
+}
+.pv__concept-chip:hover { color: var(--fg-0); border-color: var(--accent-dim); }
+
+@media (max-width: 1100px) {
+  .pv { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) 280px; }
+  .pv__side { border-left: 0; border-top: 1px solid var(--line); }
+}
+@media (max-width: 720px) {
+  .pv__main { padding: var(--s-3) var(--s-4) var(--s-6); }
+  .pv__now { flex-direction: column; gap: var(--s-3); }
+  .pv__concept { max-width: none; flex-basis: auto; }
+  .pv__controls { flex-wrap: wrap; }
+  .pv__controls > .grow { flex-basis: 100%; order: 10; }
+}

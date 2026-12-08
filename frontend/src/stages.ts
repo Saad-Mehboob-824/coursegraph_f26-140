@@ -1,5 +1,5 @@
 // What each compile stage is, for the compile screen. Keyed by the plug that runs, so
-// the card says what really happens (dev plugs and lab plugs read differently).
+// the card says what really happens (dev plugs, fixture plugs and lab plugs read differently).
 
 export interface StageInfo {
   title: string;
@@ -20,42 +20,61 @@ const BY_STEP: Record<string, StageInfo> = {
   },
   segment: {
     title: "Segment",
-    tool: "all-MiniLM-L6-v2 sentence embeddings, cut where neighbouring windows differ",
-    idle: "Find topic boundaries where similarity between neighbouring sentence windows drops, then cut at sentence ends.",
+    tool: "Pauses, topic cues and target length, chosen by dynamic programming",
+    idle: "Cut each lecture into teaching segments of about two and a half minutes at pauses and topic changes.",
+  },
+  chunk: {
+    title: "Chunk",
+    tool: "Timestamped lines, 250 words per chunk, two lines of overlap",
+    idle: "Turn each segment into numbered, timestamped lines in chunks the model can read whole.",
   },
   extract: {
     title: "Extract concepts",
-    tool: "Qwen3-8B on the lab GPU, JSON per segment",
-    idle: "Read each segment and return every concept it mentions, with the exact words and the time.",
+    tool: "Qwen3-8B on the lab GPU, one strict JSON reply per chunk",
+    idle: "Read each chunk and return every concept with its canonical name, role, importance, exact quote and line.",
   },
   label_roles: {
-    title: "Label roles",
-    tool: "Cue words first, then Qwen3-8B",
-    idle: "Decide for each mention whether the segment teaches, uses, reviews or promises the concept.",
+    title: "Check roles",
+    tool: "Phrase rules for review and forward, segment kinds",
+    idle: "Correct the role where the words are unambiguous: last time, in the next video, recap segments.",
   },
   merge: {
     title: "Merge duplicates",
-    tool: "One concept per distinct name",
-    idle: "Collapse mentions of the same concept, and note where each concept is taught.",
+    tool: "Canonical names, stems, aliases, minimum support",
+    idle: "Collapse spellings and plurals of one concept, drop one-off noise, and pick the segment that teaches it best.",
   },
   edges: {
     title: "Link prerequisites",
-    tool: "Evidence: the segment that teaches B uses A",
-    idle: "Propose an edge A to B whenever the segment that teaches B relies on A without explaining it.",
+    tool: "Evidence: the segment teaching B uses A, A taught earlier",
+    idle: "Propose A to B only with evidence and in course order, score it, then prune implied and excess links.",
   },
   calibrate: {
     title: "Clean",
-    tool: "Cycle breaking and the trust rule",
-    idle: "Break cycles at the weakest link, then mark confident links as rules for the planner.",
+    tool: "Cycle breaking, the trust rule, segment titles",
+    idle: "Break any cycle at the weakest link, mark confident links as rules for the planner, name the segments.",
+  },
+  layout: {
+    title: "Lay out the map",
+    tool: "One group per video in course order, rows capped",
+    idle: "Place every concept in its video's row so the map reads top to bottom like the course.",
+  },
+  report: {
+    title: "Report",
+    tool: "Counts that say whether the graph is clean",
+    idle: "Count singletons, isolated nodes, hidden concepts and duplicates, and point at every decision log.",
   },
 };
 
 const BY_PLUG: Record<string, Partial<StageInfo>> = {
-  "ingest.fixture": { tool: "Fixture playlist file (development)" },
-  "transcribe.fixture": { tool: "Timed text stored in the fixture (development)" },
+  "ingest.fixture": { tool: "Fixture playlist file (offline)" },
+  "transcribe.fixture": { tool: "Recorded transcripts (offline)" },
   "segment.per_chunk": { tool: "One segment per transcript chunk (development)" },
+  "segment.embedding_drop": { tool: "all-MiniLM-L6-v2 sentence embeddings, cut where neighbouring windows differ" },
   "extract.vocabulary": { tool: "Fixed vocabulary from the config (development)" },
   "label_roles.cue_words": { tool: "Cue words only (development)" },
+  "label_roles.llm": { tool: "Second opinion from Qwen3-8B" },
+  "merge.exact_name": { tool: "One concept per distinct name (v1 rule, for comparison)" },
+  "edges.cooccurrence": { tool: "Co-occurrence (v1 rule, for comparison)" },
 };
 
 export function stageInfo(plug: string): StageInfo {

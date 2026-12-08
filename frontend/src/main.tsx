@@ -13,10 +13,12 @@ import "./styles/workspace.css";
 import "./styles/graph.css";
 import "./styles/learn.css";
 import "./styles/review.css";
+import "./styles/player.css";
 import { Shell } from "./components/Shell";
 import { AddCourse } from "./pages/AddCourse";
 import { Compile } from "./pages/Compile";
 import { CourseMap } from "./pages/CourseMap";
+import { Player } from "./pages/Player";
 
 const router = createBrowserRouter([
   {
@@ -26,6 +28,7 @@ const router = createBrowserRouter([
       { path: "/new", element: <AddCourse /> },
       { path: "/compile/:id", element: <Compile /> },
       { path: "/course/:id/map", element: <CourseMap /> },
+      { path: "/course/:id/player", element: <Player /> },
       { path: "*", element: <Navigate to="/new" replace /> },
     ],
   },

@@ -1,0 +1,236 @@
+{
+ "version": "0.1",
+ "course_id": "course-tiny_ds",
+ "playlist_id": "tiny_ds",
+ "videos": [
+  {
+   "id": "v1",
+   "title": "Arrays",
+   "position": 0,
+   "duration_s": 600.0
+  },
+  {
+   "id": "v2",
+   "title": "Linked lists",
+   "position": 1,
+   "duration_s": 700.0
+  },
+  {
+   "id": "v3",
+   "title": "Stacks",
+   "position": 2,
+   "duration_s": 500.0
+  }
+ ],
+ "segments": [
+  {
+   "id": "v1-s1",
+   "video_id": "v1",
+   "start": 0.0,
+   "end": 180.0,
+   "text": "An array is a block of memory that stores elements next to each other, so any element can be found by its index.",
+   "kind": "lecture"
+  },
+  {
+   "id": "v1-s2",
+   "video_id": "v1",
+   "start": 180.0,
+   "end": 420.0,
+   "text": "We access an array element with a pointer to the start plus the index. Later we will see recursion on arrays.",
+   "kind": "preview"
+  },
+  {
+   "id": "v1-s3",
+   "video_id": "v1",
+   "start": 420.0,
+   "end": 600.0,
+   "text": "Big O of array access is constant. Next week we look at linked lists.",
+   "kind": "preview"
+  },
+  {
+   "id": "v2-s1",
+   "video_id": "v2",
+   "start": 0.0,
+   "end": 120.0,
+   "text": "Last time we saw that an array stores elements next to each other.",
+   "kind": "recap"
+  },
+  {
+   "id": "v2-s2",
+   "video_id": "v2",
+   "start": 120.0,
+   "end": 400.0,
+   "text": "A linked list is a chain of nodes where each node holds a value and a pointer to the next node.",
+   "kind": "lecture"
+  },
+  {
+   "id": "v2-s3",
+   "video_id": "v2",
+   "start": 400.0,
+   "end": 700.0,
+   "text": "A node is a small record. Inserting into a linked list only changes one pointer, unlike an array.",
+   "kind": "lecture"
+  },
+  {
+   "id": "v3-s1",
+   "video_id": "v3",
+   "start": 0.0,
+   "end": 300.0,
+   "text": "A stack is a last in first out structure. We build the stack on a linked list so push changes the head node.",
+   "kind": "lecture"
+  },
+  {
+   "id": "v3-s2",
+   "video_id": "v3",
+   "start": 300.0,
+   "end": 500.0,
+   "text": "Each push on the stack is constant time in big O terms.",
+   "kind": "lecture"
+  }
+ ],
+ "concepts": [
+  {
+   "id": "array",
+   "name": "array",
+   "aliases": [],
+   "definition": "",
+   "taught": true,
+   "teaching_segment_id": "v1-s1",
+   "bkt": {
+    "p_init": 0.2,
+    "p_learn": 0.15,
+    "p_guess": 0.25,
+    "p_slip": 0.1
+   }
+  },
+  {
+   "id": "pointer",
+   "name": "pointer",
+   "aliases": [],
+   "definition": "",
+   "taught": false,
+   "teaching_segment_id": null,
+   "bkt": {
+    "p_init": 0.2,
+    "p_learn": 0.15,
+    "p_guess": 0.25,
+    "p_slip": 0.1
+   }
+  },
+  {
+   "id": "recursion",
+   "name": "recursion",
+   "aliases": [],
+   "definition": "",
+   "taught": false,
+   "teaching_segment_id": null,
+   "bkt": {
+    "p_init": 0.2,
+    "p_learn": 0.15,
+    "p_guess": 0.25,
+    "p_slip": 0.1
+   }
+  },
+  {
+   "id": "linked_list",
+   "name": "linked list",
+   "aliases": [],
+   "definition": "",
+   "taught": true,
+   "teaching_segment_id": "v2-s2",
+   "bkt": {
+    "p_init": 0.2,
+    "p_learn": 0.15,
+    "p_guess": 0.25,
+    "p_slip": 0.1
+   }
+  },
+  {
+   "id": "big_o",
+   "name": "big o",
+   "aliases": [],
+   "definition": "",
+   "taught": false,
+   "teaching_segment_id": null,
+   "bkt": {
+    "p_init": 0.2,
+    "p_learn": 0.15,
+    "p_guess": 0.25,
+    "p_slip": 0.1
+   }
+  },
+  {
+   "id": "node",
+   "name": "node",
+   "aliases": [],
+   "definition": "",
+   "taught": true,
+   "teaching_segment_id": "v2-s3",
+   "bkt": {
+    "p_init": 0.2,
+    "p_learn": 0.15,
+    "p_guess": 0.25,
+    "p_slip": 0.1
+   }
+  },
+  {
+   "id": "stack",
+   "name": "stack",
+   "aliases": [],
+   "definition": "",
+   "taught": true,
+   "teaching_segment_id": "v3-s1",
+   "bkt": {
+    "p_init": 0.2,
+    "p_learn": 0.15,
+    "p_guess": 0.25,
+    "p_slip": 0.1
+   }
+  }
+ ],
+ "edges": [
+  {
+   "prereq": "pointer",
+   "target": "linked_list",
+   "probability": 0.6,
+   "evidence_mention_id": "m10",
+   "status": "soft"
+  },
+  {
+   "prereq": "node",
+   "target": "linked_list",
+   "probability": 0.7999999999999999,
+   "evidence_mention_id": "m12",
+   "status": "soft"
+  },
+  {
+   "prereq": "pointer",
+   "target": "node",
+   "probability": 0.6,
+   "evidence_mention_id": "m15",
+   "status": "soft"
+  },
+  {
+   "prereq": "array",
+   "target": "node",
+   "probability": 0.6,
+   "evidence_mention_id": "m16",
+   "status": "soft"
+  },
+  {
+   "prereq": "linked_list",
+   "target": "stack",
+   "probability": 0.6,
+   "evidence_mention_id": "m19",
+   "status": "soft"
+  },
+  {
+   "prereq": "node",
+   "target": "stack",
+   "probability": 0.6,
+   "evidence_mention_id": "m20",
+   "status": "soft"
+  }
+ ],
+ "_about": "The course graph v1 compiled from fixtures/playlists/tiny_ds.json with configs/pipeline.dev.yaml (contract 0.1). The engine tests (learner model, planner) run on this fixed graph, so they do not change when the compiler changes."
+}

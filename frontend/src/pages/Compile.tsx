@@ -206,9 +206,14 @@ export function Compile() {
                 {plural(job.graph_summary.segments, "segment")} across {plural(job.graph_summary.videos, "video")}.
                 The map is cached: anyone who submits this playlist starts from it.</p>
             </div>
-            <Link className="btn btn--primary btn--sm" to={`/course/${job.job_id}/map`}>
-              <Icon name="graph" />Inspect The Graph
-            </Link>
+            <div className="q__actions">
+              <Link className="btn btn--primary btn--sm" to={`/course/${job.job_id}/player`}>
+                <Icon name="play" fill />Play The Course
+              </Link>
+              <Link className="btn btn--outline btn--sm" to={`/course/${job.job_id}/map`}>
+                <Icon name="graph" />Inspect The Graph
+              </Link>
+            </div>
           </div>
         )}
 

@@ -1,0 +1,94 @@
+{
+ "videos": 13,
+ "segments": 83,
+ "mentions": 445,
+ "concepts": 238,
+ "taught": 100,
+ "hidden": 138,
+ "hidden_pct": 58,
+ "mentioned_once": 180,
+ "mentioned_once_pct": 76,
+ "isolated": 92,
+ "isolated_pct": 39,
+ "edges": 188,
+ "enforced": 1,
+ "soft": 187,
+ "probability_histogram": {
+  "0.6": 181,
+  "0.7": 3,
+  "0.8": 3,
+  "0.9": 1
+ },
+ "max_degree": 13,
+ "duplicate_name_groups": [
+  [
+   "archimedean copula",
+   "archimedean copulas"
+  ],
+  [
+   "copula",
+   "copulas"
+  ],
+  [
+   "copula parameter",
+   "copula parameters"
+  ],
+  [
+   "generator function",
+   "generator functions"
+  ],
+  [
+   "joint distribution function",
+   "joint distribution functions"
+  ],
+  [
+   "lag plot",
+   "lag plots"
+  ],
+  [
+   "marginal",
+   "marginals"
+  ],
+  [
+   "marginal distribution",
+   "marginal distributions"
+  ],
+  [
+   "parametric form",
+   "parametric forms"
+  ],
+  [
+   "probabilistic model",
+   "probabilistic models"
+  ],
+  [
+   "probability density function",
+   "probability density functions"
+  ],
+  [
+   "pseudo observations",
+   "pseudo-observations"
+  ],
+  [
+   "scatter plot",
+   "scatter plots"
+  ],
+  [
+   "uniform random variable",
+   "uniform random variables"
+  ],
+  [
+   "vine copula",
+   "vine copulas"
+  ]
+ ],
+ "names_containing_another": 177,
+ "roles": {
+  "forward": 76,
+  "use": 121,
+  "review": 83,
+  "teach": 165
+ },
+ "teach_pct": 37,
+ "forward_pct": 17
+}

@@ -1,0 +1,15 @@
+TASK: same_concept
+A: {{a}}
+B: {{b}}
+
+Two concept names were extracted from the same lecture course. Decide how they relate.
+
+Context for A: "{{quote_a}}"
+Context for B: "{{quote_b}}"
+
+Reply with one JSON object and nothing else:
+{"relation": "same" | "specialisation" | "different", "reason": "one short sentence"}
+
+- "same": A and B are two names or spellings for one concept (for example "big O" and "big O notation", "copula" and "copula function")
+- "specialisation": one is a special case, part or variant of the other and a student would learn them separately (for example "singly linked list" and "linked list", "head pointer" and "pointer")
+- "different": they are different concepts

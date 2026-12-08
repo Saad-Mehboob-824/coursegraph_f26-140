@@ -1,42 +1,60 @@
 # Real runs: the CPU stages run here, the LLM and Whisper run on the lab GPU API
 # (Qwen3-8B 4-bit and faster-whisper medium on the RTX 3080, through the Cloudflare tunnel).
-# Needs in .env: YOUTUBE_API_KEY, GPU_API_URL, GPU_API_KEY. The lab PC is only on while the
-# team is in the lab; when it is off, LLM stages raise GpuUnavailable and the compile worker
-# parks the job as waiting_for_gpu and retries. Health check: python scripts/download_models.py
-#   --config configs/pipeline.remote.yaml --verify
-# Run:  python -m modules.compiler.cli run --config configs/pipeline.remote.yaml
-#         --playlist "<playlist URL or id>" --out runs/<name>
+# Same endpoints and .env settings as v1: YOUTUBE_API_KEY, GPU_API_URL, GPU_API_KEY.
+# When the lab PC is off, LLM stages raise GpuUnavailable and the compile worker parks the
+# job as waiting_for_gpu and retries. Health check:
+#   python scripts/download_models.py --config configs/pipeline.remote.yaml --verify
+# Run:
+#   python -m modules.compiler.cli run --config configs/pipeline.remote.yaml
+#     --playlist "<playlist URL or id>" --out runs/<name>
+# Every LLM reply is recorded under fixtures/recorded/ (record: true), so the same run can
+# be replayed offline later with configs/pipeline.replay.yaml.
 stages:
   - ingest.youtube:
       max_videos: 0
   - transcribe.captions_then_whisper:
       languages: [en]
       accept_auto_captions: true
-      # mid evaluation: audio may be downloaded for any playlist that lacks English
-      # captions; it is used only to transcribe and deleted afterwards. The final version
-      # adds licence checks (Creative Commons only, or per-playlist opt-in).
       allow_audio_download: true
       keep_audio: false
       whisper: auto                    # lab API; local small if the lab is unreachable
       model: small                     # the local fallback
       compute_type: auto               # int8 on CPU
   - segment.embedding_drop:
+      embedder: sentence_transformers
       model: all-MiniLM-L6-v2
       window: 2
       threshold: 0.4
       min_seconds: 60
-      max_seconds: 360
+      max_seconds: 300
+  - chunk.lines:
+      max_words: 250
+      overlap_lines: 2
   - extract.llm:
       backend: remote
       model: qwen3-8b                  # a key from GET /api/models
-      max_words: 800
+      max_new_tokens: 1536
       timeout: 300
-  - label_roles.llm:
+      retries: 2
+      record: true
+  - label_roles.rules
+  - merge.canonical:
+      min_mentions: 2
+      merge_similarity: 0.75
+      confirm: true                    # the LLM settles borderline pairs
       backend: remote
       model: qwen3-8b
       timeout: 300
-  - merge.exact_name
+      record: true
   - edges.evidence:
-      base_probability: 0.6
+      base_probability: 0.55
+      min_probability: 0.55
+      transitive_margin: 0.15
+      max_prereqs: 6
+      max_dependents: 10
   - calibrate.basic:
       enforce_at: 0.8
+  - layout.layered:
+      max_per_row: 6
+      max_nodes_per_view: 40
+  - report.summary

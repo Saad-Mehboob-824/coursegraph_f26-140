@@ -10,7 +10,9 @@ __pycache__/
 # downloaded models, caches and compile output: large, rebuilt on demand
 backend/models/
 backend/cache/
-backend/runs/
+backend/runs/*
+!backend/runs/.gitkeep
+docs/*
 
 # local databases (SQLite for development)
 *.db
@@ -18,3 +20,7 @@ backend/runs/
 # web app
 node_modules/
 dist/
+
+# report build scratch output
+docs/report/build/out/
+DIAGNOSIS.md

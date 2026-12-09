@@ -30,9 +30,9 @@ column is a full v1.1 extraction by Qwen3-8B on the lab GPU on 2026-11-17
 
 | | linked lists v1 | v1.1 offline | v1.1 real LLM | copulas v1 | v1.1 offline |
 |---|---|---|---|---|---|
-| concepts | 69 | 37 | 41 | 238 | 51 |
+| concepts | 69 | 39 | 41 | 238 | 51 |
 | mentioned once | 41% | 0% | 0% | 76% | 0% |
-| never taught | 35% | 14% | 12% | 58% | 18% |
+| never taught | 35% | 14% | 5% | 58% | 18% |
 | no link at all | 33% | 8% | 10% | 39% | 24% |
 | highest degree | 21 | 9 | 13 | 13 | 11 |
 | cycles to cut | yes | 0 | 0 | yes | 0 |
